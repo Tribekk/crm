@@ -149,8 +149,7 @@ export default {
       company: 'company/company',
       history: 'company/companyHistory',
       userEmployees: 'list/userEmployees',
-      taskTypes: 'tasks/types',
-      taskTitleById: 'tasks/titleById',
+      taskTypes: 'list/taskTypes',
     }),
     isCommentingDisabled() {
       return !this.company.id;
@@ -196,8 +195,9 @@ export default {
       },
     }
   },
-  created() {
-    this.task.typeId = this.taskTypes[0].id
+  async created() {
+    await this.$store.dispatch('list/loadTaskTypes');
+    this.task.typeId = this.taskTypes[0].id;
   },
   methods: {
     ...mapActions({
@@ -228,7 +228,7 @@ export default {
     },
     createTask() {
       const data = {
-        title: this.taskTitleById(this.task.typeId),
+        title: this.taskTypes.find(type => type.id === this.task.typeId).title,
         message: this.comment,
         responsibleId: this.task.responsibleId,
         plannedDate: format(this.task.plannedDate, 'yyyy-MM-dd HH:mm:ss'),
@@ -259,10 +259,6 @@ export default {
   input[type=text].form-control {
     height: 1.6rem;
     padding: 0.5rem .1rem 0.5rem 2.2rem;
-  }
-
-  .calendar-icon {
-    left: .2rem;
   }
 
   .date-clear {

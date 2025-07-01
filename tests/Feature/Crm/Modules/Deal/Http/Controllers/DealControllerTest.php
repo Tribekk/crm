@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Crm\Modules\Deal\Http\Controllers;
 
+use App\Enums\CrmEventEnum;
 use App\Models\Contact;
 use App\Models\File;
 use App\Models\TaskType;
@@ -223,7 +224,7 @@ class DealControllerTest extends TestCase
         $response->assertSuccessful();
         $this->assertDatabaseHas('crm_deals', ['exec_sum' => $data['exec_sum'], 'state' => $data['state'], 'client_type' => $data['client_type'], 'product_type' => $data['product_type']]);
         $this->assertDatabaseHas('crm_companies', ['inn' => $data['company']['entity']['inn']]);
-        $this->assertDatabaseHas('crm_events', ['event' => 'deal-updated']);
+        $this->assertDatabaseHas('crm_events', ['event' => CrmEventEnum::DEAL_UPDATED->value]);
         $this->assertDatabaseHas('contacts', ['fio' => $data['company']['entity']['contacts'][0]['fio']]);
         $this->assertDatabaseHas('contacts', ['id' => $contact->id, 'fio' => $contact->fio]);
     }
@@ -288,7 +289,7 @@ class DealControllerTest extends TestCase
 
         $response = $this->get(route('crm.deal.history', ['deal' => $deal->id]));
         $response->assertSuccessful();
-        $response->assertJsonFragment(['event' => 'deal-updated']);
+        $response->assertJsonFragment(['event' => CrmEventEnum::DEAL_UPDATED->value]);
         $response->assertJsonFragment(['title' => [$oldTitle, $newTitle]]);
     }
 

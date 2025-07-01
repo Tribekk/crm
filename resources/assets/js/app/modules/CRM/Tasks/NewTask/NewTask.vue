@@ -72,8 +72,7 @@ export default {
   components: {YoSelect, YoGroupedSelect, DateTime, Modal, YoText, YoButton},
   computed: {
     ...mapGetters({
-      taskTypes: 'tasks/types',
-      taskTitleById: 'tasks/titleById',
+      taskTypes: 'list/taskTypes',
       userEmployees: 'list/userEmployees',
     }),
     isAddButtonDisabled() {
@@ -97,11 +96,9 @@ export default {
   },
   methods: {
     ...mapActions({
-      loadTaskTypes: 'tasks/loadTypes',
       loadTasks: 'tasks/loadTasks',
     }),
     show() {
-      this.loadTaskTypes()
       this.$store.dispatch('list/loadUserEmployees')
       this.$refs.createTaskModal.show()
     },
@@ -110,7 +107,7 @@ export default {
     },
     add() {
       const data = {
-        title: this.taskTitleById(this.task.typeId),
+        title: this.taskTypes.find(type => type.id === this.task.typeId).title,
         message: this.task.message,
         responsibleId: this.task.responsibleId,
         plannedDate: format(this.task.plannedDate, 'dd.MM.yyyy HH:mm:ss'),
@@ -147,10 +144,6 @@ select {
   input[type=text].form-control {
     height: 1.6rem;
     padding: 0.5rem .1rem 0.5rem 2.2rem;
-  }
-
-  .calendar-icon {
-    left: .2rem;
   }
 
   .date-clear {

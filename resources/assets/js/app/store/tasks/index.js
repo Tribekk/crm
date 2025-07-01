@@ -17,8 +17,6 @@ const getDefaultState = () => {
     },
     filter: {},
     isTaskListLoading: false,
-    types: [],
-    typesById: {},
     viewType: 'table',
   }
 }
@@ -33,19 +31,11 @@ export default {
     pagination: state => state.pagination,
     filter: state => state.filter,
     isTaskListLoading: state => state.isTaskListLoading,
-    types: state => state.types,
-    typesForSelect: state => state.types.map(item => ({label: item.title, value: item.id})),
-    isTypesLoaded: state => state.types.length > 0,
-    titleById: state => id => state.typesById[id].title,
     viewType: state => state.viewType,
   },
   mutations: {
     fillTasks: (state, payload) => {
       state.tasks = payload
-    },
-    fillTypes: (state, payload) => {
-      state.types = payload
-      state.typesById = _.keyBy(payload, 'id')
     },
     fillPagination: (state, {total, lastPage}) => {
       state.pagination.total = total
@@ -65,9 +55,6 @@ export default {
     reset: state => Object.assign(state, getDefaultState()),
   },
   actions: {
-    loadTypes({commit}) {
-      return TaskService.getTypes().then(list => commit('fillTypes', list))
-    },
     loadTasks({commit, getters}, silent = false) {
       if (getters.viewType === 'calendar') {
         commit('prepareCriteriaForCalendarView')

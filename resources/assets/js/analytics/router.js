@@ -16,6 +16,7 @@ const Financial = () => import('@analytics/modules/Financial')
 const PL = () => import('@analytics/modules/Financial/PL')
 const Revenue = () => import('@analytics/modules/Financial/Revenue')
 const ConsolidatedBanks = () => import('@analytics/modules/Financial/ConsolidatedBanks')
+const AgentsIncome = () => import('@analytics/modules/Financial/AgentsIncome')
 const InternshipEffectiveness = () => import('@analytics/modules/Financial/InternshipEffectiveness')
 const Salary = () => import('@analytics/modules/Financial/Salary')
 const Sales = () => import('@analytics/modules/Sales')
@@ -161,6 +162,15 @@ const router = new Router({
           component: ConsolidatedBanks,
           meta: {
             title: "Сводный отчет по банкам",
+            permissions: ["analytic.read", "analytic.financial.read"]
+          },
+        },
+        {
+          name: "agents-income",
+          path: "/analytics/financial/agents-income",
+          component: AgentsIncome,
+          meta: {
+            title: "Доход агентов",
             permissions: ["analytic.read", "analytic.financial.read"]
           },
         },

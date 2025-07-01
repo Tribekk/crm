@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Base\Http\Resources\History;
 
+use App\Enums\CrmEventEnum;
 use App\Helper\FormatterHelper;
 use App\Modules\Crm\Modules\Base\Contracts\HistoryRecordInterface;
 use App\Modules\Tasks\Service\EstimateParser;
@@ -20,9 +21,9 @@ class TaskLogResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'event' => CrmEventEnum::TASK_LOG_RECORD,
             'id' => $this->id,
             'task_id' => $this->task_id,
-            'event' => 'task-log-record',
             'type' => $this->type,
             'content' => $this->content,
             'message' => FormatterHelper::prepareHtmlText($this->message),

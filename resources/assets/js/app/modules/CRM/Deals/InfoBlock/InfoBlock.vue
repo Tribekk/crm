@@ -71,7 +71,6 @@
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {priceFilter} from "@/js/api/filters/filters";
-import CrmService from "@/js/api/CRM/CrmService";
 import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import {handleRequestException} from "@app/util/helper";
@@ -270,7 +269,9 @@ export default {
       await this.loadDealHistory()
       await this.loadDealMails(this.deal.id)
       await this.loadDealCalls(this.deal.id)
-      await this.$refs.accountingDocumentsSection.loadDocuments()
+      if (!!this.$refs.accountingDocumentsSection) {
+        await this.$refs.accountingDocumentsSection.loadDocuments()
+      }
     },
     performReset() {
       this.resetDealToOriginal()

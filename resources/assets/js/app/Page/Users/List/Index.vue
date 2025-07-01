@@ -21,7 +21,7 @@
           <user-filter-block
             ref="userFilterBlock"
             :filter="filter"
-            :roles="roles"
+            :roles="roles.items"
           />
         </div>
       </div>
@@ -144,6 +144,7 @@ import tableFilterMixin from "@app/mixins/table-filter";
 import ApiPermissionService from "@/js/api/PermissionService";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 import {forget, hasStorage, objectStorage, remember} from "@/js/api/utils/storage";
+import {mapGetters} from "vuex";
 
 export default {
   name: 'Index',
@@ -162,8 +163,12 @@ export default {
         roles: [],
         types: [],
       },
-      roles: [],
     }
+  },
+  computed: {
+    ...mapGetters({
+      roles: 'list/roles',
+    }),
   },
   filters: {
     phoneFormat(v) {
@@ -182,7 +187,7 @@ export default {
       }
     }
     this.blockWatcher = true;
-    this.loadRoleList();
+    await this.$store.dispatch('list/loadRoles')
     await this.loadItems()
     this.blockWatcher = false;
   },
@@ -220,12 +225,8 @@ export default {
         this.$toast.error('Не удалось заблокировать');
       }
     },
-    async loadRoleList() {
-      const response = await ApiPermissionService.getRoleList() ?? [];
-      this.roles = response.items ?? [];
-    },
     getRoleTitle(role) {
-      return Object.values(this.roles).find(item => item.id === role)?.name || 'Не определена';
+      return Object.values(this.roles.items).find(item => item.id === role)?.name || 'Не определена';
     },
     clearFilter() {
       forget('users.filter');

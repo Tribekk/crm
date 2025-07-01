@@ -30,7 +30,7 @@ export default {
   computed: {
     ...mapGetters({
       filter: 'tasks/filter',
-      typesForSelect: 'tasks/typesForSelect',
+      taskTypes: 'list/taskTypes',
     }),
     filterList() {
       let list = {
@@ -44,7 +44,7 @@ export default {
           label: 'Тип задачи',
           value: 'type',
           type: 'select',
-          options: this.typesForSelect,
+          options: this.taskTypes.map(item => ({label: item.title, value: item.id})),
         },
         text: {
           label: 'Текст задачи',

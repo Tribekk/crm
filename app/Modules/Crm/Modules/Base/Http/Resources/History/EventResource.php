@@ -20,9 +20,13 @@ class EventResource extends JsonResource
         return [
             'id' => $this->crmEvent->id,
             'event' => $this->crmEvent->event,
-            'eventTitle' => __('crm::history.' . $this->crmEvent->event),
-            'content' => (object)$this->crmEvent->content,
+            'eventTitle' => $this->crmEvent->event->getTitle(),
+            'content' => new EventContentResource($this->crmEvent->content),
             'createdAt' => $this->crmEvent->created_at,
+            'user' => [
+                'id' => $this->crmEvent->user->id,
+                'fio' => $this->crmEvent->user->getShortFio(),
+            ],
         ];
     }
 }

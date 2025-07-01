@@ -1,5 +1,5 @@
 <template>
-  <div class="mb-4">
+  <div class="my-4">
     <div class="flex flex-col border p-2 comment-block">
       <div class="flex justify-space-between items-center text-gray-400">
         <div class="flex gap-3">
@@ -64,7 +64,7 @@ import {mapGetters} from "vuex";
 import ApiDealCommentService from "@/js/api/CRM/DealCommentService";
 
 export default {
-  name: "Comment",
+  name: "DealComment",
   filters: {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')
@@ -74,10 +74,6 @@ export default {
     record: {
       required: true,
       type: Object,
-    },
-    dealId: {
-      required: true,
-      type: String,
     },
   },
   data() {
@@ -90,6 +86,9 @@ export default {
     ...mapGetters({
       userId: 'user/id',
     }),
+    dealId() {
+      return this.$route.params.id
+    },
     isEditable() {
       return this.userId === this.record.user.id
     }

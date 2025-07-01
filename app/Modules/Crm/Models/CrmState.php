@@ -42,4 +42,9 @@ class CrmState extends Model
     {
         return CrmState::where('name', self::NEW_STATE)->first();
     }
+
+    public static function findByName(string $name): CrmState
+    {
+        return CrmState::where('name', $name)->first();
+    }
 }

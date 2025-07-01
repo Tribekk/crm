@@ -2,6 +2,8 @@ import CrmService from "@/js/api/CRM/CrmService";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import ApiTaskTypeService from "@/js/api/Directories/TaskTypeService";
 import ApiUserService from "@/js/api/UserService";
+import ApiPermissionService from "@/js/api/PermissionService";
+import ApiPositionService from "@/js/api/Directories/PositionService";
 
 export default {
   loadBoards({commit, state}) {
@@ -57,6 +59,20 @@ export default {
     if (state.userGroupByDepartment?.length > 0) return Promise.resolve(state.userGroupByDepartment)
     return ApiUserService.getGroupByDepartment().then(response => {
       commit('fillUserGroupByDepartment', response ?? []);
+      return response;
+    });
+  },
+  loadRoles({commit, state}, forcedly = false) {
+    if (state.roles?.length > 0 && !forcedly) return Promise.resolve(state.roles)
+    return ApiPermissionService.getRoleList().then(response => {
+      commit('fillRoles', response ?? []);
+      return response;
+    });
+  },
+  loadPositions({commit, state}, forcedly = false) {
+    if (state.positions?.length > 0 && !forcedly) return Promise.resolve(state.positions)
+    return ApiPositionService.getPositions().then(response => {
+      commit('fillPositions', response ?? []);
       return response;
     });
   },

@@ -54,7 +54,6 @@ export default {
       pagination: 'tasks/pagination',
       filter: 'tasks/filter',
       isTaskListLoading: 'tasks/isTaskListLoading',
-      typesForSelect: 'tasks/typesForSelect',
       viewType: 'tasks/viewType',
     }),
     query() {
@@ -82,7 +81,6 @@ export default {
     } else {
       this.fillViewType(storage('crm.tasks.view', 'table'))
     }
-    await this.loadTypes()
   },
   beforeDestroy() {
     this.resetStore()
@@ -91,9 +89,6 @@ export default {
     ...mapMutations({
       resetStore: 'tasks/reset',
       fillViewType: 'tasks/fillViewType',
-    }),
-    ...mapActions({
-      loadTypes: 'tasks/loadTypes',
     }),
     showAddTaskModal() {
       this.$refs.createTaskModal.show()

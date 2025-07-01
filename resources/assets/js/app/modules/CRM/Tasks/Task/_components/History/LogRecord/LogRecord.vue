@@ -6,9 +6,7 @@
       <div>{{ record.createdAt | dateTimeSeconds }}</div>
       <div> {{ getTitle(record) }}</div>
     </div>
-    <div class="word-break-all">
-      {{ record.message }}
-    </div>
+    <div class="word-break-all" v-html="record.message" />
     <div>
       Инициатор: {{ record.user.fio }}
     </div>

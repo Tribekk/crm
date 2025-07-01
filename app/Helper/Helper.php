@@ -39,6 +39,30 @@ class Helper
     }
 
     /**
+     * Объединение ФИО клиента (кратко)
+     *
+     * @param string|null $firstname
+     * @param string|null $lastname
+     * @param string|null $middlename
+     *
+     * @return string|null
+     */
+    public static function shortFio(?string $firstname = null, ?string $lastname = null, ?string $middlename = null): ?string
+    {
+        $fio = [];
+        if (!empty(trim($lastname))) {
+            $fio[] = trim($lastname);
+        }
+        if (!empty(trim($firstname))) {
+            $fio[] = mb_substr(trim($firstname), 0, 1) . '.';
+        }
+        if (!empty(trim($middlename))) {
+            $fio[] = mb_substr(trim($middlename), 0, 1) . '.';
+        }
+        return empty($fio) ? null : implode(' ', $fio);
+    }
+
+    /**
      * Преобразует объект в массив
      *
      * @param object|array $object

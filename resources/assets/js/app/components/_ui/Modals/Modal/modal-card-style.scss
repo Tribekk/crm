@@ -118,8 +118,8 @@ $gray-light: #f3f4f6;
     .section-actions-bar {
       background-color: $purple-soft;
       border-radius: 1rem;
-      padding: 1rem;
-      margin-top: 1rem;
+      padding: 0.6rem;
+      margin-top: 0;
       display: flex;
       justify-content: flex-end;
       gap: 1rem;
@@ -188,6 +188,7 @@ $gray-light: #f3f4f6;
     min-width: 0;  
     text-align: center;
     line-height: 1.2; 
+    box-shadow: inset 0 0 0 1px #d1d5db; 
   }
 }
 }

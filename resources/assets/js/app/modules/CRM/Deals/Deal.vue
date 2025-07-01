@@ -121,3 +121,9 @@ export default {
 <script setup>
 import UiWidgetCard from "@app/components/_ui/redesign/UiWidgetCard.vue";
 </script>
+
+ <style lang="scss">
+.app-header-wrapper {
+    margin-bottom: 50px !important;
+}
+</style>

@@ -21,7 +21,7 @@
           <user-filter-block
             ref="userFilterBlock"
             :filter="filter"
-            :roles="roles"
+            :roles="roles.items"
           />
         </div>
       </div>
@@ -226,7 +226,7 @@ export default {
       }
     },
     getRoleTitle(role) {
-      return Object.values(this.roles).find(item => item.id === role)?.name || 'Не определена';
+      return Object.values(this.roles.items).find(item => item.id === role)?.name || 'Не определена';
     },
     clearFilter() {
       forget('users.filter');

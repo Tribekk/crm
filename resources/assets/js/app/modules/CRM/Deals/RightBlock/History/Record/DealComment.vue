@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="my-4">
     <div class="flex flex-col border p-2 comment-block">
       <div class="flex justify-space-between items-center text-gray-400">
         <div class="flex gap-3">

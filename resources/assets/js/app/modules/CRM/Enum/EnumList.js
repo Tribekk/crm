@@ -1,11 +1,18 @@
 import AbstractEnum from "../../../../api/Enums/AbstractEnum";
 
 class CrmEventEnum extends AbstractEnum {
+  static DEAL_CREATED = new CrmEventEnum('deal-created', 'Сделка создана')
+  static DEAL_UPDATED = new CrmEventEnum('deal-updated', 'Сделка обновлена')
+  static DEAL_COMMISSION_UPDATED = new CrmEventEnum('deal-commission-updated', 'Комиссия обновлена')
+  static COMPANY_CREATED = new CrmEventEnum('company-created', 'Компания создана')
+  static COMPANY_UPDATED = new CrmEventEnum('company-updated', 'Компания обновлена')
   static DEAL_COMMENT = new CrmEventEnum('deal-comment', 'Комментарий к сделке')
   static LOG_RECORD = new CrmEventEnum('log-record', 'Событие')
   static TASK = new CrmEventEnum('task', 'Задача')
   static TASK_LOG_RECORD = new CrmEventEnum('task-log-record', 'Событие в задаче')
   static TASK_COMMENT = new CrmEventEnum('task-comment', 'Комментарий к задаче')
+  static BID_CREATED = new CrmEventEnum('bid-created', 'Заявка создана')
+  static BID_STATUS_CHANGE = new CrmEventEnum('bid-status-change', 'Изменён статус заявки')
 }
 
 class CompanySourceType extends AbstractEnum {

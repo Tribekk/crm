@@ -8,14 +8,13 @@
 <script>
 
 import {mapGetters} from "vuex";
-import BidCreatedEvent from "@app/modules/CRM/Deals/RightBlock/Main/Bid/BidCreatedEvent.vue";
-import BidStatusChangeEvent from "@app/modules/CRM/Deals/RightBlock/Main/Bid/BidStatusChangeEvent.vue";
-import CommentEvent from "@app/modules/CRM/Deals/RightBlock/Main/Comment/Comment.vue";
+import BidCreatedEvent from "@app/modules/CRM/Deals/RightBlock/History/Record/Bid/BidCreatedEvent.vue";
+import BidStatusChangeEvent from "@app/modules/CRM/Deals/RightBlock/History/Record/Bid/BidStatusChangeEvent.vue";
 import TaskLog from "@app/modules/CRM/Deals/RightBlock/Task/TaskLog.vue";
 
 export default {
   name: "RightBlockTask",
-  components: {TaskLog, CommentEvent, BidStatusChangeEvent, BidCreatedEvent},
+  components: {TaskLog, BidStatusChangeEvent, BidCreatedEvent},
   computed: {
     ...mapGetters({
       history: 'deal/dealHistory'

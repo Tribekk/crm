@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Bid\Events;
 
+use App\Enums\CrmEventEnum;
 use App\Modules\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Modules\Crm\Modules\Deal\Events\AbstractEvent;
 use Illuminate\Bus\Queueable;
@@ -31,7 +32,7 @@ class BidCreated extends AbstractEvent
 
     public function getSlug(): string
     {
-        return 'bid-created';
+        return CrmEventEnum::BID_CREATED->value;
     }
 
     public function getContent(): array

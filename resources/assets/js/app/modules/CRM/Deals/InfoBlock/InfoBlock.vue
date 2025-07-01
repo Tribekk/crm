@@ -44,7 +44,7 @@
       </div>
 
     <!-- Динамический компонент -->
-    <div class="flex-1 overflow-y-auto relative">
+    <div class="flex-1 overflow-y-auto relative"  :style="{ maxHeight: 'calc(100vh - 295px)' }">
       <component :is="section" :ref="section" />
     </div>
 

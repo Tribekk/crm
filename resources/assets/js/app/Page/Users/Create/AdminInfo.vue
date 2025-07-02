@@ -3,7 +3,7 @@
     <div class="col-12 mt-2">
       <label>Роли пользователя</label>
       <div class="row">
-        <div v-for="role in roles" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
+        <div v-for="role in roles.items" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
           <input
             :id="'role-' + role.name"
             v-model="user.roles"

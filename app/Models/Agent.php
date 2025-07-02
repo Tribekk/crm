@@ -4,17 +4,15 @@ namespace App\Models;
 
 use App\Enums\PartnerTypeEnum;
 use App\Enums\PlatformEnum;
-use App\Helper\Helper;
 use App\Models\Entity\Entity;
-use App\Models\Traits\Contactable;
 use App\Modules\Crm\Models\CrmDeal;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
 /**
@@ -32,7 +30,7 @@ use Illuminate\Support\Collection;
  * @property ?string         $contact_email                         Email
  * @property ?string         $contact_site                          Сайт
  *
- * @property-read Entity     $entity                                Организация агента
+ * @property-read Collection<Entity>  $entities             Организации агента
  * @property-read Collection<CrmDeal> $deals                Сделки
  * @property-read Collection<User>    $managers             Менеджеры, за которыми закреплен агент
  */
@@ -48,6 +46,14 @@ class Agent extends Model
     public function entity(): HasOne
     {
         return $this->hasOne(Entity::class, 'id', 'entity_id');
+    }
+
+    /**
+     * @return BelongsToMany
+     */
+    public function entities(): BelongsToMany
+    {
+        return $this->belongsToMany(Entity::class, 'agent_entities');
     }
 
     public function deals(): BelongsToMany

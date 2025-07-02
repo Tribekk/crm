@@ -122,6 +122,7 @@ class CreateDealRequest extends FormRequest
             'agents' => ['nullable', 'array'],
             'agents.*.id' => ['nullable', 'string'],
             'agents.*.agent_id' => ['nullable', 'string'],
+            'agents.*.entity_id' => ['nullable', 'string'],
             'agents.*.commission' => ['nullable', 'numeric'],
             'agents.*.payment_status' => ['nullable', 'string', Rule::in(DealAgentPaymentStatus::plain())],
             'agents.*.removable' => ['nullable', 'boolean'],

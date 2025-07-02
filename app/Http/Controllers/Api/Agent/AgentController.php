@@ -10,7 +10,6 @@ use App\Http\Resources\Agent\AgentCollectionPaginateResources;
 use App\Http\Resources\Agent\AgentCollectionResources;
 use App\Http\Resources\Agent\AgentDealsResource;
 use App\Http\Resources\Agent\AgentResources;
-use App\Http\Resources\User\UserShortResources;
 use App\Models\Agent;
 use App\Models\User;
 use App\Service\Agent\AgentService;

@@ -89,7 +89,12 @@ export default {
       this.$refs.createAgent.show()
     },
     change(agentId) {
-      const agent = {...this.agentBlueprint, agent_id: agentId}
+      const entities = this.agents.find(a => a.id === agentId).entities
+      const agent = {
+        ...this.agentBlueprint,
+        agent_id: agentId,
+        entity_id: entities.length > 0 ? entities[0].id : null
+      }
       this.deal.agents.unshift(agent)
       if (!!this.dealAgentId) {
         const i = this.deal.agents.findIndex(agent => agent.agent_id === this.dealAgentId)

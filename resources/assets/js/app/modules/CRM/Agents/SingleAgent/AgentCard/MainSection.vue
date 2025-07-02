@@ -146,108 +146,46 @@
           </div>
         </div>
       </template>
-
-      <!-- Организация -->
-      <template v-if="isOrg">
-        <div class="col-span-3 text-gray-400 my-2 font-bold">Организация агента</div>
-
-        <div class="col-span-1 text-gray-400 flex items-center">ИНН</div>
-        <div class="col-span-2">
-          <inn-search
-            ref="innSearch"
-            v-model="agent.entity.inn"
-            @update="innUpdate"
-            :disabled="readonly"
-          />
-        </div>
-
-        <div class="col-span-1 text-gray-400 flex items-center">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
-        <div class="col-span-2">
-          <input
-            v-model="agent.entity.ogrn"
-            class="form-control"
-            type="text"
-            autocomplete="off"
-            :disabled="readonly"
-          />
-        </div>
-
-        <div v-if="!isIP" class="col-span-1 text-gray-400 flex items-center">КПП</div>
-        <div v-if="!isIP" class="col-span-2">
-          <input
-            v-model="agent.entity.kpp"
-            class="form-control"
-            type="text"
-            autocomplete="off"
-            :disabled="readonly"
-          />
-        </div>
-
-        <div class="col-span-1 text-gray-400 flex items-center">Наименование (сокращенное)</div>
-        <div class="col-span-2">
-          <input
-            v-model="agent.entity.short_name"
-            class="form-control"
-            type="text"
-            autocomplete="off"
-            :disabled="readonly"
-          />
-        </div>
-
-        <div class="col-span-1 text-gray-400 flex items-center">Адрес</div>
-        <div class="col-span-2">
-          <input
-            v-model="agent.entity.address"
-            class="form-control"
-            type="text"
-            autocomplete="off"
-            :disabled="readonly"
-          />
-        </div>
-
-        <div class="col-span-1 text-gray-400 flex items-center">БИК банка</div>
-        <div class="col-span-2">
-          <input
-            v-model="agent.entity.bank_bik"
-            @change="loadBankByBik"
-            class="form-control"
-            type="text"
-            autocomplete="off"
-            :disabled="readonly"
-          />
-        </div>
-
-        <div class="col-span-1 text-gray-400 flex items-center">Банк</div>
-        <div class="col-span-2">
-          <input
-            v-model="agent.entity.bank_name"
-            class="form-control"
-            type="text"
-            disabled
-          />
-        </div>
-
-        <div class="col-span-1 text-gray-400 flex items-center">Корр. счет</div>
-        <div class="col-span-2">
-          <input
-            v-model="agent.entity.bank_correspondent_account"
-            class="form-control"
-            type="text"
-            disabled
-          />
-        </div>
-
-        <div class="col-span-1 text-gray-400 flex items-center">Расчетный счет</div>
-        <div class="col-span-2">
-          <input
-            v-model="agent.entity.bank_account_number"
-            class="form-control"
-            type="text"
-            :disabled="readonly"
-          />
-        </div>
-      </template>
     </div>
+
+    <!-- Организация -->
+    <template v-if="isOrg">
+      <div class="p-4 grid grid-cols-3 gap-2">
+        <div class="col-span-3 text-gray-400 my-2 font-bold">
+          <div class="flex items-center justify-space-between">
+            Организации агента
+            <button
+              v-if="!readonly"
+              @click="addEntity"
+              class="btn-link ml-2 cursor-pointer"
+              v-tooltip="'Добавить организацию'"
+            >
+              <i class="pi pi-plus-circle text-lg mr-2"/>
+            </button>
+          </div>
+        </div>
+        <div class="col-span-3 text-gray-400 my-2">
+          <button
+            v-for="(entity, i) in agentEntities"
+            :key="entity.id"
+            class="btn btn-sm mb-1 mr-1"
+            :class="{
+              'btn-primary': currentEntityIndex === i
+            }"
+            @click="currentEntityIndex = i"
+          >
+            {{ entity.short_name ?? entity.inn ?? 'Новая' }}
+          </button>
+        </div>
+      </div>
+      <main-entity-section
+        v-if="currentEntityIndex !== null"
+        v-model="agent.entities[currentEntityIndex]"
+        @change="entityChange"
+        @remove="entityRemove"
+      />
+    </template>
+
   </div>
 </template>
 
@@ -258,13 +196,13 @@ import {fioSplit, isIp} from "@app/util/helper";
 import {PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
-import ApiUserService from "@/js/api/UserService";
 import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
 import {mapGetters} from "vuex";
+import MainEntitySection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/MainEntitySection.vue";
 
 export default {
   name: "MainSection",
-  components: {UserMultiSelect, YoDatePicker, YoSelect, InnSearch},
+  components: {MainEntitySection, UserMultiSelect, YoDatePicker, YoSelect, InnSearch},
   props: {
     agent: {
       type: Object,
@@ -284,6 +222,7 @@ export default {
       partnerType: Object.values(PartnerType),
       platformType,
       managerSelectedValue: {selected: [], type: 'list'},
+      currentEntityIndex: null
     };
   },
   async mounted() {
@@ -292,19 +231,20 @@ export default {
       ...this.managerSelectedValue,
       selected: this.agent.managers.map(item => item.id),
     }
+    this.currentEntityIndex = this.agentEntities.length !== 0 ? 0 : null
   },
   computed: {
     ...mapGetters({
       userGroupByDepartment: 'list/userGroupByDepartment',
     }),
+    agentEntities() {
+      return this.agent.entities.filter(entity => !entity.removable)
+    },
     agentId() {
       return this.$route.params.id
     },
     isNewAgent() {
       return !this.agentId
-    },
-    isIP() {
-      return isIp(this.agent.entity.inn)
     },
     isOrg() {
       return this.agent.type === PartnerType.ORG.id
@@ -331,64 +271,31 @@ export default {
     managersChange(selectedManagers) {
       let managers = [];
       this.userGroupByDepartment.forEach((department => {
-          const users = department.users
-            .filter(user => selectedManagers.selected.includes(user.id))
-            .map(user => {
-              return {id: user.id, fio: user.fio}
-            })
+        const users = department.users
+          .filter(user => selectedManagers.selected.includes(user.id))
+          .map(user => {
+            return {id: user.id, fio: user.fio}
+          })
         managers = managers.concat(users);
       }))
       this.agent.managers = managers
     },
-    innUpdate(companies) {
-      if (companies.length === 0) return;
-      this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
-      if (this.companies.length === 0) {
-        this.companies = companies;
-      }
-      const company = this.companies.find(item => item.source === 'CRM_COMPANY');
-      this.sourceCompanyId = !!company ? company.id : this.companies[0].id;
-      this.selectCompany();
-    },
-    selectCompany() {
-      const company = this.companies.find(c => c.id === this.sourceCompanyId);
-      const entity = {
-        ...this.agent.entity,
-        inn: company.inn,
-        kpp: company.kpp,
-        ogrn: company.ogrn,
-        address: company.address?.str ?? null,
-        short_name: company.shortName,
-      }
-      this.$emit('change', {
-        ...this.agent,
-        last_name: company.director.lastName ?? null,
-        first_name: company.director.firstName ?? null,
-        middle_name: company.director.middleName ?? null,
-        position: company.director.position ?? null,
-        entity
+    addEntity() {
+      this.agent.entities.push({
+        id: null,
+        inn: null,
       })
+      this.currentEntityIndex = this.agent.entities.length - 1
     },
-    loadBankByBik() {
-      this.$emit('change', {
-        ...this.agent,
-        entity: {
-          ...this.agent.entity,
-          bank_name: null,
-          bank_correspondent_account: null,
-        }
+    entityChange(entity) {
+      this.agent.entities.splice(this.currentEntityIndex, 1, entity)
+    },
+    entityRemove() {
+      this.agent.entities.splice(this.currentEntityIndex, 1, {
+        ...this.agent.entities[this.currentEntityIndex],
+        removable: true
       })
-      this.$loader.show()
-      this.$server.get('/bank/search/' + this.agent.entity.bank_bik).then(response => {
-        this.$emit('change', {
-          ...this.agent,
-          entity: {
-            ...this.agent.entity,
-            bank_name: response.data.data.name,
-            bank_correspondent_account: response.data.data.ks,
-          }
-        })
-      }).finally(() => this.$loader.hide());
+      this.currentEntityIndex = this.agentEntities.length !== 0 ? 0 : null
     },
   },
   watch: {},

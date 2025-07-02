@@ -6,7 +6,7 @@
         v-if="$store.getters['user/hasPermission']('user.write')"
         class="row"
       >
-        <div v-for="role in roles" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
+        <div v-for="role in roles.items" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
           <input
             :id="'role-' + role.id"
             v-model="userAccess.roles"

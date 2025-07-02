@@ -162,6 +162,7 @@ export default {
         hideBlock: false,
         roles: [],
         types: [],
+        departments: [],
       },
     }
   },

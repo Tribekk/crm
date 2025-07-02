@@ -43,11 +43,6 @@ class Agent extends Model
         'source_type' => PlatformEnum::class,
     ];
 
-    public function entity(): HasOne
-    {
-        return $this->hasOne(Entity::class, 'id', 'entity_id');
-    }
-
     /**
      * @return BelongsToMany
      */

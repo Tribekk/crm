@@ -32,6 +32,7 @@ class AgentCollectionEntityResources extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->entity->id,
             'short_name' => $this->entity->short_name,
             'inn' => $this->entity->inn,
         ];

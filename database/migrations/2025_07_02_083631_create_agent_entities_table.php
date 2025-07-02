@@ -16,9 +16,9 @@ return new class extends Migration
     {
         Schema::create('agent_entities', function (Blueprint $table) {
             $table->uuid('id');
-            $table->uuid('agent_id')->unique();
+            $table->uuid('agent_id');
             $table->foreign('agent_id')->references('id')->on('agents');
-            $table->uuid('entity_id')->unique();
+            $table->uuid('entity_id');
             $table->foreign('entity_id')->references('id')->on('entities');
         });
         $agents = Agent::whereNotNull('entity_id')->get();

@@ -34,7 +34,9 @@ class TaskLogResource extends JsonResource
             ],
             'task' => $this->task,
             'task_title' => $this->task->message,
-            'task_responsible_fio' => $this->task->responsibleUser->fio,
+            'task_responsible_fio' => $this->task->responsibleUser
+                ? $this->task->responsibleUser->fio
+                : null,
             'task_estimate' => (new EstimateParser())->toString($this->task->estimate_in_minutes * 60),
         ];
     }

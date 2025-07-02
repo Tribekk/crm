@@ -180,8 +180,8 @@ export default {
   async created() {
     this.state = { ...this.deal.state };
     if (!this.isNewDeal) {
-      const sectionName = storage('crm.deals.info-block', 'main')
-      this.section = (this.sections[sectionName]?.isShow ?? true) ? sectionName : 'main';
+      const sectionName = storage('crm.deals.info-block', 'MainSection')
+      this.section = (this.sections[sectionName]?.isShow ?? true) ? sectionName : 'MainSection';
     }
     this.$store.dispatch('list/loadUserEmployees')
     await this.$store.dispatch('list/loadBoardVerbose')
@@ -193,7 +193,7 @@ export default {
       DealSourceType,
       DealProductType,
       DealSourceChannel,
-      section: 'main',
+      section: 'MainSection',
       state: {},
     }
   },
@@ -296,7 +296,7 @@ export default {
       immediate: true,
       async handler() {
         if (!this.isNewDeal) return
-        this.section = 'main';
+        this.section = 'MainSection';
         this.fillDealFromBlueprint()
         await this.loadDealHistory()
         this.autofill();
@@ -305,7 +305,7 @@ export default {
     'deal.id': {
       immediate: true,
       async handler() {
-        this.section = 'main';
+        this.section = 'MainSection';
         await this.loadDealHistory()
       }
     },

@@ -348,6 +348,7 @@ export default {
       return this.agents.filter(a => !selectedAgents.includes(a.id));
     },
     agentEntities(agentId) {
+      if (!agentId) return []
       return this.agents.find(agent => agent.id === agentId).entities;
     },
     addAgent() {

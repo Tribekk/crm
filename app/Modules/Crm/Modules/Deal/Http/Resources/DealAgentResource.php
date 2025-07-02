@@ -26,6 +26,7 @@ class DealAgentResource extends JsonResource
         return [
             'id' => $this->agent->id,
             'agent_id' => $this->agent->agent_id,
+            'entity_id' => $this->agent->entity_id,
             'commission' => $this->agent->commission,
             'payment_status' => $this->agent->payment_status,
             'contacts' => AgentContactResources::collection(($this->agent->agent->getAllowedContacts($user))),

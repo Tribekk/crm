@@ -56,7 +56,6 @@ export default {
     this.$store.dispatch('list/loadDepartments')
   },
   async mounted() {
-    this.$refs.dealModal.show()
     this.fillDealFromBlueprint()
   },
   methods: {
@@ -70,9 +69,6 @@ export default {
       fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
       resetStore: 'deal/reset',
     }),
-    hide() {
-      this.$refs.dealModal.hide();
-    },
     onHideDeal() {
       this.$router.go(-1)
     },

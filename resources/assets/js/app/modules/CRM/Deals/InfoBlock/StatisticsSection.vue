@@ -128,6 +128,18 @@
               :disabled="!isEditable"
             />
           </div>
+          <template v-if="agentEntities(agent.agent_id).length > 1">
+            <div class="col-span-1 text-gray-400 flex items-center">Компания агента</div>
+            <div class="col-span-2">
+              <yo-select
+                v-model="agent.entity_id"
+                :list="agentEntities(agent.agent_id)"
+                class="flex-1"
+                option-key="short_name"
+                value-key="id"
+              />
+            </div>
+          </template>
           <div class="col-span-1 text-gray-400 flex items-center">Комиссия</div>
           <div class="col-span-2">
             <yo-currency-input
@@ -329,18 +341,23 @@ export default {
     },
     issuedChannelOnChange() {
       if (!!this.deal.issuedBank) return
-      this.fillDeal({ ...this.deal, issuedBank: (DealIssuedChannel.from(this.deal.issuedChannel)).title})
+      this.fillDeal({...this.deal, issuedBank: (DealIssuedChannel.from(this.deal.issuedChannel)).title})
     },
     availableAgents(agentId) {
       const selectedAgents = this.deal.agents.filter(a => !!a.agent_id && a.agent_id !== agentId).map(a => a.agent_id);
       return this.agents.filter(a => !selectedAgents.includes(a.id));
     },
+    agentEntities(agentId) {
+      return this.agents.find(agent => agent.id === agentId).entities;
+    },
     addAgent() {
       this.addAgentFromBlueprint()
     },
     changeAgent(i, agentId) {
+      const entities = this.agentEntities(agentId);
       this.deal.agents.splice(i, 1, {
         agent_id: agentId,
+        entity_id: entities.length > 0 ? entities[0].id : null,
         commission: 0,
         payment_status: DealAgentPaymentStatus.NOT.id,
         contacts: [],
@@ -351,7 +368,7 @@ export default {
       if (!user) return
       this.fillDeal({
         ...this.deal,
-        department: { ...user.department }
+        department: {...user.department}
       })
     },
     async recalculate() {

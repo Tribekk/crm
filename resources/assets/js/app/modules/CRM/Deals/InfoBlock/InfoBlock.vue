@@ -18,7 +18,7 @@
           </div>
         </div>
         <div v-if="!isNewDeal" class="mt-2">
-          {{ deal.board.title }}
+          {{ deal.board?.title ?? '-' }}
         </div>
         <div v-if="!isNewDeal">
           <deal-state-select
@@ -27,7 +27,7 @@
             @change="onStateChange"
             :disable="isNewDeal"
           />
-          <span v-else-if="!!deal.state">{{ deal.state.title }}</span>
+          <span v-else-if="!!deal.state">{{ deal.state.title ?? '-' }}</span>
         </div>
       </div>
 

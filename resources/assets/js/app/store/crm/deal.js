@@ -5,7 +5,13 @@ import {DealAgentPaymentStatus} from "@app/modules/CRM/Enum/EnumList";
 
 const getDefaultState = () => {
   return {
-    deal: {},
+    deal: {
+      company: {
+        entity: {
+          inn: '',
+        },
+      },
+    },
     originalDeal: {},
     dealHistory: [],
     dealRelated: [],
@@ -61,6 +67,7 @@ const getDefaultState = () => {
     },
     agentBlueprint: {
       agent_id: null,
+      entity_id: null,
       commission: 0,
       payment_status: DealAgentPaymentStatus.NOT.id,
       contacts: [],

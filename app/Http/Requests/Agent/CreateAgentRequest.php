@@ -53,16 +53,17 @@ class CreateAgentRequest extends FormRequest
             'contact_site' => ['nullable', 'string'],
             'type' => ['required', 'string', Rule::in(PartnerTypeEnum::plain())],
             'platform' => ['nullable', 'string', Rule::in(PlatformEnum::plain())],
-            'entity' => ['required', 'array'],
-            'entity.short_name' => ['nullable', 'string'],
-            'entity.inn' => ['nullable', 'string', new InnRule()],
-            'entity.kpp' => ['nullable', 'string'],
-            'entity.ogrn' => ['nullable', 'string', new OgrnRule()],
-            'entity.address' => ['nullable', 'string'],
-            'entity.bank_account_number' => ['nullable', 'string'],
-            'entity.bank_bik' => ['nullable', 'string'],
-            'entity.bank_correspondent_account' => ['nullable', 'string'],
-            'entity.bank_name' => ['nullable', 'string'],
+            'entities' => ['nullable', 'array'],
+            'entities.*.id' => ['nullable', 'string'],
+            'entities.*.short_name' => ['nullable', 'string'],
+            'entities.*.inn' => ['nullable', 'string', new InnRule()],
+            'entities.*.kpp' => ['nullable', 'string'],
+            'entities.*.ogrn' => ['nullable', 'string', new OgrnRule()],
+            'entities.*.address' => ['nullable', 'string'],
+            'entities.*.bank_account_number' => ['nullable', 'string'],
+            'entities.*.bank_bik' => ['nullable', 'string'],
+            'entities.*.bank_correspondent_account' => ['nullable', 'string'],
+            'entities.*.bank_name' => ['nullable', 'string'],
             'contacts' => ['nullable', 'array'],
             'contacts.*.id' => ['nullable', 'string'],
             'contacts.*.fio' => ['nullable', 'string'],
@@ -89,25 +90,25 @@ class CreateAgentRequest extends FormRequest
         $dto->contact_site = $this->contact_site;
         $dto->birth_date = $this->birth_date;
         $dto->managers = collect($this->managers ?? [])->map(fn($manager) => $manager['id'])->toArray();
+        $dto->entities = collect($this->entities ?? [])->map(fn($entity) => $this->toEntityDto($entity))->toArray();
         return $dto;
     }
 
-    public function toEntityDto(): EntityDto
+    public function toEntityDto(mixed $entity): EntityDto
     {
         $dto = new EntityDto();
-        $dto->inn = $this->entity['inn'] ?? null;
-        $dto->kpp = $this->entity['kpp'] ?? null;
-        $dto->ogrn = $this->entity['ogrn'] ?? null;
-        $dto->shortName = $this->entity['short_name'] ?? null;
-        $dto->fullName = $this->entity['short_name'] ?? null;
-        $dto->address = $this->entity['address'] ?? null;
-        $dto->contactEmail = $this->contact_email ?? null;
-        $dto->contactPhone = $this->contact_phone ?? null;
-        $dto->contactSite = $this->contact_site ?? null;
-        $dto->bankName = $this->entity['bank_name'] ?? null;
-        $dto->bankBik = $this->entity['bank_bik'] ?? null;
-        $dto->bankAccountNumber = $this->entity['bank_account_number'] ?? null;
-        $dto->bankCorrespondentAccount = $this->entity['bank_correspondent_account'] ?? null;
+        $dto->id = $entity['id'] ?? null;
+        $dto->inn = $entity['inn'] ?? null;
+        $dto->kpp = $entity['kpp'] ?? null;
+        $dto->ogrn = $entity['ogrn'] ?? null;
+        $dto->shortName = $entity['short_name'] ?? null;
+        $dto->fullName = $entity['short_name'] ?? null;
+        $dto->address = $entity['address'] ?? null;
+        $dto->bankName = $entity['bank_name'] ?? null;
+        $dto->bankBik = $entity['bank_bik'] ?? null;
+        $dto->bankAccountNumber = $entity['bank_account_number'] ?? null;
+        $dto->bankCorrespondentAccount = $entity['bank_correspondent_account'] ?? null;
+        $dto->removable = $entity['removable'] ?? false;
         return $dto;
     }
 

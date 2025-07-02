@@ -7,7 +7,7 @@
         label="Загрузить файлы"
         @input="upload"
       />
-      <button class="btn btn-primary btn-sm inline-block" @click="$refs.fileCloudModal.show()">
+      <button class="btn btn-primary btn-sm inline-block mt-2" @click="$refs.fileCloudModal.show()">
         <i class="pi pi-plus-circle mr-2"/>
         Прикрепить файлы
       </button>

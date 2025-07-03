@@ -158,8 +158,6 @@ readonly class DealService
             $company = $this->companyService->updateOrCreate($dto->company, $user);
         }
 
-        $deal = DealStateService::stateUpdate($deal, $dto);
-
         $deal->title = $dto->title;
         $deal->preliminary_budget = $dto->preliminaryBudget;
         $deal->planned_date = $dto->plannedDate;
@@ -191,6 +189,7 @@ readonly class DealService
         $deal->accounting_package = $dto->accountingPackage;
         $deal = $this->customerUpdate($deal, $dto);
         $deal = $this->beneficiaryUpdate($deal, $dto);
+        $deal = DealStateService::stateUpdate($deal, $dto);
         $deal->save();
 
         (new DealAgentService($deal))->sync($dto->agents, $user);

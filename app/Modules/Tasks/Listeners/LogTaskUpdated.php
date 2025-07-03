@@ -27,8 +27,8 @@ class LogTaskUpdated
             $log->type = EventType::ESTIMATE_CHANGE;
         }
 
-        $oldRecord = [];
-        $newRecord = [];
+        $oldRecord = ['type_id' => $task->type_id];
+        $newRecord = ['type_id' => $task->type_id];
 
         if ($task->isDirty('estimate_in_minutes')) {
             $oldRecord['estimate_in_minutes'] = $task->getOriginal('estimate_in_minutes');

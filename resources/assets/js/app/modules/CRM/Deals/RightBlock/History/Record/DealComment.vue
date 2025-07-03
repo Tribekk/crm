@@ -23,7 +23,7 @@
       <div v-if="isEditable && editing">
         <textarea v-model="message" rows="10" />
       </div>
-      <div v-else class="word-break-all" v-html="record.prepareHtmlMessage" />
+      <div v-else class="word-break-all mt-2" v-html="record.prepareHtmlMessage" />
       <div v-if="record.updatedAt !== record.createdAt && !editing" class="text-gray-400 text-right text-sm">
         <div>Изменено: {{ record.updatedAt | dateTimeSeconds }}</div>
       </div>

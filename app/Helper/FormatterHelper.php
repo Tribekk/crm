@@ -14,12 +14,12 @@ class FormatterHelper
      *
      * @link https://morpher.ru/php/extension/
      *
-     * @param string $string - фраза для склонения
-     * @param string $type   - падеж ['im', 'rod', 'dat', 'vin', 'tvor', 'predl', 'predl-o']
+     * @param string|null $string $string - фраза для склонения
+     * @param string      $type   - падеж ['im', 'rod', 'dat', 'vin', 'tvor', 'predl', 'predl-o']
      *
      * @return string
      */
-    public static function inflect(string $string = '', string $type = 'rod'): string
+    public static function inflect(string|null $string = null, string $type = 'rod'): string
     {
         if (empty($string)) {
             return '';

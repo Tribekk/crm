@@ -38,7 +38,7 @@ class DealCommentResource extends JsonResource
             'updatedAt' => $this->comment->updated_at,
             'user' => [
                 'id' => $this->comment->user->id,
-                'fio' => $this->comment->user->fio,
+                'fio' => $this->comment->user->getShortFio(),
             ],
             'files' => $this->comment->files->map(fn($file) => [
                 'id' => File::basename($file->id),

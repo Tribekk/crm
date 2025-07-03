@@ -4,40 +4,77 @@ namespace App\Modules\Crm\Modules\Base\Http\Resources\History;
 
 use App\Enums\CrmEventEnum;
 use App\Helper\FormatterHelper;
-use App\Modules\Crm\Modules\Base\Contracts\HistoryRecordInterface;
-use App\Modules\Tasks\Service\EstimateParser;
+use App\Models\TaskType;
+use App\Models\User;
+use App\Modules\Tasks\Enums\EventType;
+use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Models\TaskLog;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class TaskLogResource extends JsonResource
 {
     public function __construct(
-        private readonly HistoryRecordInterface $task,
+        private readonly TaskLog $record,
     )
     {
-        parent::__construct($this->task);
+        parent::__construct($this->record);
     }
 
     public function toArray(Request $request): array
     {
-        return [
+        $response = [
             'event' => CrmEventEnum::TASK_LOG_RECORD,
-            'id' => $this->id,
-            'task_id' => $this->task_id,
-            'type' => $this->type,
-            'content' => $this->content,
-            'message' => FormatterHelper::prepareHtmlText($this->message),
-            'createdAt' => $this->created_at,
+            'id' => $this->record->id,
+            'task_id' => $this->record->task_id,
+            'task_type' => TaskType::find($this->record->content['new']['type_id'] ?? null)->title ?? null,
+            'type' => $this->record->type,
+            'content' => $this->record->content,
+            'created_at' => $this->record->created_at,
             'user' => [
-                'id' => $this->user->id,
-                'fio' => $this->user->fio,
+                'id' => $this->record->user->id,
+                'fio' => $this->record->user->getShortFio(),
             ],
-            'task' => $this->task,
-            'task_title' => $this->task->message,
-            'task_responsible_fio' => $this->task->responsibleUser
-                ? $this->task->responsibleUser->fio
-                : null,
-            'task_estimate' => (new EstimateParser())->toString($this->task->estimate_in_minutes * 60),
+        ];
+        if ($this->record->type === EventType::CREATED) {
+            $response['task'] = $this->getCreatedTask();
+        }
+        if ($this->record->type === EventType::STATUS_CHANGE) {
+            $before = TaskStatus::tryFrom($this->record->content['old']['status'] ?? null);
+            $response['before'] = $before ? [
+                'title' => $before->getTitle(),
+                'color' => $before->getColor(),
+            ] : null;
+            $after = TaskStatus::tryFrom($this->record->content['new']['status'] ?? null);
+            $response['after'] = $after ? [
+                'title' => $after->getTitle(),
+                'color' => $after->getColor(),
+            ] : null;
+        }
+        if ($this->record->type === EventType::RESPONSIBLE_CHANGE) {
+            $response['before'] = User::find($this->record->content['old']['responsible_id'] ?? null)?->getShortFio();
+            $response['after'] = User::find($this->record->content['new']['responsible_id'] ?? null)?->getShortFio();
+        }
+        return $response;
+    }
+
+    /**
+     * @return array
+     */
+    private function getCreatedTask(): array
+    {
+        /** @var User|null $user */
+        $responsible = User::find($this->record->content['new']['responsible_id'] ?? null);
+        $after = TaskStatus::tryFrom($this->record->content['new']['status'] ?? null);
+        return [
+            'message' => FormatterHelper::prepareHtmlText($this->record->message),
+            'type' => TaskType::find($this->record->content['new']['type_id'] ?? null)->title ?? null,
+            'responsible' => FormatterHelper::inflect($responsible?->getShortFio()),
+            'planned_date' => $this->record->content['new']['planned_date'] ?? null,
+            'status' => [
+                'title' => $after->getTitle(),
+                'color' => $after->getColor(),
+            ],
         ];
     }
 }

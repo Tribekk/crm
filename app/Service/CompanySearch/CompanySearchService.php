@@ -3,6 +3,7 @@
 namespace App\Service\CompanySearch;
 
 use App\Enums\CompanySourceEnum;
+use App\Helper\Helper;
 use App\Models\Entity\EntityFounder;
 use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmDeal;
@@ -100,7 +101,7 @@ class CompanySearchService
                 $founderDto->documentSeries = $founder->person->document_series;
                 $founderDto->documentNumber = $founder->person->document_number;
                 $founderDto->documentCode = $founder->person->document_code;
-                $founderDto->documentDate = $founder->person->document_date;
+                $founderDto->documentDate = Helper::prepareDate($founder->person->document_date);
                 $founderDto->documentIssued = $founder->person->document_issued;
                 $dto->founders->push($founderDto);
             }

@@ -63,7 +63,7 @@ class EntityFounderRepository
         $entityFounder->person->document_type = $dto->documentType;
         $entityFounder->person->document_series = $dto->documentSeries;
         $entityFounder->person->document_number = $dto->documentNumber;
-        $entityFounder->person->document_date = !empty($dto->documentDate) ? $dto->documentDate : null;
+        $entityFounder->person->document_date = $dto->documentDate;
         $entityFounder->person->document_code = $dto->documentCode;
         $entityFounder->person->document_issued = $dto->documentIssued;
         $entityFounder->person->save();

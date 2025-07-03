@@ -4,7 +4,6 @@ namespace App\Modules\Tasks\Listeners;
 
 use App\Events\Contracts\ModelEventInterface;
 use App\Modules\Tasks\Enums\EventType;
-use App\Modules\Tasks\Events\TaskCreated;
 use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\TaskLog;
 
@@ -12,7 +11,7 @@ class LogStatusChangeEvent
 {
     public function handle(ModelEventInterface $event): void
     {
-        if (!($event instanceof TaskCreated || $event instanceof TaskStatusChanged)) {
+        if (!($event instanceof TaskStatusChanged)) {
             return;
         }
 

@@ -7,6 +7,7 @@ use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use App\Modules\Crm\Models\CrmDealCommission;
 use App\Modules\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskLog;
 use App\Modules\Tasks\Service\EstimateParser;
 use App\Repository\BaseAbstract;
 use Carbon\Carbon;
@@ -112,12 +113,12 @@ class DealRepository extends BaseAbstract
 
         $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
 
-        $tasksComments = new Collection();
+        $tasksHistory = new Collection();
         /** @var Task $task */
         foreach ($tasks as $task) {
-            $tasksComments = $tasksComments->merge($task->logs()->with(['task', 'user'])->get());
+            $tasksHistory = $tasksHistory->merge($task->logs()->with(['task', 'user'])->get());
         }
-        $events = $events->merge($tasksComments);
+        $events = $events->merge($tasksHistory);
 
         // Заявки и статусы заявок
         foreach ($deal->bids as $bid) {
@@ -127,7 +128,15 @@ class DealRepository extends BaseAbstract
             }
         }
 
-        return $events->sortBy('created_at');
+        return $events->sort(function ($a, $b) {
+            if ($a->created_at->equalTo($b->created_at)) {
+                if ($a instanceof TaskLog) {
+                    return $a->type->getPriority() > $b->type->getPriority() ? 1 : -1;
+                }
+                return 0;
+            }
+            return $a->created_at->isAfter($b->created_at) ? 1 : -1;
+        });
     }
 
     /**

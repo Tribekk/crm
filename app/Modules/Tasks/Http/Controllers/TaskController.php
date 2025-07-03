@@ -42,45 +42,6 @@ class TaskController extends Controller
     }
 
     /**
-     * @param TaskListRepository $repository
-     *
-     * @return JsonResponse
-     */
-    public function getCheckTaskCount(TaskListRepository $repository): JsonResponse
-    {
-        /** @var User $user */
-        $user = Auth::user();
-        return ApiResponse::success($repository->getCheckTaskCount($user));
-    }
-
-    /**
-     * @param GetTaskListRequest $request
-     * @param TasksService       $service
-     *
-     * @return JsonResponse
-     */
-    public function listGroupByStatuses(GetTaskListRequest $request, TasksService $service): JsonResponse
-    {
-        $result = $service->getTasksGroupByStatuses($request->transform(), $request->status);
-        return ApiResponse::success(
-            TasksListCursorResource::collection($result)
-        );
-    }
-
-    /**
-     * @param GetTaskListRequest $request
-     * @param TasksService       $service
-     *
-     * @return JsonResponse
-     */
-    public function statsGroupByStatuses(GetTaskListRequest $request, TasksService $service): JsonResponse
-    {
-        return ApiResponse::success(
-            $service->getStatsGroupByStatuses($request->transform())
-        );
-    }
-
-    /**
      * @param CreateTaskRequest $request
      * @param TasksService      $service
      *
@@ -117,6 +78,45 @@ class TaskController extends Controller
     {
         $service->delete($task);
         return ApiResponse::success();
+    }
+
+    /**
+     * @param TaskListRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getCheckTaskCount(TaskListRepository $repository): JsonResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        return ApiResponse::success($repository->getCheckTaskCount($user));
+    }
+
+    /**
+     * @param GetTaskListRequest $request
+     * @param TasksService       $service
+     *
+     * @return JsonResponse
+     */
+    public function listGroupByStatuses(GetTaskListRequest $request, TasksService $service): JsonResponse
+    {
+        $result = $service->getTasksGroupByStatuses($request->transform(), $request->status);
+        return ApiResponse::success(
+            TasksListCursorResource::collection($result)
+        );
+    }
+
+    /**
+     * @param GetTaskListRequest $request
+     * @param TasksService       $service
+     *
+     * @return JsonResponse
+     */
+    public function statsGroupByStatuses(GetTaskListRequest $request, TasksService $service): JsonResponse
+    {
+        return ApiResponse::success(
+            $service->getStatsGroupByStatuses($request->transform())
+        );
     }
 
     /**

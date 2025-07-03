@@ -12,6 +12,7 @@ enum EventType: string implements HasTitle, HasPlainValues, HasExtensions
 {
     use WithPlainValues;
     use WithExtensions;
+    case CREATED = 'CREATED';
 
     case IMPORT = 'IMPORT';
     case STATUS_CHANGE = 'STATUS_CHANGE';
@@ -21,10 +22,16 @@ enum EventType: string implements HasTitle, HasPlainValues, HasExtensions
     public function getTitle(): string
     {
         return match ($this) {
+            EventType::CREATED => 'Задача создана',
             EventType::IMPORT => 'Импорт задачи',
             EventType::STATUS_CHANGE => 'Изменение статуса',
             EventType::RESPONSIBLE_CHANGE => 'Изменение исполнителя',
             EventType::ESTIMATE_CHANGE => 'Изменение оценки сроков',
         };
+    }
+
+    public function getPriority(): int
+    {
+        return array_search($this->value, self::plain());
     }
 }

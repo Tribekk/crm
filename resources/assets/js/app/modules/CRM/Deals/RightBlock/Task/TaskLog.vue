@@ -77,7 +77,7 @@ export default {
       return TitleBuilder.buildEstimateChangeTitle(this.record)
     },
     isCreated() {
-      return this.record.content.new.status === TaskStatus.NEW.id;
+      return !(this.record.content?.old?.status ?? null);
     },
   },
   methods: {

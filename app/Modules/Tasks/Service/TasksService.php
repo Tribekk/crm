@@ -72,6 +72,13 @@ readonly class TasksService
             })->keyBy('status');
     }
 
+    /**
+     * @param CreateTaskDto $dto
+     * @param Model|null    $model
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
     public function createTask(CreateTaskDto $dto, ?Model $model = null): Task
     {
         $task = $this->taskRepository->create($dto, $model);

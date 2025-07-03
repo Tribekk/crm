@@ -56,6 +56,7 @@ readonly class DealService
         $deal->stackEvent(new DealUpdated($deal, $dto->currentUser->id));
         if (empty($deal->commission)) {
             (new DealCommissionService($deal))->calculate($dto->commission);
+            $deal->refresh();
         }
         $deal->commission->stackEvent(new DealCommissionUpdated($deal->commission, $dto->currentUser->id));
         $result = $this->performUpdate($deal, $dto);

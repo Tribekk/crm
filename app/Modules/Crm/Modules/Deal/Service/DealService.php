@@ -17,9 +17,7 @@ use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Modules\Crm\Modules\Deal\Events\DealCommissionUpdated;
 use App\Modules\Crm\Modules\Deal\Events\DealCreated;
 use App\Modules\Crm\Modules\Deal\Events\DealUpdated;
-use App\Modules\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
-use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateRuleService;
 use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateService;
 use App\Repository\Contact\ContactRepository;
 use Illuminate\Support\Facades\File as SupportFile;
@@ -34,6 +32,7 @@ readonly class DealService
         private BeneficiaryService $beneficiaryService,
         private CustomerService    $customerService,
         private DealStorage        $storage,
+        private DealAccountingDocumentGenerateService $documentGenerateService
     )
     {
     }
@@ -68,11 +67,7 @@ readonly class DealService
      */
     public function generateAllDocuments(CrmDeal $deal): void
     {
-        $generateService = new DealAccountingDocumentGenerateService(
-            new DealAccountingDocumentRepository(),
-            new DealAccountingDocumentGenerateRuleService(new DealAccountingDocumentRepository())
-        );
-        $generateService->generateAllByDealForcibly($deal);
+        $this->documentGenerateService->generateAllByDealForcibly($deal);
     }
 
     public function changeState(ChangeStateDto $dto): void

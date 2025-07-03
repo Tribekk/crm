@@ -82,7 +82,7 @@ export default {
     },
   },
   async created() {
-    await this.loadBoards();
+    await this.$store.dispatch('list/loadBoards')
     await this.loadDealRelated();
   },
   methods: {

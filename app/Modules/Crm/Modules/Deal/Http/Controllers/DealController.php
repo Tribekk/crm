@@ -34,6 +34,7 @@ use App\Modules\Tasks\Http\Resources\TaskResource;
 use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
@@ -74,7 +75,15 @@ class DealController extends Controller
 
     public function updateDeal(CrmDeal $deal, UpdateDealRequest $request, DealService $dealService): JsonResponse
     {
-        $deal = $dealService->update($deal, $request->toSaveDealDto());
+        try {
+            $deal = $dealService->update($deal, $request->toSaveDealDto());
+        } catch (\Exception $e) {
+            Log::error($e->getMessage() . PHP_EOL, [
+                'deal' => $deal,
+                'request' => $request->all(),
+                'dto' => $request->toSaveDealDto(),
+            ]);
+        }
         return ApiResponse::success(new DealFullResource($deal));
     }
 

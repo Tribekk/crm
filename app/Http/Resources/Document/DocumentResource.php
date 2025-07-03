@@ -21,6 +21,7 @@ class DocumentResource extends JsonResource
     {
         return [
             'id' => $this->document->id,
+            'method' => $this->document->method,
             'object' => $this->document->object,
             'object_title' => DocumentObjectEnum::from($this->document->object)->getTitle(),
             'type' => $this->document->type,

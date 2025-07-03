@@ -27,7 +27,7 @@ readonly class DealAccountingDocumentGenerateRuleService
      */
     public function isAutoGenerate(CrmDeal $deal, DocumentGenerator $generator): bool
     {
-        if ($generator->method === DocumentGeneratorMethodEnum::MANUALLY) {
+        if ($generator->document->method === DocumentGeneratorMethodEnum::MANUALLY) {
             return false;
         }
         if ($this->repository->getDocumentByGenerator($deal, $generator)) {

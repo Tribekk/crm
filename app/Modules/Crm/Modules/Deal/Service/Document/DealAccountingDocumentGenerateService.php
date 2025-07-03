@@ -155,23 +155,4 @@ readonly class DealAccountingDocumentGenerateService
             ]);
         }
     }
-
-    /**
-     * Можно ли автоматически генерировать документ
-     *
-     * @param DocumentGenerator $documentGenerator
-     * @param CrmDeal           $deal
-     *
-     * @return bool
-     */
-    private function isAutoGenerate(DocumentGenerator $documentGenerator, CrmDeal $deal): bool
-    {
-        if ($documentGenerator->method === DocumentGeneratorMethodEnum::MANUALLY) {
-            return false;
-        }
-        if ($this->repository->getDocumentByGenerator($deal, $documentGenerator)) {
-            return false;
-        }
-        return true;
-    }
 }

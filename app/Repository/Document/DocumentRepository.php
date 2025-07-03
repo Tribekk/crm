@@ -46,6 +46,9 @@ class DocumentRepository extends BaseAbstract
         if (array_key_exists('priority', $data)) {
             $document->priority = $data['priority'];
         }
+        if (array_key_exists('method', $data)) {
+            $document->method = $data['method'];
+        }
         $document->save();
         return $document;
     }

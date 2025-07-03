@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Document\DocumentGeneratorMethodEnum;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,6 +18,7 @@ use Illuminate\Support\Collection;
  * @property string                             $type           Тип
  * @property string                             $title          Заголовок
  * @property int                                $priority       Приоритет (для сортировки в списке)
+ * @property DocumentGeneratorMethodEnum        $method                           Способ генерации
  * @property Carbon                             $created_at
  * @property Carbon                             $updated_at
  *
@@ -43,6 +45,7 @@ class Document extends Model
     protected $casts = [
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
+        'method' => DocumentGeneratorMethodEnum::class,
     ];
 
     /**

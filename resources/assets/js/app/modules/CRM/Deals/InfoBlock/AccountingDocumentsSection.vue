@@ -165,7 +165,7 @@
           </div>
         </template>
       </template>
-      <div v-if="!!deal.customer.id" class="col-span-3 text-gray-400 mt-2">
+      <div v-if="!!(deal.customer?.id ?? null)" class="col-span-3 text-gray-400 mt-2">
         <div class="alert alert-secondary">
           <b class="mr-1">{{ deal.customer.fullName }}</b>
           <small class="mr-1">ИНН</small> <b class="mr-1">{{ deal.customer.inn }}</b>

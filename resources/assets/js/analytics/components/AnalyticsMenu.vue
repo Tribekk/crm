@@ -8,7 +8,7 @@
         v-for="item in items"
         v-if="(item.isShow ?? true) === true"
         @click.prevent="go(item.name)"
-        :class="['yo-button-tab', { 'is-active': isCurrent(item.name) }]"
+        :class="['yo-button-tab', 'mr-1', { 'is-active': isCurrent(item.name) }]"
       >
         {{ item.title }}
       </button>

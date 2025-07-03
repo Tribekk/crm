@@ -2,6 +2,7 @@
 
 namespace App\Repository\Document;
 
+use App\Enums\Document\DocumentGeneratorMethodEnum;
 use App\Models\Document;
 use App\Repository\BaseAbstract;
 use Illuminate\Support\Collection;
@@ -49,7 +50,22 @@ class DocumentRepository extends BaseAbstract
         if (array_key_exists('method', $data)) {
             $document->method = $data['method'];
         }
+        if (array_key_exists('after_document_id', $data)) {
+            $document->after_document_id = $data['after_document_id'];
+        }
         $document->save();
         return $document;
+    }
+
+    /**
+     * @param string $documentId
+     *
+     * @return Collection
+     */
+    public function getDocumentByMethodAndAfterDocumentId(string $documentId): Collection
+    {
+        return Document::where('method', DocumentGeneratorMethodEnum::AFTER)
+            ->where('after_document_id', $documentId)
+            ->get();
     }
 }

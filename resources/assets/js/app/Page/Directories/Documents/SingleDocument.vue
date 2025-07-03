@@ -24,7 +24,7 @@
       <div class="box p-5 mt-5">
         <div class="w-100">
           <div class="row">
-            <div class="col-12 col-md-3">
+            <div class="col-12 col-md-4 mb-2">
               <div class="form-group">
                 <label>Объект</label>
                 <yo-select
@@ -35,7 +35,7 @@
                 />
               </div>
             </div>
-            <div class="col-12 col-md-3">
+            <div class="col-12 col-md-4 mb-2">
               <div class="form-group">
                 <label>Тип документа</label>
                 <yo-select
@@ -46,7 +46,7 @@
                 />
               </div>
             </div>
-            <div class="col-12 col-md-3">
+            <div class="col-12 col-md-4 mb-2">
               <div class="form-group">
                 <label>Наименование</label>
                 <input
@@ -58,7 +58,7 @@
                 >
               </div>
             </div>
-            <div class="col-12 col-md-3">
+            <div class="col-12 col-md-4 mb-2">
               <div class="form-group">
                 <label>Метод генерации</label>
                 <yo-select
@@ -67,6 +67,18 @@
                   :disabled="!isEditable"
                   option-key="title"
                   value-key="value"
+                />
+              </div>
+            </div>
+            <div v-if="document.method === 'AFTER'" class="col-12 col-md-4 mb-2">
+              <div class="form-group">
+                <label>Генерировать после</label>
+                <yo-select
+                  v-model="document.after_document_id"
+                  :list="documentsList"
+                  :disabled="!isEditable"
+                  option-key="title"
+                  value-key="id"
                 />
               </div>
             </div>
@@ -96,6 +108,15 @@ import DocumentGenerators from "@app/Page/Directories/Documents/DocumentGenerato
 export default {
   name: "SingleDocument",
   components: {DocumentGenerators, YoSelect, ReturnRoute},
+  data() {
+    return {
+      document: {},
+      documentTypes: [],
+      documentObjects: [],
+      documentGeneratorMethods: [],
+      documents: [],
+    }
+  },
   computed: {
     documentId() {
       return this.$route.params.id ?? null;
@@ -106,14 +127,9 @@ export default {
     isEditable() {
       return this.$store.getters['user/hasPermission'](['directory.write'])
     },
-  },
-  data() {
-    return {
-      document: {},
-      documentTypes: [],
-      documentObjects: [],
-      documentGeneratorMethods: [],
-    }
+    documentsList() {
+      return this.documents.filter(document => document.id !== this.document.id)
+    },
   },
   async created() {
     await this.loadLists()
@@ -124,6 +140,7 @@ export default {
       ApiListService.documentTypes().then(list => this.documentTypes = list)
       ApiListService.documentObjects().then(list => this.documentObjects = list)
       ApiListService.documentGeneratorMethods().then(list => this.documentGeneratorMethods = list)
+      ApiDocumentService.getAll().then(list => this.documents = list)
     },
     load() {
       if (this.isNew) {

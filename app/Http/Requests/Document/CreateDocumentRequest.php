@@ -24,6 +24,7 @@ class CreateDocumentRequest extends FormRequest
             'type' => ['required', 'string'],
             'title' => ['required', 'string'],
             'method' => ['nullable', 'string'],
+            'after_document_id' => ['nullable', 'string'],
         ];
     }
 }

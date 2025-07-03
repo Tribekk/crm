@@ -14,16 +14,17 @@ use Illuminate\Support\Collection;
  * Class DocumentEnum
  *
  * @property string                             $id
- * @property string                             $object         Объект (модель, в которой хранятся сами документы)
- * @property string                             $type           Тип
- * @property string                             $title          Заголовок
- * @property int                                $priority       Приоритет (для сортировки в списке)
- * @property DocumentGeneratorMethodEnum        $method                           Способ генерации
+ * @property string                             $object             Объект (модель, в которой хранятся сами документы)
+ * @property string                             $type               Тип
+ * @property string                             $title              Заголовок
+ * @property int                                $priority           Приоритет (для сортировки в списке)
+ * @property DocumentGeneratorMethodEnum        $method             Способ генерации
+ * @property string|null                        $after_document_id  Для способа генерации "AFTER" - ИД связанного документа
  * @property Carbon                             $created_at
  * @property Carbon                             $updated_at
  *
- * @property-read Collection<DocumentGenerator> $generators     Список генераторов
- * @property-read Collection                    $objects        Загруженные/сгенерированные документы
+ * @property-read Collection<DocumentGenerator> $generators         Список генераторов
+ * @property-read Collection                    $objects            Загруженные/сгенерированные документы
  *
  * @package App\Models
  *

@@ -22,6 +22,7 @@ class UpdateDocumentRequest extends CreateDocumentRequest
             'type' => ['nullable', 'string'],
             'title' => ['nullable', 'string'],
             'method' => ['nullable', 'string'],
+            'after_document_id' => ['nullable', 'string'],
         ];
     }
 }

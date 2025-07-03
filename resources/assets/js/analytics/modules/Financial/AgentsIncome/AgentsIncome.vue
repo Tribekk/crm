@@ -31,6 +31,7 @@ import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 import {objectStorage, remember} from "@/js/api/utils/storage";
 import AgentsIncomeTable from "@/js/analytics/modules/Financial/AgentsIncome/AgentsIncomeTable.vue";
 import IssuedChannelFilter from "@/js/analytics/components/IssuedChannelFilter.vue";
+import _ from "lodash";
 
 export default {
   name: "AgentsIncome",
@@ -43,6 +44,7 @@ export default {
       data: {
         items: [],
       },
+      debounce: _.debounce(this.getData, 300, {trailing: true}),
     };
   },
   computed: {
@@ -61,13 +63,13 @@ export default {
   },
   methods: {
     filterChange(filter) {
-      this.filter = {...this.filter, ...filter};
-      this.getData()
+      this.filter = {...this.filter, ...filter}
+      this.debounce()
     },
     sortChange(column, direction) {
       this.sort = { column, direction };
       remember('analytics.agentsIncome.sort', this.sort)
-      this.getData()
+      this.debounce()
     },
     async getData() {
       this.$loader.show()

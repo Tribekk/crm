@@ -27,6 +27,7 @@ class AgentsIncomeRepository extends AbstractDealAnalyticsRepository
                 TO_CHAR(crm_deal_commissions.budget_paid_for, 'yyyy-mm-01') as date,
                 crm_deals.company_id,
                 crm_deal_agents.agent_id,
+                crm_deal_agents.entity_id,
                 SUM(crm_deals.exec_sum + crm_deals.credit_sum) as exec_sum,
                 SUM(crm_deal_agents.commission) as income
             FROM crm_deal_agents
@@ -39,6 +40,7 @@ class AgentsIncomeRepository extends AbstractDealAnalyticsRepository
 
                 . " GROUP BY crm_deals.company_id,
                      crm_deal_agents.agent_id,
+                     crm_deal_agents.entity_id,
                      TO_CHAR(crm_deal_commissions.budget_paid_for, 'yyyy-mm-01'))
 
         SELECT incomes.date,
@@ -54,7 +56,7 @@ class AgentsIncomeRepository extends AbstractDealAnalyticsRepository
         JOIN crm_companies ON crm_companies.id = incomes.company_id
         JOIN entities ON entities.id = crm_companies.entity_id
         JOIN agents ON agents.id = incomes.agent_id
-        JOIN entities as agent_entities ON agent_entities.id = agents.entity_id "
+        LEFT JOIN entities as agent_entities ON agent_entities.id = incomes.entity_id "
             . $this->sort($sort);
 
         $result = DB::select($query, [

@@ -3,7 +3,7 @@
 namespace App\Modules\Tasks\Listeners;
 
 use App\Models\User;
-use App\Modules\Tasks\Events\TaskCommentAdded;
+use App\Modules\Tasks\Events\TaskCommentCreated;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Notifications\TaskCommentNotification;
 use App\Modules\Tasks\Service\TasksService;
@@ -16,7 +16,7 @@ class NotifyOnComment
     {
     }
 
-    public function handle(TaskCommentAdded $event): void
+    public function handle(TaskCommentCreated $event): void
     {
         $task = $event->task;
 

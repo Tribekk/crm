@@ -2,6 +2,7 @@
 
 namespace App\Jobs\EntityFullData;
 
+use App\Helper\Helper;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Entity\Entity;
@@ -169,7 +170,7 @@ class CrmCompanyFullData implements ShouldQueue
             $dto->documentCode = $founder->person->document_code ?? null;
             $dto->documentNumber = $founder->person->document_number ?? null;
             $dto->documentIssued = $founder->person->document_issued ?? null;
-            $dto->documentDate = $founder->person->document_date ?? null;
+            $dto->documentDate = Helper::prepareDate($founder->person->document_date ?? null);
 
             (new EntityFounderRepository())->updateOrCreate($this->entity, $dto);
         }

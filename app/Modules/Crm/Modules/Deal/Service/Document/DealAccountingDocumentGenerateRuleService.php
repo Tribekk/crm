@@ -27,9 +27,20 @@ readonly class DealAccountingDocumentGenerateRuleService
      */
     public function isAutoGenerate(CrmDeal $deal, DocumentGenerator $generator): bool
     {
-        if ($generator->method === DocumentGeneratorMethodEnum::MANUALLY) {
+        // Если способ генерации "В ручную" - не генерируем
+        if ($generator->document->method === DocumentGeneratorMethodEnum::MANUALLY) {
             return false;
         }
+        // Если способ генерации "После генерации" - проверяем, сгенерирован ли связанный документ
+        if ($generator->document->method === DocumentGeneratorMethodEnum::AFTER) {
+            if (!$generator->document->after_document_id) {
+                return false;
+            }
+            if (!$this->repository->getDocumentByDocumentId($deal, $generator->document->after_document_id)) {
+                return false;
+            }
+        }
+        // Если по этому шаблону документ уже сгенерирован - не генерируем повторно
         if ($this->repository->getDocumentByGenerator($deal, $generator)) {
             return false;
         }

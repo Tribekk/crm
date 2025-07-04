@@ -1,50 +1,27 @@
 <template>
-  <div
-    class="flex flex-col p-2"
-    :class="{
-      'event-block': !isCreated,
-      'comment-block': isCreated,
-      'border': isCreated,
-      'through': record.task.task.status === TaskStatus.FINISHED.id
-    }"
-  >
-    <div class="flex gap-3">
-      <div>{{ record.createdAt | dateTimeSeconds }}</div>
-      <div>
-        <router-link :to="{name: 'task', params: {id: record.task_id}}" class="task-link">
-          {{ title }}: {{ record.task_title }}
-        </router-link>&nbsp;
-      </div>
-    </div>
-    <div v-if="isResponsibleChange" class="text-gray-400">
-      - {{ responsibleChange }}
-    </div>
-    <div v-if="isEstimateChange" class="text-gray-400">
-      - {{ estimateChange }}
-    </div>
-    <div v-if="!!record.message">
-      Комментарий:
-      <span v-html="record.message" />
-    </div>
-    <div v-if="isCreated">
-      Инициатор: {{ record.user.fio }}
-    </div>
-    <div v-if="isCreated">
-      Исполнитель: {{ record.task_responsible_fio }}
-    </div>
+  <div>
+    <task-log-created v-if="record.type === 'CREATED'" :record="record"/>
+    <task-log-status-change v-if="record.type === 'STATUS_CHANGE'" :record="record"/>
+    <task-log-responsible-change v-if="record.type === 'RESPONSIBLE_CHANGE'" :record="record"/>
+    <task-log-estimate-change v-if="record.type === 'ESTIMATE_CHANGE'" :record="record"/>
+    <task-comment-log-created v-if="record.type === 'COMMENT_CREATED'" :record="record"/>
   </div>
 </template>
 <script>
-import {format} from "date-fns";
-import TitleBuilder from "@app/modules/CRM/Tasks/Task/_components/History/LogRecord/TitleBuilder";
-import {TaskLogEventType, TaskStatus} from "@/js/api/Enums/EnumList";
+import TaskLogCreated from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogCreated.vue";
+import TaskLogStatusChange from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogStatusChange.vue";
+import TaskLogResponsibleChange from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogResponsibleChange.vue";
+import TaskLogEstimateChange from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogEstimateChange.vue";
+import TaskCommentLogCreated from "@app/modules/CRM/Deals/RightBlock/Task/TaskCommentLogCreated.vue";
 
 export default {
   name: "TaskLog",
-  filters: {
-    dateTimeSeconds(value) {
-      return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')
-    },
+  components: {
+    TaskCommentLogCreated,
+    TaskLogEstimateChange,
+    TaskLogResponsibleChange,
+    TaskLogStatusChange,
+    TaskLogCreated
   },
   props: {
     record: {
@@ -52,39 +29,6 @@ export default {
       type: Object,
     }
   },
-  computed: {
-    TaskStatus() {
-      return TaskStatus
-    },
-    title() {
-      if (this.record.type === TaskLogEventType.IMPORT.id) {
-        return TitleBuilder.buildImportTitle(this.record)
-      }
-      const title = TitleBuilder.buildStatusChangeTitle(this.record)
-      return title !== this.record.type ? title : 'Задача изменена';
-    },
-    isResponsibleChange() {
-      return !(!this.record.content.old.responsible_fio || !this.record.content.new.responsible_fio);
-    },
-    responsibleChange() {
-      return TitleBuilder.buildResponsibleChangeTitle(this.record)
-    },
-    isEstimateChange() {
-      return !(!this.record.content.old.estimate_string && !this.record.content.new.estimate_string);
-
-    },
-    estimateChange() {
-      return TitleBuilder.buildEstimateChangeTitle(this.record)
-    },
-    isCreated() {
-      return this.record.content.new.status === TaskStatus.NEW.id;
-    },
-  },
-  methods: {
-    getTitle(record) {
-      return TitleBuilder.build(record)
-    },
-  }
 }
 </script>
 

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Contact;
 
 use App\Helper\FormatterHelper;
+use App\Helper\Helper;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityDto;
@@ -133,7 +134,7 @@ class UpdateContactRequest extends CreateContactRequest
             $founderDto->documentNumber = $founder['document_number'] ?? null;
             $founderDto->documentCode = $founder['document_code'] ?? null;
             $founderDto->documentIssued = $founder['document_issued'] ?? null;
-            $founderDto->documentDate = $founder['document_date'] ?? null;
+            $founderDto->documentDate = Helper::prepareDate($founder['document_date'] ?? null);
             $founderDto->share = $founder['share'] ?? null;
             $founderDto->removable = $founder['removable'] ?? false;
             $founders->push($founderDto);

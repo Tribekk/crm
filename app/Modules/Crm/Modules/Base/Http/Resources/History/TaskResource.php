@@ -27,7 +27,7 @@ class TaskResource extends JsonResource
             'createdAt' => $this->task->created_at,
             'responsibleUser' => [
                 'id' => $this->task->responsibleUser->id,
-                'fio' => $this->task->responsibleUser->fio,
+                'fio' => $this->task->responsibleUser->getShortFio(),
             ],
             'type' => [
                 'id' => $this->task->type->id,

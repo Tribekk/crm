@@ -20,7 +20,7 @@
         <div v-if="!isNewDeal" class="mt-2">
           {{ deal.board?.title ?? '-' }}
         </div>
-        <div v-if="!isNewDeal">
+        <div class="mt-2" v-if="!isNewDeal">
           <deal-state-select
             v-if="isEditable && !!state.id"
             v-model="state"

@@ -127,6 +127,26 @@ class Helper
     }
 
     /**
+     * Дата в валидном формате
+     *
+     * @param string|null $value
+     *
+     * @return string|null
+     */
+    public static function prepareDate(null|string $value): string|null
+    {
+        if (empty($value)) {
+            return null;
+        }
+        try {
+            $date = Carbon::parse($value);
+            return $date->format('Y-m-d');
+        } catch (\Exception $exception) {
+            return null;
+        }
+    }
+
+    /**
      * Определить, принадлежит ли ИНН Юр. лицу
      *
      * @param string $inn

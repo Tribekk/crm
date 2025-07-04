@@ -34,6 +34,7 @@ use App\Modules\Tasks\Http\Resources\TaskResource;
 use App\Modules\Tasks\Service\TasksService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 

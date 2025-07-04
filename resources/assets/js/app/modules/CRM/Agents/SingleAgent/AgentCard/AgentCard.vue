@@ -151,9 +151,6 @@ export default {
     readonly() {
       return !this.$store.getters['user/hasPermission']('agent.write')
     },
-    agentsEntitiesInn() {
-      return this.agents.flatMap(agent => agent.entities.map(entity => entity.inn) ?? []);
-    },
     agentEntitiesInn() {
       if (!this.agent.entities) return [];
       return this.agent.entities.map(entity => entity.inn)
@@ -166,7 +163,7 @@ export default {
       }
       return this.agents.find(a =>
         a.last_name === this.agent.last_name
-        && a.first_name === this.agent.first_name
+        && (a.first_name === this.agent.first_name || !this.agent.first_name)
         && a.id !== this.agent.id
       )
     },

@@ -229,16 +229,19 @@ export default {
     isOrg() {
       return this.agent.type === PartnerType.ORG.id
     },
+    agentEntitiesInn() {
+      if (!this.agent.entities) return [];
+      return this.agent.entities.map(entity => entity.inn)
+    },
     isDuplicate() {
-      if (this.isOrg && !!(this.agent.entity?.inn ?? null)) {
-        return !!this.agents.find(a =>
-          (a.entity?.inn) === (this.agent.entity?.inn ?? null)
-          && a.id !== this.agent.id
+      if (this.isOrg && this.agentEntitiesInn.length !== 0) {
+        return !!this.agents.find(agent => !!agent.entities.find(entity => this.agentEntitiesInn.includes(entity.inn))
+          && agent.id !== this.agent.id
         )
       }
       return !!this.agents.find(a =>
         a.last_name === this.agent.last_name
-        && a.first_name === this.agent.first_name
+        && (a.first_name === this.agent.first_name || !this.agent.first_name)
         && a.id !== this.agent.id
       )
     },

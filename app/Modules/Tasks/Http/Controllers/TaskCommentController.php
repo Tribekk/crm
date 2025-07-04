@@ -41,7 +41,7 @@ class TaskCommentController extends Controller
      */
     public function store(Task $task, CreateCommentRequest $request): JsonResponse
     {
-        $comment = $this->service->create($task, $request);
+        $comment = $this->service->create($task, $request, $request->getUserId());
         return ApiResponse::success(new TaskCommentResource($comment));
     }
 

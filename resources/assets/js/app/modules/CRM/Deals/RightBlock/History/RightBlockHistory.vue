@@ -1,6 +1,6 @@
 <template>
   <div class="flex-grow-1 flex flex-col gap-2">
-    <div v-for="record in history">
+    <div v-for="record in dealHistory">
       <deal-created v-if="record.event === CrmEventEnum.DEAL_CREATED.id" :record="record"/>
       <deal-updated v-if="record.event === CrmEventEnum.DEAL_UPDATED.id" :record="record"/>
       <deal-comment v-if="record.event === CrmEventEnum.DEAL_COMMENT.id" :record="record"/>
@@ -28,6 +28,9 @@ export default {
       deal: 'deal/deal',
       history: 'deal/dealHistory',
     }),
+    dealHistory() {
+      return this.history.filter(item => item.event !== CrmEventEnum.TASK_LOG_RECORD.id)
+    },
   },
   async created() {
     this.loadDealHistory().then(() => this.scrollToBottom())

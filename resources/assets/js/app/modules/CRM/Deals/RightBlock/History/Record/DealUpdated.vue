@@ -17,9 +17,7 @@
                 {{ changeState.after.title }}
               </div>
             </div>
-          </div>
-          <div v-if="changeFields.length === 1">
-            <div>
+            <div v-if="changeFields.length === 1" class="mt-1">
               {{ !!changeFields[0].before ? 'Изменено поле' : 'Установлено значение для поля' }}
               "{{ changeFields[0].title }}":
               <template v-if="!!changeFields[0].before">
@@ -28,28 +26,28 @@
               </template>
               <b>"{{ changeFields[0].after }}"</b>
             </div>
-          </div>
-          <div v-else-if="changeFields.length > 1">
-            <div>
-              Внесены изменения:
-              <span class="text-underline cursor-pointer" v-tooltip="'Подробнее'" @click="isShow = true">
+            <div v-else-if="changeFields.length > 1" class="mt-1">
+              <div>
+                Внесены изменения:
+                <span class="text-underline cursor-pointer" v-tooltip="'Подробнее'" @click="isShow = true">
                 {{ changeFields.length }}
               </span>
-            </div>
-            <div v-if="isShow">
-              <div v-for="item in changeFields" :key="item.field">
-                {{
-                  !item.before
-                    ? 'Установлено значение для поля'
-                    : (!item.after ? 'Поле очищено' : 'Изменено значение поля')
-                }}
-                "{{ item.title }}":
-                <template v-if="!!item.before">
-                  "{{ item.before }}"
-                  <i class="pi pi-angle-right text-sm mx-1"/>
-                </template>
-                <b v-if="!!item.after">"{{ item.after }}"</b>
-                <b v-else>Значение очищено</b>
+              </div>
+              <div v-if="isShow">
+                <div v-for="item in changeFields" :key="item.field">
+                  {{
+                    !item.before
+                      ? 'Установлено значение для поля'
+                      : (!item.after ? 'Поле очищено' : 'Изменено значение поля')
+                  }}
+                  "{{ item.title }}":
+                  <template v-if="!!item.before">
+                    "{{ item.before }}"
+                    <i class="pi pi-angle-right text-sm mx-1"/>
+                  </template>
+                  <b v-if="!!item.after">"{{ item.after }}"</b>
+                  <b v-else>Значение очищено</b>
+                </div>
               </div>
             </div>
           </div>

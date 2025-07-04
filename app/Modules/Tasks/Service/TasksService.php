@@ -3,7 +3,6 @@
 namespace App\Modules\Tasks\Service;
 
 use App\Models\User;
-use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\List\CriteriaDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
@@ -14,19 +13,16 @@ use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Events\Dto\TaskChangedDto;
 use App\Modules\Tasks\Events\TaskChanged;
-use App\Modules\Tasks\Events\TaskCommentAdded;
 use App\Modules\Tasks\Events\TaskCreated;
 use App\Modules\Tasks\Events\TaskHasErrorChanged;
 use App\Modules\Tasks\Events\TaskIsUrgencyChanged;
 use App\Modules\Tasks\Events\TaskMessageChanged;
 use App\Modules\Tasks\Events\TaskTypeChanged;
-use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskListRepository;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Service\Broadcast\BroadcastCentrifugoService;
-use App\Service\Comment\CommentFileService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -93,18 +89,6 @@ readonly class TasksService
     public function delete(Task $task): void
     {
         $this->taskRepository->deleteById($task->id);
-    }
-
-    public function addComment(Task $task, AddCommentRequest $request): void
-    {
-        event(new TaskCommentAdded($task, $request->user_id));
-        /** @var CrmComment $comment */
-        $comment = $task->comments()->create([
-            'message' => $request->message,
-            'user_id' => $request->user_id
-        ]);
-        (new CommentFileService())->upload($comment, $request->prepareAttachments);
-        NotificationManager::send($task);
     }
 
     /**

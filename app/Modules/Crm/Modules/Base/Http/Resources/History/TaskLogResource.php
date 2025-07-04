@@ -64,6 +64,9 @@ class TaskLogResource extends JsonResource
                 ? (new EstimateParser())->toString(($this->record->content['new']['estimate_in_minutes'] ?? 0) * 60)
                 : null;
         }
+        if ($this->record->type === EventType::COMMENT_CREATED) {
+            $response['comment'] = $this->record->content['new']['message'];
+        }
         return $response;
     }
 

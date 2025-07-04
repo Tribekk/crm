@@ -18,6 +18,7 @@ enum EventType: string implements HasTitle, HasPlainValues, HasExtensions
     case STATUS_CHANGE = 'STATUS_CHANGE';
     case RESPONSIBLE_CHANGE = 'RESPONSIBLE_CHANGE';
     case ESTIMATE_CHANGE = 'ESTIMATE_CHANGE';
+    case COMMENT_CREATED = 'COMMENT_CREATED';
 
     public function getTitle(): string
     {
@@ -27,13 +28,14 @@ enum EventType: string implements HasTitle, HasPlainValues, HasExtensions
             EventType::STATUS_CHANGE => 'Изменение статуса',
             EventType::RESPONSIBLE_CHANGE => 'Изменение исполнителя',
             EventType::ESTIMATE_CHANGE => 'Изменение оценки сроков',
+            EventType::COMMENT_CREATED => 'Добавлено примечание',
         };
     }
 
     public function getChangedField(): string|null
     {
         return match ($this) {
-            EventType::CREATED, EventType::IMPORT => null,
+            EventType::CREATED, EventType::IMPORT, EventType::COMMENT_CREATED => null,
             EventType::STATUS_CHANGE => 'status',
             EventType::RESPONSIBLE_CHANGE => 'responsible_id',
             EventType::ESTIMATE_CHANGE => 'estimate_in_minutes',

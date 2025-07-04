@@ -4,6 +4,7 @@
     <task-log-status-change v-if="record.type === 'STATUS_CHANGE'" :record="record"/>
     <task-log-responsible-change v-if="record.type === 'RESPONSIBLE_CHANGE'" :record="record"/>
     <task-log-estimate-change v-if="record.type === 'ESTIMATE_CHANGE'" :record="record"/>
+    <task-comment-log-created v-if="record.type === 'COMMENT_CREATED'" :record="record"/>
   </div>
 </template>
 <script>
@@ -11,10 +12,12 @@ import TaskLogCreated from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogCreate
 import TaskLogStatusChange from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogStatusChange.vue";
 import TaskLogResponsibleChange from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogResponsibleChange.vue";
 import TaskLogEstimateChange from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogEstimateChange.vue";
+import TaskCommentLogCreated from "@app/modules/CRM/Deals/RightBlock/Task/TaskCommentLogCreated.vue";
 
 export default {
   name: "TaskLog",
   components: {
+    TaskCommentLogCreated,
     TaskLogEstimateChange,
     TaskLogResponsibleChange,
     TaskLogStatusChange,

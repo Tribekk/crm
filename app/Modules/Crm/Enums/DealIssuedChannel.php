@@ -89,6 +89,7 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
     case DOC_PLAT = 'DOC_PLAT';
     case JET_LEND = 'JET_LEND';
     case BIZBOOT = 'BIZBOOT';
+    case GPB_AVTO_LIZING = 'GPB_AVTO_LIZING';
 
     public function getTitle(): string
     {
@@ -104,6 +105,7 @@ enum DealIssuedChannel: string implements HasTitleInterface, PlainValuesInterfac
             DealIssuedChannel::BANK_KAZANI => 'Банк Казани',
             DealIssuedChannel::BANGARA_TKB_BANK => 'БАНГАРА (ТКБ банк)',
             DealIssuedChannel::BANKON => 'БАНКОН',
+            DealIssuedChannel::GPB_AVTO_LIZING => 'ГПБ АвтоЛизинг',
             DealIssuedChannel::VBC => 'ВБЦ',
             DealIssuedChannel::VTB => 'ВТБ',
             DealIssuedChannel::VELES_TENDER => 'Велес Тендер',

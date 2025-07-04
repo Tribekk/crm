@@ -16,17 +16,14 @@
                 <div v-if="!!record.task_type" class="badge badge-primary">
                   {{ record.task_type }}
                 </div>
-                <b>{{ record.before ? 'Изменена оценка' : `Установлена оценка: ${record.after}` }}</b>
+                <b>
+                  {{ record.before ? 'Изменена оценка:' : 'Установлена оценка:' }}
+                  <span v-if="record.before">
+                    {{ record.before }}<i class="pi pi-angle-right text-sm mx-1" />
+                  </span>
+                  <span>{{ record.after }}</span>
+                </b>
               </router-link>
-            </div>
-            <div v-if="!!record.before" class="flex items-center mt-2">
-              <div>
-                {{ record.before }}
-              </div>
-              <i class="pi pi-angle-right text-sm mx-1" />
-              <div>
-                {{ record.after }}
-              </div>
             </div>
           </div>
         </div>
@@ -36,7 +33,6 @@
 </template>
 <script>
 import {format} from "date-fns";
-import {TaskLogEventType} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "TaskLogEstimateChange",

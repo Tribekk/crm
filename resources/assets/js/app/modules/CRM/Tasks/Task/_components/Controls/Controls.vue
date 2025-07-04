@@ -63,6 +63,7 @@
             v-if="canReturned"
             v-tooltip="'Вернуть задачу на доработку автору'"
             class="btn btn-secondary btn-sm mr-2"
+            :disabled="!comment"
             @click="returnTask"
           >
             Вернуть
@@ -130,7 +131,6 @@
 </template>
 <script>
 import {TaskStatus} from "@/js/api/Enums/EnumList";
-import _ from "lodash";
 import {mapGetters} from "vuex";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
@@ -353,10 +353,12 @@ export default {
         this.$toast.error(response.data.message ?? 'Невозможно завершить работу')
       }).finally(() => this.isLock = false)
     },
-    returnTask() {
+    async returnTask() {
       if (this.isLock) return
       this.isLock = true
-      TaskService.returnTask(this.task.id, {}).then(() => {
+      const data = {message: this.comment}
+      await this.addComment();
+      TaskService.returnTask(this.task.id, data).then(() => {
         this.$router.push({name: 'tasks'})
       }).catch((response) => {
         this.$toast.error(response.data.message ?? 'Невозможно вернуть задачу')

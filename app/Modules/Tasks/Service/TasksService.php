@@ -6,20 +6,19 @@ use App\Models\User;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
 use App\Modules\Tasks\Dto\Request\List\CriteriaDto;
-use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeIsUrgency\ChangeIsUrgencyDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeMessage\ChangeMessageDto;
-use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
+use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Events\Dto\TaskChangedDto;
+use App\Modules\Tasks\Events\TaskChanged;
 use App\Modules\Tasks\Events\TaskCommentAdded;
 use App\Modules\Tasks\Events\TaskCreated;
-use App\Modules\Tasks\Events\TaskEstimateChanged;
 use App\Modules\Tasks\Events\TaskHasErrorChanged;
 use App\Modules\Tasks\Events\TaskIsUrgencyChanged;
 use App\Modules\Tasks\Events\TaskMessageChanged;
-use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskTypeChanged;
 use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Models\Task;
@@ -122,35 +121,37 @@ readonly class TasksService
     /**
      * @throws UnacceptableStatusException
      */
-    public function changeResponsibleUser(Task $task, ChangeResponsibleDto $dto): void
+    public function changeResponsibleUser(Task $task, string $responsibleUserId, string $initiatorId): void
     {
         DB::beginTransaction();
         $previousResponsibleId = $task->responsible_id;
-        $task->stackEvent(new TaskResponsibleChanged($task, $dto));
+        $task->stackEvent(new TaskChanged($task, new TaskChangedDto($initiatorId, EventType::RESPONSIBLE_CHANGE)));
         $task->status = TaskStatus::NEW;
-        $this->taskRepository->changeResponsible($task, $dto);
-        DB::commit();
-
+        $this->taskRepository->changeResponsible($task, $responsibleUserId);
         if ($task->estimate_in_minutes) {
-            $this->taskStatusService->ready($task, $dto->userId);
+            $this->taskStatusService->ready($task, $initiatorId);
         }
         PlannedDateManager::recalculate($previousResponsibleId);
+        DB::commit();
     }
 
     /**
      * @throws UnacceptableStatusException
      */
-    public function changeEstimate(Task $task, ChangeEstimateDto $dto): void
+    public function changeEstimate(Task $task, string $estimateString, string $initiatorId): void
     {
-        $this->taskRepository->changeEstimate($task, $dto);
-        if ($task->responsible_id) {
-            if ($task->status === TaskStatus::NEW) {
-                $this->taskStatusService->ready($task, $dto->userId);
-            }
+        DB::beginTransaction();
+        $task->stackEvent(new TaskChanged($task, new TaskChangedDto($initiatorId, EventType::ESTIMATE_CHANGE)));
+        $this->taskRepository->changeEstimate(
+            $task,
+            (new EstimateParser())->toMinutes($estimateString)
+        );
+        if ($task->responsible_id && $task->status === TaskStatus::NEW) {
+            $this->taskStatusService->ready($task, $initiatorId);
         } else {
             PlannedDateManager::recalculate($task->responsible_id);
         }
-        $task->stackEvent(new TaskEstimateChanged($task, $dto));
+        DB::commit();
         NotificationManager::send($task);
     }
 

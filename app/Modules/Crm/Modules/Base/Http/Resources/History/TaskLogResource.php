@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\TaskLog;
+use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -54,6 +55,14 @@ class TaskLogResource extends JsonResource
         if ($this->record->type === EventType::RESPONSIBLE_CHANGE) {
             $response['before'] = User::find($this->record->content['old']['responsible_id'] ?? null)?->getShortFio();
             $response['after'] = User::find($this->record->content['new']['responsible_id'] ?? null)?->getShortFio();
+        }
+        if ($this->record->type === EventType::ESTIMATE_CHANGE) {
+            $response['before'] = $this->record->content['old']['estimate_in_minutes']
+                ? (new EstimateParser())->toString(($this->record->content['old']['estimate_in_minutes'] ?? 0) * 60)
+                : null;
+            $response['after'] = $this->record->content['new']['estimate_in_minutes']
+                ? (new EstimateParser())->toString(($this->record->content['new']['estimate_in_minutes'] ?? 0) * 60)
+                : null;
         }
         return $response;
     }

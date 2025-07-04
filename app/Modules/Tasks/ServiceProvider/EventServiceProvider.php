@@ -4,7 +4,7 @@ namespace App\Modules\Tasks\ServiceProvider;
 
 use App\Modules\Tasks\Events\TaskCommentAdded;
 use App\Modules\Tasks\Events\TaskCreated;
-use App\Modules\Tasks\Events\TaskResponsibleChanged;
+use App\Modules\Tasks\Events\TaskChanged;
 use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Listeners\LogTaskCreated;
 use App\Modules\Tasks\Listeners\LogStatusChangeEvent;
@@ -29,7 +29,7 @@ class EventServiceProvider extends ServiceProvider
         TaskCommentAdded::class => [
             NotifyOnComment::class,
         ],
-        TaskResponsibleChanged::class => [
+        TaskChanged::class => [
             LogTaskUpdated::class,
             NotifyOnResponsible::class,
         ],

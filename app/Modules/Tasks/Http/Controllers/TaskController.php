@@ -5,7 +5,6 @@ namespace App\Modules\Tasks\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Http\Requests\ChangeEstimateRequest;
 use App\Modules\Tasks\Http\Requests\ChangeHasErrorRequest;
 use App\Modules\Tasks\Http\Requests\ChangeIsUrgencyRequest;
@@ -171,7 +170,7 @@ class TaskController extends Controller
         ChangeResponsibleUserRequest $request,
     ): JsonResponse
     {
-        $service->changeResponsibleUser($task, $request->transform());
+        $service->changeResponsibleUser($task, $request->responsibleUserId, $request->getUserId());
         return ApiResponse::success();
     }
 
@@ -189,8 +188,7 @@ class TaskController extends Controller
         ChangeEstimateRequest $request,
     ): JsonResponse
     {
-        $service->changeEstimate($task, $request->transform());
-
+        $service->changeEstimate($task, $request->estimateString, $request->getUserId());
         return ApiResponse::success();
     }
 

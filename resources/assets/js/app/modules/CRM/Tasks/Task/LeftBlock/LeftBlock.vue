@@ -330,12 +330,7 @@ export default {
       })
     },
     responsibleUserOnChange() {
-      const data = {
-        responsibleUser: {
-          id: this.responsibleUserId,
-        }
-      }
-      return TaskService.changeResponsible(this.task.id, data).then(() => {
+      return TaskService.changeResponsible(this.task.id, {responsibleUserId: this.responsibleUserId}).then(() => {
         this.$emit('change')
       }).catch(e => {
         handleRequestException(e, this.$toast, true)

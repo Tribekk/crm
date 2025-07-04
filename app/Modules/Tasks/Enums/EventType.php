@@ -30,6 +30,16 @@ enum EventType: string implements HasTitle, HasPlainValues, HasExtensions
         };
     }
 
+    public function getChangedField(): string|null
+    {
+        return match ($this) {
+            EventType::CREATED, EventType::IMPORT => null,
+            EventType::STATUS_CHANGE => 'status',
+            EventType::RESPONSIBLE_CHANGE => 'responsible_id',
+            EventType::ESTIMATE_CHANGE => 'estimate_in_minutes',
+        };
+    }
+
     public function getPriority(): int
     {
         return array_search($this->value, self::plain());

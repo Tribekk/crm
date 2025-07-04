@@ -12,18 +12,19 @@
               <div class="badge badge-info" :style="{'background-color':changeState.before.color}">
                 {{ changeState.before.title }}
               </div>
-              <i class="pi pi-angle-right text-sm mx-1" />
+              <i class="pi pi-angle-right text-sm mx-1"/>
               <div class="badge badge-info" :style="{'background-color':changeState.after.color}">
                 {{ changeState.after.title }}
               </div>
             </div>
           </div>
-          <div v-else-if="changeFields.length === 1">
+          <div v-if="changeFields.length === 1">
             <div>
-              {{ !!changeFields[0].before ? 'Изменено поле' : 'Установлено значение для поля'}} "{{ changeFields[0].title }}":
+              {{ !!changeFields[0].before ? 'Изменено поле' : 'Установлено значение для поля' }}
+              "{{ changeFields[0].title }}":
               <template v-if="!!changeFields[0].before">
                 "{{ changeFields[0].before }}"
-                <i class="pi pi-angle-right text-sm mx-1" />
+                <i class="pi pi-angle-right text-sm mx-1"/>
               </template>
               <b>"{{ changeFields[0].after }}"</b>
             </div>
@@ -45,7 +46,7 @@
                 "{{ item.title }}":
                 <template v-if="!!item.before">
                   "{{ item.before }}"
-                  <i class="pi pi-angle-right text-sm mx-1" />
+                  <i class="pi pi-angle-right text-sm mx-1"/>
                 </template>
                 <b v-if="!!item.after">"{{ item.after }}"</b>
                 <b v-else>Значение очищено</b>
@@ -59,8 +60,6 @@
 </template>
 <script>
 import {format} from "date-fns";
-import {mapGetters} from "vuex";
-import ApiDealCommentService from "@/js/api/CRM/DealCommentService";
 
 export default {
   name: "DealUpdated",

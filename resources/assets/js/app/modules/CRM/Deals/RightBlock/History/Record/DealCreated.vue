@@ -19,8 +19,6 @@
 </template>
 <script>
 import {format} from "date-fns";
-import {mapGetters} from "vuex";
-import ApiDealCommentService from "@/js/api/CRM/DealCommentService";
 
 export default {
   name: "DealCreated",

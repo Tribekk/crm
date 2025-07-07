@@ -53,16 +53,18 @@
       v-if="isModified && isEditable"
       class="section-actions-bar"
     >
-      <yo-button
-        class-list="btn-sm bg-white text-black"
-        label="Сохранить"
+      <button
+        class="btn btn-sm btn-primary"
         @click="performSave"
-      />
-      <yo-button
-        class-list="btn-sm"
-        label="Отменить"
+      >
+        Сохранить
+      </button>
+      <button
+        class="btn btn-sm"
         @click="performReset"
-      />
+      >
+        Отменить
+      </button>
     </div>
 
    </div>

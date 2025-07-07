@@ -32,16 +32,20 @@
           :list="years"
         />
         <template v-if="$store.getters['user/hasPermission']('personnel.timesheet.write')">
-          <yo-button
+          <button
             v-if="!isEditable"
-            label="Редактировать"
             @click="isEditable = true"
-          />
-          <yo-button
+            class="btn btn-sm"
+          >
+            Редактировать
+          </button>
+          <button
             v-else
-            label="Режим просмотра"
             @click="isEditable = false"
-          />
+            class="btn btn-sm"
+          >
+            Режим просмотра
+          </button>
         </template>
       </div>
     </div>

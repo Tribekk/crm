@@ -1,7 +1,7 @@
 <template>
   <div class="relative">
     <button
-      class="yo-button btn btn-sm"
+      class="btn btn-sm btn-primary"
       v-tooltip="'Настройка внешнего вида'"
       @click="isShow = !isShow"
     >
@@ -18,14 +18,14 @@
         <div class="text-sm text-muted font-medium mb-2">Формат списка</div>
         <div class="py-3 flex gap-2 items-center">
           <button
-            class="yo-button btn btn-sm"
+            class="btn btn-sm btn-primary"
             :class="{ 'btn-primary': viewType === 'table' }"
             @click="viewOnChange('table')"
           >
             Таблица
           </button>
           <button
-            class="yo-button btn btn-sm"
+            class="btn btn-sm btn-primary"
             :class="{ 'btn-primary': viewType === 'kanban' }"
             @click="viewOnChange('kanban')"
           >

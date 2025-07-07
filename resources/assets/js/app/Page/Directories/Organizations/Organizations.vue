@@ -21,8 +21,12 @@
           <td class="w-full">{{ organization.title }}</td>
           <td>
             <div v-if="$store.getters['user/hasPermission']('directory.write')" class="flex items-center">
-              <yo-button class="mr-2" label="Изменить" @click="showEditModal(organization)"/>
-              <yo-button label="Удалить" @click="showConfirmRemoval(organization)"/>
+              <button class="mr-2 btn btn-sm" @click="showEditModal(organization)">
+                Изменить
+              </button>
+              <button class="btn btn-sm" @click="showConfirmRemoval(organization)">
+                Удалить
+              </button>
             </div>
           </td>
         </tr>
@@ -36,11 +40,12 @@
         </span>
       </div>
       <div v-if="$store.getters['user/hasPermission']('directory.write')" class="text-right">
-        <yo-button
-          class-list="btn-primary"
-          label="Добавить организацию"
+        <button
+          class="btn btn-sm btn-primary"
           @click="showAddModal"
-        />
+        >
+          Добавить организацию
+        </button>
       </div>
     </div>
     <single-organization

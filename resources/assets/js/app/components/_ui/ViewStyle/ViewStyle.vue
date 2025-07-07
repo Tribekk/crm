@@ -1,19 +1,19 @@
 <template>
   <div>
     <span v-if="use('dashboard')" v-tooltip="'Дашборд'" class="ml-2 inline-block vertical-align-middle">
-      <yo-button :class="{'btn-info': isDashboard}" class="btn-sm" @click="update('dashboard')">
+      <button :class="{'btn-info': isDashboard}" class="btn-sm" @click="update('dashboard')">
         <i class="pi pi-th-large"/>
-      </yo-button>
+      </button>
     </span>
     <span v-if="use('table')" v-tooltip="'Список'" class="ml-1 inline-block vertical-align-middle">
-      <yo-button :class="{'btn-info': isTable}" class="btn-sm" @click="update('table')">
+      <button :class="{'btn-info': isTable}" class="btn-sm" @click="update('table')">
         <i class="pi pi-table"/>
-      </yo-button>
+      </button>
     </span>
     <span v-if="use('calendar')" v-tooltip="'Календарь'" class="ml-1 inline-block vertical-align-middle">
-      <yo-button :class="{'btn-info': isCalendar}" class="btn-sm" @click="update('calendar')">
+      <button :class="{'btn-info': isCalendar}" class="btn-sm" @click="update('calendar')">
         <i class="pi pi-calendar"/>
-      </yo-button>
+      </button>
     </span>
   </div>
 </template>

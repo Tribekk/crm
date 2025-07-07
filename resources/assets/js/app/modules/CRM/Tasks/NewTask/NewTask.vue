@@ -40,16 +40,12 @@
       </template>
       <template v-slot:footer>
         <div class="flex gap-2">
-          <yo-button
-            :disabled="isAddButtonDisabled"
-            class-list="btn-primary"
-            label="Создать"
-            @click="add"
-          />
-          <yo-button
-            label="Отменить"
-            @click="hide"
-          />
+          <button :disabled="isAddButtonDisabled" class="btn btn-sm btn-primary" @click="add">
+            Создать
+          </button>
+          <button class="btn btn-sm" @click="hide">
+            Отменить
+          </button>
         </div>
       </template>
     </modal>
@@ -59,7 +55,6 @@
 
 import YoText from "@app/components/_ui/YoText.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
-import YoButton from "@app/components/_ui/YoButton.vue";
 import {mapActions, mapGetters} from "vuex";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
@@ -69,7 +64,7 @@ import {format} from "date-fns";
 
 export default {
   name: "NewTask",
-  components: {YoSelect, YoGroupedSelect, DateTime, Modal, YoText, YoButton},
+  components: {YoSelect, YoGroupedSelect, DateTime, Modal, YoText},
   computed: {
     ...mapGetters({
       taskTypes: 'list/taskTypes',

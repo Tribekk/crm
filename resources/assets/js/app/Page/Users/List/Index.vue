@@ -8,7 +8,7 @@
         <router-link
           v-if="$store.getters['user/hasPermission'](['user.write'])"
           :to="{name:'user-create'}"
-          class="text-white yo-button btn _md_padding _hide_md_text"
+          class="text-white btn-primary btn _md_padding _hide_md_text"
         >
           <i class="pi pi-user-plus mr-2 text-white"/>
            <span style="color: white !important;">Пользователь</span>
@@ -117,11 +117,12 @@
         </table>
         <div v-else class="alert alert-secondary mt-4">
           Не найдено ни одного пользователя для заданных параметров фильтрации. Вы можете
-          <yo-button
+          <button
             class="btn btn-sm mx-2"
-            label="очистить фильтр"
             @click="clearFilter"
-          />
+          >
+            очистить фильтр
+          </button>
         </div>
       </div>
       <yo-pagination

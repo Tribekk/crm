@@ -31,8 +31,12 @@
             </td>
             <td class="text-right">
               <div v-if="$store.getters['user/hasPermission']('directory.write')" class="inline-flex gap-2 justify-end">
-                <yo-button label="Изменить" @click="showEditPositionModal(position)" />
-                <yo-button label="Удалить" @click="showConfirmRemoval(position)" />
+                <button class="btn btn-sm" @click="showEditPositionModal(position)">
+                  Изменить
+                </button>
+                <button class="btn btn-sm" @click="showConfirmRemoval(position)">
+                  Удалить
+                </button>
               </div>
             </td>
           </tr>
@@ -48,7 +52,9 @@
       </div>
 
       <div v-if="$store.getters['user/hasPermission']('directory.write')" class="text-right">
-        <yo-button class-list="btn-primary" label="Добавить должность" @click="showAddPositionModal" />
+        <button class="btn btn-sm btn-primary" @click="showAddPositionModal">
+          Добавить должность
+        </button>
       </div>
     </div>
 

@@ -49,8 +49,12 @@
       v-if="isModified && !readonly && !duplicate"
       class="bg-white border-t border-gray-200 px-4 py-3 flex justify-end gap-2"
     >
-      <yo-button class-list="btn-sm bg-blue-600 text-white" label="Сохранить" @click="update" />
-      <yo-button class-list="btn-sm" label="Отменить" @click="cancel" />
+      <button class="btn btn-sm btn-primary" @click="update">
+        Сохранить
+      </button>
+      <button class="btn btn-sm" @click="cancel">
+        Отменить
+      </button>
     </div>
     <div v-else-if="duplicate" class="text-left p-4 bg-warning fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
       <div>Такой агент уже существует</div>

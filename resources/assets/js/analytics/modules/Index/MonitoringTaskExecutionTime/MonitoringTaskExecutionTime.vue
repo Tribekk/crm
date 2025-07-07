@@ -4,8 +4,8 @@
       <div class="flex items-center justify-between mb-4">
         <h1 class="text-xl font-semibold">Мониторинг времени выполнения задач </h1>
         <div class="flex items-center gap-2 ml-6">
-          <a :href="excel" class="yo-button yo-button-ghost text-sm"><i class="pi pi-download mr-1"></i>Excel</a>
-          <button class="yo-button yo-button-ghost text-sm" @click="print">
+          <a :href="excel" class="btn btn-primary btn-sm"><i class="pi pi-download mr-1"></i>Excel</a>
+          <button class="btn btn-primary btn-sm" @click="print">
             <i class="pi pi-print mr-1"></i>Печать
           </button>
         </div>

@@ -42,11 +42,12 @@
         </div>
       </template>
       <div v-if="isEditable" class="text-right mt-2">
-        <yo-button
+        <button
           class="btn btn-sm btn-primary"
-          label="Добавить сделку"
           @click="showAddDealModal"
-        />
+        >
+          Добавить сделку
+        </button>
       </div>
     </div>
   </div>

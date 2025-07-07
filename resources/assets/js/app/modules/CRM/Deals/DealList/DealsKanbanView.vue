@@ -4,17 +4,19 @@
     <template v-else>
       <div v-if="isEmpty" class="alert alert-secondary">
         Не найдено ни одной сделки для заданных параметров фильтрации. Вы можете
-        <yo-button
+        <button
           class="btn btn-sm mx-2"
-          label="добавить новую сделку"
           @click="$emit('add')"
-        />
+        >
+          добавить новую сделку
+        </button>
         или
-        <yo-button
+        <button
           class="btn btn-sm mx-2"
-          label="очистить фильтр"
           @click="$emit('clear')"
-        />
+        >
+          очистить фильтр
+        </button>
       </div>
 
       <template v-else>

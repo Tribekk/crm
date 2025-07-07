@@ -5,10 +5,12 @@
         <h1 class="inline-block vertical-align-middle">Мои агенты</h1>
       </div>
       <div v-if="$store.getters['user/hasPermission']('agent.write')" class="text-right">
-        <yo-button
-          label="Добавить агента"
+        <button
+          class="btn btn-sm btn-primary"
           @click="create"
-        />
+        >
+          Добавить агента
+        </button>
       </div>
     </div>
     <div class="row form-group items-center my-4">
@@ -22,12 +24,13 @@
             type="text"
             @input="debounced"
           >
-          <yo-button
+          <button
             :disabled="!filter.search"
             class="btn btn-sm mr-4"
-            label="Очистить"
             @click="searchFilterClear"
-          />
+          >
+            Очистить
+          </button>
         </div>
       </div>
     </div>

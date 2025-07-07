@@ -43,12 +43,6 @@ export default {
   &._fluid {
     .yo-control {
       width: 100%;
-
-      &.yo-button {
-        .btn {
-          width: 100%;
-        }
-      }
     }
   }
 }

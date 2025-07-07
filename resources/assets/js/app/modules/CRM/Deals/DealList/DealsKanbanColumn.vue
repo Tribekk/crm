@@ -107,6 +107,7 @@ export default {
 }
 
 .kanban-card {
+  width: 13rem;
   background-color: #fff;
   border-radius: 10px;
   border: 1px solid #eee;

@@ -126,4 +126,7 @@ import UiWidgetCard from "@app/components/_ui/redesign/UiWidgetCard.vue";
 .app-header-wrapper {
     margin-bottom: 50px !important;
 }
+.page-content:has(.deal-page) {
+  padding-left: 0 !important;
+}
 </style>

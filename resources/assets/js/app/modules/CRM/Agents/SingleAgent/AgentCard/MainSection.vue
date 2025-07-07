@@ -13,6 +13,19 @@
         />
       </div>
 
+      <template v-if="isFL">
+        <div class="col-span-1 text-gray-400 flex items-center">Категория</div>
+        <div class="col-span-2">
+          <yo-select
+            v-model="agent.category"
+            :list="agentCategory"
+            option-key="title"
+            value-key="id"
+            :disabled="readonly"
+          />
+        </div>
+      </template>
+
       <div class="col-span-1 text-gray-400 flex items-center">Источник</div>
       <div class="col-span-2">
         <yo-select
@@ -83,16 +96,18 @@
         />
       </div>
 
-      <div class="col-span-1 text-gray-400 flex items-center">Должность</div>
-      <div class="col-span-2">
-        <input
-          v-model="agent.position"
-          class="form-control"
-          type="text"
-          autocomplete="off"
-          :disabled="readonly"
-        />
-      </div>
+      <template v-if="isOrg">
+        <div class="col-span-1 text-gray-400 flex items-center">Должность</div>
+        <div class="col-span-2">
+          <input
+            v-model="agent.position"
+            class="form-control"
+            type="text"
+            autocomplete="off"
+            :disabled="readonly"
+          />
+        </div>
+      </template>
 
       <div class="col-span-1 text-gray-400 flex items-center">Email</div>
       <div class="col-span-2">
@@ -109,17 +124,6 @@
       <div class="col-span-2">
         <phone-input
           v-model="agent.contact_phone"
-          :disabled="readonly"
-        />
-      </div>
-
-      <div class="col-span-1 text-gray-400 flex items-center">Сайт</div>
-      <div class="col-span-2">
-        <input
-          v-model="agent.contact_site"
-          class="form-control"
-          type="text"
-          autocomplete="off"
           :disabled="readonly"
         />
       </div>
@@ -192,8 +196,8 @@
 <script>
 
 import InnSearch from "@app/components/InnSearch.vue";
-import {fioSplit, isIp} from "@app/util/helper";
-import {PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
+import {fioSplit} from "@app/util/helper";
+import {AgentCategory, PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
@@ -220,6 +224,7 @@ export default {
       companies: [],
       sourceCompanyId: null,
       partnerType: Object.values(PartnerType),
+      agentCategory: Object.values(AgentCategory),
       platformType,
       managerSelectedValue: {selected: [], type: 'list'},
       currentEntityIndex: null
@@ -245,6 +250,9 @@ export default {
     },
     isNewAgent() {
       return !this.agentId
+    },
+    isFL() {
+      return this.agent.type === PartnerType.FL.id
     },
     isOrg() {
       return this.agent.type === PartnerType.ORG.id

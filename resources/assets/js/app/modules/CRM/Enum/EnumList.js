@@ -53,6 +53,7 @@ class DealIssuedChannel extends AbstractEnum {
   static A_PLAN = new DealIssuedChannel('A_PLAN', 'А-план', 'А-план', true)
   static AK_BARS = new DealIssuedChannel('AK_BARS',   'Ак Барс')
   static AL_FA_BANK_PRYAMOJ = new DealIssuedChannel('AL_FA_BANK_PRYAMOJ', 'Альфа-банк (Прямой)')
+  static GPB_AVTO_LIZING = new DealIssuedChannel('GPB_AVTO_LIZING', 'ГПБ АвтоЛизинг')
   static BANKOR = new DealIssuedChannel('BANKOR', 'БАНКОР')
   static AL_FA_BANK_LIZING = new DealIssuedChannel('AL_FA_BANK_LIZING', 'Альфа-банк (Лизинг)')
   static AL_FA_BANK_KORP = new DealIssuedChannel('AL_FA_BANK_KORP', 'Альфа-банк (Корп)')

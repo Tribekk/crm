@@ -12,6 +12,11 @@ class PlatformType extends AbstractEnum {
   static TENDERTECH = new PlatformType('TENDERTECH', 'Тендертех');
 }
 
+class AgentCategory extends AbstractEnum {
+  static AGENT = new PlatformType('AGENT', 'Агент');
+  static BANKER = new PlatformType('BANKER', 'Банкир');
+}
+
 class MonthsEnum extends AbstractEnum {
   static JANUARY = new MonthsEnum(1, 'Январь');
   static FEBRUARY = new MonthsEnum(2, 'Февраль');
@@ -150,6 +155,7 @@ class TimeSheetType extends AbstractEnum {
 export {
   PartnerType,
   PlatformType,
+  AgentCategory,
   MonthsEnum,
   WeekEnum,
   PeriodsEnum,

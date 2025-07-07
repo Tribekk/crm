@@ -15,6 +15,19 @@
               value-key="id"
             />
           </div>
+
+          <template v-if="isFL">
+            <div class="col-span-1 text-gray-400 flex items-center">Категория</div>
+            <div class="col-span-2">
+              <yo-select
+                v-model="agent.category"
+                :list="agentCategory"
+                option-key="title"
+                value-key="id"
+              />
+            </div>
+          </template>
+
           <div class="col-span-1 text-gray-400">Источник</div>
           <div class="col-span-2">
             <yo-select
@@ -207,11 +220,10 @@
 
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
-import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
 import InnSearch from "@app/components/InnSearch.vue";
-import {PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
+import {AgentCategory, PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
 import {fioSplit, isIp} from "@app/util/helper";
 import ApiAgentService from "@/js/api/AgentService";
 
@@ -225,6 +237,9 @@ export default {
   computed: {
     isIP() {
       return isIp(this.agent.entity.inn)
+    },
+    isFL() {
+      return this.agent.type === PartnerType.FL.id
     },
     isOrg() {
       return this.agent.type === PartnerType.ORG.id
@@ -268,6 +283,7 @@ export default {
         contacts: [],
       },
       partnerType: Object.values(PartnerType),
+      agentCategory: Object.values(AgentCategory),
       platformType,
     }
   },

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\AgentCategoryEnum;
 use App\Enums\PartnerTypeEnum;
 use App\Enums\PlatformEnum;
 use App\Models\Entity\Entity;
@@ -11,24 +12,23 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Collection;
 
 /**
- * @property string          $id                                    ИД
- * @property ?string         $name                                  Наименование
- * @property ?string         $position                              Должность
- * @property ?string         $last_name                             Фамилия
- * @property ?string         $first_name                            Имя
- * @property ?string         $middle_name                           Отчество
- * @property Carbon          $birth_date                            Дата рождения
- * @property string          $entity_id                             ИД Организации агента
- * @property PartnerTypeEnum $type                                  Тип: ФЛ или организация
- * @property PlatformEnum    $platform                              Источник
- * @property ?string         $contact_phone                         Телефон
- * @property ?string         $contact_email                         Email
- * @property ?string         $contact_site                          Сайт
+ * @property string            $id                                    ИД
+ * @property ?string           $name                                  Наименование
+ * @property ?string           $position                              Должность
+ * @property ?string           $last_name                             Фамилия
+ * @property ?string           $first_name                            Имя
+ * @property ?string           $middle_name                           Отчество
+ * @property Carbon            $birth_date                            Дата рождения
+ * @property string            $entity_id                             ИД Организации агента
+ * @property PartnerTypeEnum   $type                                  Тип: ФЛ или организация
+ * @property AgentCategoryEnum $category                              Категория: агент или банкир
+ * @property PlatformEnum      $platform                              Источник
+ * @property ?string           $contact_phone                         Телефон
+ * @property ?string           $contact_email                         Email
+ * @property ?string           $contact_site                          Сайт
  *
  * @property-read Collection<Entity>  $entities             Организации агента
  * @property-read Collection<CrmDeal> $deals                Сделки
@@ -40,7 +40,8 @@ class Agent extends Model
 
     protected $casts = [
         'type' => PartnerTypeEnum::class,
-        'source_type' => PlatformEnum::class,
+        'platform' => PlatformEnum::class,
+        'category' => AgentCategoryEnum::class,
     ];
 
     /**

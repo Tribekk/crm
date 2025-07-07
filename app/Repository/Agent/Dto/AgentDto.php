@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository\Agent\Dto;
 
+use App\Enums\AgentCategoryEnum;
 use App\Enums\PartnerTypeEnum;
 use App\Enums\PlatformEnum;
 
@@ -11,6 +12,7 @@ class AgentDto
 {
     public PartnerTypeEnum $type = PartnerTypeEnum::FL;
     public PlatformEnum|null $platform = null;
+    public AgentCategoryEnum|null $category = null;
     public string|null $position = null;
     public string|null $name = null;
     public string|null $last_name = null;

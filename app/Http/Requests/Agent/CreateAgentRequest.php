@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Agent;
 
+use App\Enums\AgentCategoryEnum;
 use App\Enums\PartnerTypeEnum;
 use App\Enums\PlatformEnum;
 use App\Http\Dto\Contact\ContactDto;
@@ -53,6 +54,7 @@ class CreateAgentRequest extends FormRequest
             'contact_site' => ['nullable', 'string'],
             'type' => ['required', 'string', Rule::in(PartnerTypeEnum::plain())],
             'platform' => ['nullable', 'string', Rule::in(PlatformEnum::plain())],
+            'category' => ['nullable', 'string', Rule::in(AgentCategoryEnum::plain())],
             'entities' => ['nullable', 'array'],
             'entities.*.id' => ['nullable', 'string'],
             'entities.*.short_name' => ['nullable', 'string'],
@@ -80,6 +82,7 @@ class CreateAgentRequest extends FormRequest
         $dto = new AgentDto();
         $dto->type = PartnerTypeEnum::from($this->type);
         $dto->platform = PlatformEnum::tryFrom($this->platform);
+        $dto->category = AgentCategoryEnum::tryFrom($this->category);
         $dto->position = $this->position;
         $dto->name = $this->name;
         $dto->last_name = $this->last_name;

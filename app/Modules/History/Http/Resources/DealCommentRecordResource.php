@@ -7,8 +7,10 @@ use App\Helper\FormatterHelper;
 use App\Models\TaskType;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmComment;
+use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskLog;
 use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
@@ -27,7 +29,9 @@ class DealCommentRecordResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'event' => CrmEventEnum::DEAL_COMMENT,
+            'event' => $this->comment->commentable_type === CrmDeal::class
+                ? CrmEventEnum::DEAL_COMMENT
+                : CrmEventEnum::TASK_COMMENT,
             'id' => $this->comment->id,
             'prepareHtmlMessage' => FormatterHelper::prepareHtmlText($this->comment->message),
             'message' => $this->comment->message,

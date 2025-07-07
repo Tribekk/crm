@@ -13,7 +13,6 @@ use App\Modules\Tasks\Http\Requests\ChangeResponsibleUserRequest;
 use App\Modules\Tasks\Http\Requests\ChangeTaskTypeRequest;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
 use App\Modules\Tasks\Http\Requests\GetTaskListRequest;
-use App\Modules\Tasks\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Tasks\Http\Resources\TaskListCollection;
 use App\Modules\Tasks\Http\Resources\TaskResource;
 use App\Modules\Tasks\Http\Resources\TasksListCursorResource;
@@ -126,17 +125,6 @@ class TaskController extends Controller
     public function getNonViewedTasks(TaskListRepository $repository): JsonResponse
     {
         return ApiResponse::success($repository->nonViewedTaskIdsForUser(Auth::user()->id));
-    }
-
-    /**
-     * @param Task           $task
-     * @param TaskRepository $repository
-     *
-     * @return JsonResponse
-     */
-    public function getHistory(Task $task, TaskRepository $repository): JsonResponse
-    {
-        return ApiResponse::success(HistoryRecordResource::collection($repository->getHistory($task)));
     }
 
     /**

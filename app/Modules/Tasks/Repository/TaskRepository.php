@@ -119,13 +119,6 @@ class TaskRepository extends BaseAbstract
         $task->save();
     }
 
-    public function getHistory(Task $task): Collection
-    {
-        return $task->comments()->with(['user', 'files'])->get()
-            ->merge($task->logs()->with('user')->get())
-            ->sortBy('created_at');
-    }
-
     /**
      * @param string $responsibleId
      *

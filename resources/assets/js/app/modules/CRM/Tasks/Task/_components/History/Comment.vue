@@ -1,5 +1,5 @@
 <template>
-  <div class="mb-4">
+  <div>
     <div class="flex flex-col border p-2 comment-block">
       <div class="flex justify-space-between items-center text-gray-400">
         <div class="flex gap-3">
@@ -28,7 +28,7 @@
         <div>Изменено: {{ record.updatedAt | dateTimeSeconds }}</div>
       </div>
     </div>
-    <div class="flex flex-wrap items-center mt-2 gap-1">
+    <div v-if="record.files.length > 0" class="flex flex-wrap items-center mt-2 gap-1">
       <div v-for="(file, i) in record.files" class="badge badge-info flex items-center gap-2 cursor-pointer">
         <span v-tooltip="'Скачать файл'" @click.prevent="download(file)" class="flex items-center gap-1">
            <i class="pi pi-paperclip text-sm"/>

@@ -8,11 +8,11 @@
   </div>
 </template>
 <script>
-import TaskLogCreated from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogCreated.vue";
-import TaskLogStatusChange from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogStatusChange.vue";
-import TaskLogResponsibleChange from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogResponsibleChange.vue";
-import TaskLogEstimateChange from "@app/modules/CRM/Deals/RightBlock/Task/TaskLogEstimateChange.vue";
-import TaskCommentLogCreated from "@app/modules/CRM/Deals/RightBlock/Task/TaskCommentLogCreated.vue";
+import TaskLogCreated from "@app/modules/CRM/_components/HistoryRecord/Task/TaskLogCreated.vue";
+import TaskLogStatusChange from "@app/modules/CRM/_components/HistoryRecord/Task/TaskLogStatusChange.vue";
+import TaskLogResponsibleChange from "@app/modules/CRM/_components/HistoryRecord/Task/TaskLogResponsibleChange.vue";
+import TaskLogEstimateChange from "@app/modules/CRM/_components/HistoryRecord/Task/TaskLogEstimateChange.vue";
+import TaskCommentLogCreated from "@app/modules/CRM/_components/HistoryRecord/Task/TaskCommentLogCreated.vue";
 
 export default {
   name: "TaskLog",

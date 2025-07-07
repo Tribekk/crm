@@ -122,7 +122,7 @@
               @change="uploadCommentFiles"
             >
           </button>
-          <button @click="addComment" class="btn btn-sm btn-primary">
+          <button @click="addComment" class="btn btn-sm btn-primary" :disabled="!comment">
             Отправить
           </button>
         </div>

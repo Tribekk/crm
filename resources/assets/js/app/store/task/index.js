@@ -1,6 +1,7 @@
 import TaskService from "../../../api/Tasks/TaskService"
 import _ from 'lodash'
 import ApiUserService from "@/js/api/UserService";
+import ApiHistoryService from "@/js/api/CRM/HistoryService";
 
 const getDefaultState = () => {
   return {
@@ -32,7 +33,7 @@ export default {
       return TaskService.recalculateTimes(id).then(data => commit('fillTask', data))
     },
     loadTaskHistory({commit}, id) {
-      return TaskService.getTaskHistory(id).then(data => commit('fillTaskHistory', data))
+      return ApiHistoryService.getTaskHistory(id).then(data => commit('fillTaskHistory', data))
     },
   }
 }

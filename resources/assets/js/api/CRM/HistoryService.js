@@ -9,4 +9,10 @@ export default class ApiHistoryService {
       return Promise.resolve(response.data.data);
     })
   }
+
+  static async getTaskHistory(taskId) {
+    return await Server.get(`history/task/${taskId}`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

@@ -39,6 +39,23 @@ class HistoryRepository
             }
         }
 
+        return $this->sort($events);
+    }
+
+    /**
+     * @param Task $task
+     *
+     * @return Collection
+     */
+    public function getByTask(Task $task): Collection
+    {
+        $events = $task->comments()->with(['user', 'files'])->get()
+            ->merge($task->logs()->with('user')->get());
+        return $this->sort($events);
+    }
+
+    private function sort(Collection $events)
+    {
         return $events->sort(function ($a, $b) {
             if ($a->created_at->equalTo($b->created_at)) {
                 if ($a instanceof TaskLog) {

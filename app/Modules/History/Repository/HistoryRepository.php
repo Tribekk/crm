@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Modules\History\Repository;
+
+use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskLog;
+use Illuminate\Support\Collection;
+
+class HistoryRepository
+{
+    /**
+     * @param CrmDeal $deal
+     *
+     * @return Collection
+     */
+    public function getByDeal(CrmDeal $deal): Collection
+    {
+        $events = $deal->events
+            ->merge($deal->commission->events ?? new Collection())
+            ->merge($deal->company->events ?? new Collection())
+            ->merge($deal->company->entity->events ?? new Collection())
+            ->merge($deal->comments()->with(['user', 'files'])->get() ?? new Collection());
+
+        $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
+
+        $tasksHistory = new Collection();
+        /** @var Task $task */
+        foreach ($tasks as $task) {
+            $tasksHistory = $tasksHistory->merge($task->logs()->with(['task', 'user'])->get());
+        }
+        $events = $events->merge($tasksHistory);
+
+        // Заявки и статусы заявок
+        foreach ($deal->bids as $bid) {
+            $events = $events->merge($bid->events);
+            foreach ($bid->statuses as $status) {
+                $events = $events->merge($status->events);
+            }
+        }
+
+        return $events->sort(function ($a, $b) {
+            if ($a->created_at->equalTo($b->created_at)) {
+                if ($a instanceof TaskLog) {
+                    return $a->type->getPriority() > $b->type->getPriority() ? 1 : -1;
+                }
+                return 0;
+            }
+            return $a->created_at->isAfter($b->created_at) ? 1 : -1;
+        });
+    }
+}

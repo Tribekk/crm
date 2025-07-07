@@ -2,6 +2,7 @@ import CrmService from "../../../api/CRM/CrmService";
 import ApiUserService from "@/js/api/UserService";
 import _ from 'lodash';
 import {DealAgentPaymentStatus} from "@app/modules/CRM/Enum/EnumList";
+import ApiHistoryService from "@/js/api/CRM/HistoryService";
 
 const getDefaultState = () => {
   return {
@@ -209,7 +210,7 @@ export default {
         commit('fillDealHistory', [])
         return
       }
-      return CrmService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));
+      return ApiHistoryService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));
     },
     loadDealRelated({getters, commit}) {
       if (!getters.deal.id) return

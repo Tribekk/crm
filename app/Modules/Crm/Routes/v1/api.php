@@ -59,7 +59,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('/', [DealController::class, 'show'])->name('show');
             Route::get('recalculate', [DealController::class, 'recalculate'])->name('recalculate')->middleware(['permissions:deal.write']);
             Route::get('related', [DealController::class, 'related'])->name('related');
-            Route::get('history', [DealController::class, 'getHistory'])->name('history');
             Route::get('statistics', [DealController::class, 'statistics'])->name('statistics');
             Route::get('mails', [DealController::class, 'mails'])->name('mails');
             Route::get('mails/attachment/{attachment}', [DealController::class, 'downloadMailAttachment'])->name('download-mail-attachment');

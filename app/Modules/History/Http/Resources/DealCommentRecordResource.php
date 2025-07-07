@@ -1,24 +1,21 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Base\Http\Resources\History;
+namespace App\Modules\History\Http\Resources;
 
 use App\Enums\CrmEventEnum;
 use App\Helper\FormatterHelper;
+use App\Models\TaskType;
+use App\Models\User;
 use App\Modules\Crm\Models\CrmComment;
-use App\Modules\Crm\Modules\Base\Contracts\HistoryRecordInterface;
+use App\Modules\Tasks\Enums\EventType;
+use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Models\TaskLog;
 use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\File;
 
-/**
- * Class DealCommentResource
- *
- * @package App\Modules\Crm\Modules\Base\Http\Resources\History
- *
- * @author  leliaoff <leliaoff@ya.ru>
- */
-class DealCommentResource extends JsonResource
+class DealCommentRecordResource extends JsonResource
 {
     public function __construct(
         private readonly CrmComment $comment,

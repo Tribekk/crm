@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Base\Http\Resources\History;
+namespace App\Modules\History\Http\Resources\CrmEvent;
 
 use App\Enums\Document\DocumentPackageEnum;
 use App\Models\Organization;
@@ -10,12 +10,11 @@ use App\Modules\Crm\Enums\DealProductPurpose;
 use App\Modules\Crm\Enums\DealProductType;
 use App\Modules\Crm\Enums\DealSourceChannel;
 use App\Modules\Crm\Enums\DealSourceType;
-use App\Modules\Crm\Models\CrmEvent;
 use App\Modules\Crm\Models\CrmState;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class EventContentResource extends JsonResource
+class CrmEventContentResource extends JsonResource
 {
     public function __construct(
         private readonly array $content,

@@ -147,12 +147,6 @@ export default class CrmService {
     return Server.download(url, attachment.title);
   }
 
-  static async getDealHistory(dealId) {
-    return await Server.get(`crm/v1/deal/${dealId}/history`).then((response) => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
   static async getDealRelated(dealId) {
     return await Server.get(`crm/v1/deal/${dealId}/related`).then((response) => {
       return Promise.resolve(response.data.data);

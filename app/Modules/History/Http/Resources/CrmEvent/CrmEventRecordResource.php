@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Base\Http\Resources\History;
+namespace App\Modules\History\Http\Resources\CrmEvent;
 
 use App\Modules\Crm\Models\CrmEvent;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class EventResource extends JsonResource
+class CrmEventRecordResource extends JsonResource
 {
     public function __construct(
         private readonly CrmEvent $crmEvent,
@@ -21,7 +21,7 @@ class EventResource extends JsonResource
             'id' => $this->crmEvent->id,
             'event' => $this->crmEvent->event,
             'eventTitle' => $this->crmEvent->event->getTitle(),
-            'content' => new EventContentResource($this->crmEvent->content),
+            'content' => new CrmEventContentResource($this->crmEvent->content),
             'createdAt' => $this->crmEvent->created_at,
             'user' => [
                 'id' => $this->crmEvent->user->id,

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Base\Http\Resources\History;
+namespace App\Modules\History\Http\Resources;
 
 use App\Enums\CrmEventEnum;
 use App\Helper\FormatterHelper;
@@ -9,7 +9,7 @@ use App\Modules\Tasks\Service\EstimateParser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class TaskResource extends JsonResource
+class TaskRecordResource extends JsonResource
 {
     public function __construct(
         private readonly Task $task,

@@ -11,57 +11,63 @@
           type="text"
           @input="onChange"
         >
-        <yo-button
+        <button
           :disabled="disabled || !filter.search"
           class="btn btn-sm mr-4"
-          label="Очистить"
           @click="searchClear"
-        />
+        >
+          Очистить
+        </button>
       </div>
       <div class="flex items-center mt-2">
         <div v-if="showStatus" class="btn-group w-auto mr-4">
-          <yo-button
+          <button
             :class="{'btn-primary': filter.isActive}"
             :disabled="disabled"
             class="btn btn-sm"
-            label="Активные"
             @click="onChangeIsActiveFilter"
-          />
-          <yo-button
+          >
+            Активные
+          </button>
+          <button
             v-if="position.isCurator || position.isCuratorBo"
             :class="{'btn-primary': filter.isCheck}"
             :disabled="disabled"
             class="btn btn-sm"
-            label="На проверке"
             @click="onChangeIsCheckFilter"
             :badge="checkTaskCount"
-          />
-          <yo-button
+          >
+            На проверке
+          </button>
+          <button
             :class="{'btn-primary': filter.isClosed}"
             :disabled="disabled"
             class="btn btn-sm"
-            label="Закрытые"
             @click="onChangeIsClosedFilter"
-          />
+          >
+            Закрытые
+          </button>
         </div>
         <div
           v-if="!$store.getters['user/hasPermission']('task.accessOnlyMy')"
           class="btn-group w-auto mr-4"
         >
-          <yo-button
+          <button
             :class="{'btn-primary': filter.iAmResponsible}"
             :disabled="disabled"
             class="btn btn-sm"
-            label="Я исполнитель"
             @click="onChangeIAmResponsible"
-          />
-          <yo-button
+          >
+            Я исполнитель
+          </button>
+          <button
             :class="{'btn-primary': filter.iAmAuthor}"
             :disabled="disabled"
             class="btn btn-sm"
-            label="Я автор"
             @click="onChangeIAmAuthor"
-          />
+          >
+            Я автор
+          </button>
         </div>
       </div>
     </div>

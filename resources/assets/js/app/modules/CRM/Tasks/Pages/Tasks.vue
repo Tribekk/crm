@@ -11,10 +11,9 @@
         />
       </div>
       <div v-if="$store.getters['user/hasPermission']('task.write')" class="text-right">
-        <yo-button
-          label="Добавить задачу"
-          @click="showAddTaskModal"
-        />
+        <button class="btn btn-sm btn-primary" @click="showAddTaskModal">
+          Добавить задачу
+        </button>
       </div>
     </div>
     <dashboard v-if="isDashboardView" />
@@ -25,9 +24,8 @@
 </template>
 <script>
 import {dateTimeFilter, priceFilter} from "@/js/api/filters/filters";
-import YoButton from "@app/components/_ui/YoButton.vue";
 import NewTask from "@app/modules/CRM/Tasks/NewTask";
-import {mapActions, mapGetters, mapMutations} from "vuex";
+import {mapGetters, mapMutations} from "vuex";
 import List from "@app/modules/CRM/Tasks/Pages/List";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 import CalendarMonth from "@app/modules/CRM/Tasks/Pages/CalendarMonth/CalendarMonth.vue";
@@ -41,7 +39,6 @@ export default {
     CalendarMonth,
     ViewStyle,
     List,
-    YoButton,
     NewTask
   },
   filters: {

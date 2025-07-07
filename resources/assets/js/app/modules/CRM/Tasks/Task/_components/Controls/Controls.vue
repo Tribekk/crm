@@ -123,7 +123,9 @@
               @change="uploadCommentFiles"
             >
           </button>
-          <yo-button label="Отправить" @click="addComment" class-list="btn btn-sm btn-primary"/>
+          <button @click="addComment" class="btn btn-sm btn-primary">
+            Отправить
+          </button>
         </div>
       </div>
     </div>

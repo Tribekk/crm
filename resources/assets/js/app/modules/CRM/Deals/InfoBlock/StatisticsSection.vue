@@ -162,18 +162,17 @@
         <div class="col-span-2 text-right">
           <template v-if="isEditable">
             <span v-if="!agent.removable" v-tooltip="{content:'Удалить агента из сделки'}">
-              <yo-button
-                class-list="btn btn-sm btn-outline-danger"
-                label="Удалить"
-                @click="toggleRemovableAgent(agent)"
-              />
+              <button class="btn btn-sm" @click="toggleRemovableAgent(agent)">
+                Удалить
+              </button>
             </span>
             <span v-else v-tooltip="{content:'Восстановить агента'}">
-              <yo-button
-                class-list="btn btn-sm btn-outline-danger"
-                label="Восстановить"
+              <button
+                class="btn btn-sm"
                 @click="toggleRemovableAgent(agent)"
-              />
+              >
+                Восстановить
+              </button>
             </span>
           </template>
         </div>
@@ -256,10 +255,10 @@ import {priceFilter} from "@/js/api/filters/filters";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {
+  DealAgentPaymentStatus,
   DealClientType,
   DealIssuedChannel,
   DealProfileType,
-  DealAgentPaymentStatus,
 } from "@app/modules/CRM/Enum/EnumList";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import ApiAgentService from "@/js/api/AgentService";

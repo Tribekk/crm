@@ -49,11 +49,13 @@
       </template>
     </div>
     <div class="p-4 bg-primary absolute bottom-0 w-full flex gap-2 items-center justify-space-between">
-      <yo-button
-        class-list="btn-sm bg-white text-black"
+      <button
+        class="btn btn-sm btn-primary"
         label="Создать сделку"
         @click="addDeal"
-      />
+      >
+        Создать сделку
+      </button>
     </div>
   </div>
 </template>

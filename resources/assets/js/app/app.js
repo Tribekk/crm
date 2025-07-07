@@ -17,7 +17,6 @@ import PrimeVue from 'primevue/config';
 import Calendar from 'primevue/calendar/calendar.common';
 import MultiSelect from 'primevue/multiselect/multiselect.common';
 import DropdownFloating from '@app/components/_ui/DropdownFloating/Dropdown.vue'
-import YoButton from "@app/components/_ui/YoButton.vue";
 import YoCheckbox from "@app/components/_ui/YoCheckbox.vue";
 import YoDate from "@app/components/_ui/YoDate.vue";
 import YoInput from "@app/components/_ui/YoInput.vue";
@@ -62,7 +61,6 @@ window.axios = axios
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest'
 axios.defaults.withCredentials = true
 
-Vue.component('YoButton', YoButton);
 Vue.component('YoDate', YoDate);
 Vue.component('YoInput', YoInput);
 Vue.component('InnInput', InnInput);

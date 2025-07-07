@@ -10,8 +10,8 @@
     />
 
     <template v-if="hasDefaultSlot">
-      <yo-button
-        :class-list="btnClass"
+      <button
+        :class="btnClass"
         :disabled="disabled"
         @click="buttonClick"
       >
@@ -19,12 +19,12 @@
         <span class="yo-simple-dropdown__arrow">
           <i class="pi pi-arrow-down" />
         </span>
-      </yo-button>
+      </button>
     </template>
 
     <template v-else>
-      <yo-button
-        :class-list="btnClass"
+      <button
+        :class="btnClass"
         :disabled="disabled"
         @click="buttonClick"
       >
@@ -32,7 +32,7 @@
         <span class="yo-simple-dropdown__arrow">
           <i class="pi pi-arrow-down" />
         </span>
-      </yo-button>
+      </button>
     </template>
 
     <simple-drop-down-list
@@ -49,11 +49,10 @@
 <script>
 import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common'
 import SimpleDropDownList from "@app/components/_ui/YoDropdown/Partials/SimpleDropdownList.vue";
-import YoButton from "@app/components/_ui/YoButton.vue";
 
 export default {
   name: "YoSimpleDropdown",
-  components: {YoButton, SimpleDropDownList},
+  components: {SimpleDropDownList},
   mixins: [propsMixin, slotMixin],
   props: {
     btnClass: {

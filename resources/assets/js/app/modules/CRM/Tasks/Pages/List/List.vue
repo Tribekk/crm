@@ -18,11 +18,13 @@
       <template v-if="isEmpty">
         <div class="alert alert-secondary">
           Не найдено ни одной задачи для заданных параметров фильтрации. Вы можете
-          <yo-button
+          <button
             class="btn btn-sm mx-2"
             label="очистить фильтр"
             @click="clearFilter"
-          />
+          >
+            очистить фильтр
+          </button>
         </div>
       </template>
       <template v-else>

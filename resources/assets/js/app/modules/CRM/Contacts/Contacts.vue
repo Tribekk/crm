@@ -5,10 +5,11 @@
         <h1 class="inline-block vertical-align-middle">Мои контакты</h1>
       </div>
       <div v-if="$store.getters['user/hasPermission']('company.write')" class="text-right">
-        <yo-button
-          label="Добавить контакт"
+        <button
+          class="btn btn-sm btn-primary"
           @click="create"
-        />
+        >
+        </button>
       </div>
     </div>
     <div class="row form-group items-center my-4">
@@ -22,12 +23,13 @@
             type="text"
             @input="debounced"
           >
-          <yo-button
+          <button
             :disabled="!filter.search"
             class="btn btn-sm mr-4"
-            label="Очистить"
             @click="searchFilterClear"
-          />
+          >
+            Очистить
+          </button>
         </div>
       </div>
     </div>

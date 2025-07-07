@@ -4,10 +4,10 @@
       <div class="flex items-center justify-between mb-4">
         <h1 class="text-xl font-semibold">Еженедельный отчет по выручке</h1>
         <div class="flex items-center gap-2 ml-6">
-          <a :href="excel" class="yo-button yo-button-ghost text-sm">
+          <a :href="excel" class="btn btn-primary btn-sm">
             <i class="pi pi-download mr-1" /> Excel
           </a>
-          <button @click="print" class="yo-button yo-button-ghost text-sm">
+          <button @click="print" class="btn btn-primary btn-sm">
             <i class="pi pi-print mr-1" /> Печать
           </button>
         </div>

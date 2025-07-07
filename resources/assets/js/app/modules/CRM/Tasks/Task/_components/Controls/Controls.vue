@@ -61,9 +61,8 @@
           </button>
           <button
             v-if="canReturned"
-            v-tooltip="!!comment?'Вернуть задачу на доработку автору':'Необходимо указать причину возврата'"
+            v-tooltip="'Вернуть задачу на доработку автору'"
             class="btn btn-secondary btn-sm mr-2"
-            :disabled="!comment"
             @click="returnTask"
           >
             Вернуть

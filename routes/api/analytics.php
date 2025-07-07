@@ -40,6 +40,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/revenue/report', [AnalyticsController::class, 'getRevenueReportReport'])->name('revenue.report');
         Route::get('/consolidated-banks', [AnalyticsController::class, 'getConsolidatedBanks'])->name('consolidated-banks');
         Route::get('/consolidated-banks/report', [AnalyticsController::class, 'getConsolidatedBanksReport'])->name('consolidated-banks.report');
+        Route::get('/agents-income', [AnalyticsController::class, 'getAgentsIncome'])->name('agents-income');
+        Route::get('/agents-income/report', [AnalyticsController::class, 'getAgentsIncomeReport'])->name('agents-income.report');
         Route::get('/internship-effectiveness', [AnalyticsController::class, 'getInternshipEffectiveness'])->name('internship-effectiveness');
         Route::get('/internship-effectiveness/report', [AnalyticsController::class, 'getInternshipEffectivenessReport'])->name('internship-effectiveness.report');
         Route::get('/salary', [AnalyticsController::class, 'getSalary'])->name('salary')->middleware(['permissions:analytic.financial.read.salary']);

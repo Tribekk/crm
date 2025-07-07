@@ -40,7 +40,6 @@ export default {
       deal: 'deal/deal',
       isDealLoaded: 'deal/isDealLoaded',
       hasPreviousPage: 'hasPreviousPage',
-      isTaskTypesLoaded: 'tasks/isTypesLoaded',
       userGroupByDepartment: 'list/userGroupByDepartment',
     }),
     dealId() {
@@ -51,15 +50,12 @@ export default {
     },
     shouldDisplayDeal() {
       return this.isDealLoaded
-        && this.isTaskTypesLoaded
     },
   },
   created() {
     this.$store.dispatch('list/loadDepartments')
-    this.loadTaskTypes()
   },
   async mounted() {
-    this.$refs.dealModal.show()
     this.fillDealFromBlueprint()
   },
   methods: {
@@ -68,15 +64,11 @@ export default {
       loadDeal: 'deal/loadDeal',
       loadDealMails: 'deal/loadDealMails',
       loadDealCalls: 'deal/loadDealCalls',
-      loadTaskTypes: 'tasks/loadTypes',
     }),
     ...mapMutations({
       fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
       resetStore: 'deal/reset',
     }),
-    hide() {
-      this.$refs.dealModal.hide();
-    },
     onHideDeal() {
       this.$router.go(-1)
     },

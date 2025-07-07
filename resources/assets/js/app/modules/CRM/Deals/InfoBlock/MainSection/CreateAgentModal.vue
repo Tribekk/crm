@@ -15,6 +15,19 @@
               value-key="id"
             />
           </div>
+
+          <template v-if="isFL">
+            <div class="col-span-1 text-gray-400 flex items-center">Категория</div>
+            <div class="col-span-2">
+              <yo-select
+                v-model="agent.category"
+                :list="agentCategory"
+                option-key="title"
+                value-key="id"
+              />
+            </div>
+          </template>
+
           <div class="col-span-1 text-gray-400">Источник</div>
           <div class="col-span-2">
             <yo-select
@@ -207,11 +220,10 @@
 
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
-import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
 import InnSearch from "@app/components/InnSearch.vue";
-import {PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
+import {AgentCategory, PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
 import {fioSplit, isIp} from "@app/util/helper";
 import ApiAgentService from "@/js/api/AgentService";
 
@@ -226,19 +238,25 @@ export default {
     isIP() {
       return isIp(this.agent.entity.inn)
     },
+    isFL() {
+      return this.agent.type === PartnerType.FL.id
+    },
     isOrg() {
       return this.agent.type === PartnerType.ORG.id
     },
+    agentEntitiesInn() {
+      if (!this.agent.entities) return [];
+      return this.agent.entities.map(entity => entity.inn)
+    },
     isDuplicate() {
-      if (this.isOrg && !!(this.agent.entity?.inn ?? null)) {
-        return !!this.agents.find(a =>
-          (a.entity?.inn) === (this.agent.entity?.inn ?? null)
-          && a.id !== this.agent.id
+      if (this.isOrg && this.agentEntitiesInn.length !== 0) {
+        return !!this.agents.find(agent => !!agent.entities.find(entity => this.agentEntitiesInn.includes(entity.inn))
+          && agent.id !== this.agent.id
         )
       }
       return !!this.agents.find(a =>
         a.last_name === this.agent.last_name
-        && a.first_name === this.agent.first_name
+        && (a.first_name === this.agent.first_name || !this.agent.first_name)
         && a.id !== this.agent.id
       )
     },
@@ -265,6 +283,7 @@ export default {
         contacts: [],
       },
       partnerType: Object.values(PartnerType),
+      agentCategory: Object.values(AgentCategory),
       platformType,
     }
   },

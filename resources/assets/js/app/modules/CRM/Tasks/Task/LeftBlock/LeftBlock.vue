@@ -242,12 +242,11 @@ export default {
       this.taskEstimateHours = Math.floor(this.task.estimateInMinutes / 60)
       this.taskEstimateMinutes = this.task.estimateInMinutes - (this.taskEstimateHours * 60)
     }
-    await this.loadTaskTypes();
   },
   computed: {
     ...mapGetters({
       task: 'task/task',
-      taskTypes: 'tasks/types',
+      taskTypes: 'list/taskTypes',
     }),
     isEditable() {
       if (!this.$store.getters['user/hasPermission']('task.write')) {
@@ -282,7 +281,6 @@ export default {
   },
   methods: {
     ...mapActions({
-      loadTaskTypes: 'tasks/loadTypes',
       recalculateTimes: 'task/recalculateTimes',
     }),
     deleteTask() {
@@ -332,12 +330,7 @@ export default {
       })
     },
     responsibleUserOnChange() {
-      const data = {
-        responsibleUser: {
-          id: this.responsibleUserId,
-        }
-      }
-      return TaskService.changeResponsible(this.task.id, data).then(() => {
+      return TaskService.changeResponsible(this.task.id, {responsibleUserId: this.responsibleUserId}).then(() => {
         this.$emit('change')
       }).catch(e => {
         handleRequestException(e, this.$toast, true)

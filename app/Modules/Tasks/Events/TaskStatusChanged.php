@@ -21,7 +21,7 @@ class TaskStatusChanged implements ModelEventInterface
     {
     }
 
-    public function getModel(): Model
+    public function getModel(): Task
     {
         return $this->task;
     }

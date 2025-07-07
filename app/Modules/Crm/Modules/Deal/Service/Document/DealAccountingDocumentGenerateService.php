@@ -9,6 +9,7 @@ use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use App\Modules\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Modules\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
+use App\Repository\Document\DocumentRepository;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -18,6 +19,7 @@ use Throwable;
 readonly class DealAccountingDocumentGenerateService
 {
     public function __construct(
+        private DocumentRepository $documentRepository,
         private DealAccountingDocumentRepository $repository,
         private DealAccountingDocumentGenerateRuleService $ruleService
     )
@@ -123,7 +125,6 @@ readonly class DealAccountingDocumentGenerateService
      */
     public function generate(CrmDeal $deal, DocumentGenerator|null $documentGenerator = null): void
     {
-        // dd($documentGenerator);
         if (empty($documentGenerator)) {
             return;
         }
@@ -147,6 +148,9 @@ readonly class DealAccountingDocumentGenerateService
 
             // Сохраняем
             $this->repository->update($document, $generator->getPath());
+
+            // После генерации - генерация связанных документов
+            $this->afterGenerated($deal, $documentGenerator);
         } catch (Throwable $throwable) {
             Log::error("При генерации документа произошла ошибка: " . $throwable->getMessage() . PHP_EOL, [
                 'deal' => $deal->id,
@@ -157,21 +161,17 @@ readonly class DealAccountingDocumentGenerateService
     }
 
     /**
-     * Можно ли автоматически генерировать документ
+     * @param CrmDeal                $deal
+     * @param DocumentGenerator|null $documentGenerator
      *
-     * @param DocumentGenerator $documentGenerator
-     * @param CrmDeal           $deal
-     *
-     * @return bool
+     * @return void
      */
-    private function isAutoGenerate(DocumentGenerator $documentGenerator, CrmDeal $deal): bool
+    public function afterGenerated(CrmDeal $deal, DocumentGenerator|null $documentGenerator = null): void
     {
-        if ($documentGenerator->method === DocumentGeneratorMethodEnum::MANUALLY) {
-            return false;
+        $documents = $this->documentRepository->getDocumentByMethodAndAfterDocumentId($documentGenerator->document_id);
+        /** @var Document $document */
+        foreach ($documents as $document) {
+            $this->generateAllByDocumentAndDeal($deal, $document);
         }
-        if ($this->repository->getDocumentByGenerator($deal, $documentGenerator)) {
-            return false;
-        }
-        return true;
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal;
 
+use App\Helper\Helper;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityDto;
@@ -122,6 +123,7 @@ class CreateDealRequest extends FormRequest
             'agents' => ['nullable', 'array'],
             'agents.*.id' => ['nullable', 'string'],
             'agents.*.agent_id' => ['nullable', 'string'],
+            'agents.*.entity_id' => ['nullable', 'string'],
             'agents.*.commission' => ['nullable', 'numeric'],
             'agents.*.payment_status' => ['nullable', 'string', Rule::in(DealAgentPaymentStatus::plain())],
             'agents.*.removable' => ['nullable', 'boolean'],
@@ -252,7 +254,7 @@ class CreateDealRequest extends FormRequest
             $founderDto->documentNumber = $founder['documentNumber'] ?? null;
             $founderDto->documentCode = $founder['documentCode'] ?? null;
             $founderDto->documentIssued = $founder['documentIssued'] ?? null;
-            $founderDto->documentDate = $founder['documentDate'] ?? null;
+            $founderDto->documentDate = Helper::prepareDate($founder['documentDate'] ?? null);
             $founderDto->share = $founder['share'] ?? 0;
             $founderDto->removable = $founder['removable'] ?? false;
             $founders->push($founderDto);

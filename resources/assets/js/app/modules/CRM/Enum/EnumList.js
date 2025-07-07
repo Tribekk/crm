@@ -1,5 +1,20 @@
 import AbstractEnum from "../../../../api/Enums/AbstractEnum";
 
+class CrmEventEnum extends AbstractEnum {
+  static DEAL_CREATED = new CrmEventEnum('deal-created', 'Сделка создана')
+  static DEAL_UPDATED = new CrmEventEnum('deal-updated', 'Сделка обновлена')
+  static DEAL_COMMISSION_UPDATED = new CrmEventEnum('deal-commission-updated', 'Комиссия обновлена')
+  static COMPANY_CREATED = new CrmEventEnum('company-created', 'Компания создана')
+  static COMPANY_UPDATED = new CrmEventEnum('company-updated', 'Компания обновлена')
+  static DEAL_COMMENT = new CrmEventEnum('deal-comment', 'Комментарий к сделке')
+  static LOG_RECORD = new CrmEventEnum('log-record', 'Событие')
+  static TASK = new CrmEventEnum('task', 'Задача')
+  static TASK_LOG_RECORD = new CrmEventEnum('task-log-record', 'Событие в задаче')
+  static TASK_COMMENT = new CrmEventEnum('task-comment', 'Комментарий к задаче')
+  static BID_CREATED = new CrmEventEnum('bid-created', 'Заявка создана')
+  static BID_STATUS_CHANGE = new CrmEventEnum('bid-status-change', 'Изменён статус заявки')
+}
+
 class CompanySourceType extends AbstractEnum {
   static BROKER = new CompanySourceType('BROKER', 'Брокер')
   static CRM_COMPANY = new CompanySourceType('CRM_COMPANY', 'Компании CRM')
@@ -38,6 +53,7 @@ class DealIssuedChannel extends AbstractEnum {
   static A_PLAN = new DealIssuedChannel('A_PLAN', 'А-план', 'А-план', true)
   static AK_BARS = new DealIssuedChannel('AK_BARS',   'Ак Барс')
   static AL_FA_BANK_PRYAMOJ = new DealIssuedChannel('AL_FA_BANK_PRYAMOJ', 'Альфа-банк (Прямой)')
+  static GPB_AVTO_LIZING = new DealIssuedChannel('GPB_AVTO_LIZING', 'ГПБ АвтоЛизинг')
   static BANKOR = new DealIssuedChannel('BANKOR', 'БАНКОР')
   static AL_FA_BANK_LIZING = new DealIssuedChannel('AL_FA_BANK_LIZING', 'Альфа-банк (Лизинг)')
   static AL_FA_BANK_KORP = new DealIssuedChannel('AL_FA_BANK_KORP', 'Альфа-банк (Корп)')
@@ -135,6 +151,7 @@ class DealAgentPaymentStatus extends AbstractEnum {
 }
 
 export {
+  CrmEventEnum,
   CompanySourceType,
   DealClientType,
   DealProductType,

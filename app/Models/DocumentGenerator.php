@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\Document\DocumentGeneratorMethodEnum;
 use App\Enums\Document\DocumentPackageEnum;
 use App\Enums\OPFEnum;
 use Carbon\Carbon;
@@ -22,7 +21,6 @@ use Illuminate\Support\Collection;
  * @property string                      $generator                        Генератор (класс для генерации)
  * @property string|null                 $template                         Шаблон
  * @property int                         $priority                         Приоритет (сортировка в списке)
- * @property DocumentGeneratorMethodEnum $method                           Способ генерации
  * @property Carbon                      $created_at
  * @property Carbon                      $updated_at
  *
@@ -49,7 +47,6 @@ class DocumentGenerator extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'rule_legal_form' => OPFEnum::class,
-        'method' => DocumentGeneratorMethodEnum::class,
         'rule_package' => DocumentPackageEnum::class,
     ];
 

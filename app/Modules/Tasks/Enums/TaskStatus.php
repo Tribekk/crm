@@ -62,11 +62,11 @@ enum TaskStatus: string implements HasTitle, HasPlainValues, HasExtensions
     public function getColor(): string
     {
         return match ($this) {
-            TaskStatus::NEW, TaskStatus::PAUSED, TaskStatus::LUNCH, TaskStatus::NOT_RELEVANT => 'gray',
-            TaskStatus::READY, TaskStatus::VERIFIED => 'yellow',
-            TaskStatus::EXECUTING => 'blue',
-            TaskStatus::RETURNED, TaskStatus::CHECK => 'lavender',
-            TaskStatus::FINISHED => 'green',
+            TaskStatus::NEW, TaskStatus::PAUSED, TaskStatus::LUNCH, TaskStatus::NOT_RELEVANT => '#E0E1E3',
+            TaskStatus::READY, TaskStatus::VERIFIED => '#FEF4DB',
+            TaskStatus::EXECUTING => '#C5CAE9',
+            TaskStatus::RETURNED, TaskStatus::CHECK => '#806491',
+            TaskStatus::FINISHED => '#CFE2A4',
         };
     }
 

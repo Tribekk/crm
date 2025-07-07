@@ -18,16 +18,16 @@
           </div>
         </div>
         <div v-if="!isNewDeal" class="mt-2">
-          {{ deal.board.title }}
+          {{ deal.board?.title ?? '-' }}
         </div>
-        <div v-if="!isNewDeal">
+        <div class="mt-2" v-if="!isNewDeal">
           <deal-state-select
             v-if="isEditable && !!state.id"
             v-model="state"
             @change="onStateChange"
             :disable="isNewDeal"
           />
-          <span v-else-if="!!deal.state">{{ deal.state.title }}</span>
+          <span v-else-if="!!deal.state">{{ deal.state.title ?? '-' }}</span>
         </div>
       </div>
 
@@ -53,16 +53,18 @@
       v-if="isModified && isEditable"
       class="section-actions-bar"
     >
-      <yo-button
-        class-list="btn-sm bg-white text-black"
-        label="Сохранить"
+      <button
+        class="btn btn-sm btn-primary"
         @click="performSave"
-      />
-      <yo-button
-        class-list="btn-sm"
-        label="Отменить"
+      >
+        Сохранить
+      </button>
+      <button
+        class="btn btn-sm"
         @click="performReset"
-      />
+      >
+        Отменить
+      </button>
     </div>
 
    </div>
@@ -71,7 +73,6 @@
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {priceFilter} from "@/js/api/filters/filters";
-import CrmService from "@/js/api/CRM/CrmService";
 import {DealClientType, DealProductType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import {handleRequestException} from "@app/util/helper";
@@ -181,8 +182,8 @@ export default {
   async created() {
     this.state = { ...this.deal.state };
     if (!this.isNewDeal) {
-      const sectionName = storage('crm.deals.info-block', 'main')
-      this.section = (this.sections[sectionName]?.isShow ?? true) ? sectionName : 'main';
+      const sectionName = storage('crm.deals.info-block', 'MainSection')
+      this.section = (this.sections[sectionName]?.isShow ?? true) ? sectionName : 'MainSection';
     }
     this.$store.dispatch('list/loadUserEmployees')
     await this.$store.dispatch('list/loadBoardVerbose')
@@ -194,7 +195,7 @@ export default {
       DealSourceType,
       DealProductType,
       DealSourceChannel,
-      section: 'main',
+      section: 'MainSection',
       state: {},
     }
   },
@@ -270,7 +271,9 @@ export default {
       await this.loadDealHistory()
       await this.loadDealMails(this.deal.id)
       await this.loadDealCalls(this.deal.id)
-      await this.$refs.accountingDocumentsSection.loadDocuments()
+      if (!!this.$refs.accountingDocumentsSection) {
+        await this.$refs.accountingDocumentsSection.loadDocuments()
+      }
     },
     performReset() {
       this.resetDealToOriginal()
@@ -295,7 +298,7 @@ export default {
       immediate: true,
       async handler() {
         if (!this.isNewDeal) return
-        this.section = 'main';
+        this.section = 'MainSection';
         this.fillDealFromBlueprint()
         await this.loadDealHistory()
         this.autofill();
@@ -304,7 +307,7 @@ export default {
     'deal.id': {
       immediate: true,
       async handler() {
-        this.section = 'main';
+        this.section = 'MainSection';
         await this.loadDealHistory()
       }
     },

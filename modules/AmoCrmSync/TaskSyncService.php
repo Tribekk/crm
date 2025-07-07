@@ -7,10 +7,8 @@ use App\Models\User;
 use App\Modules\Crm\Enums\AmoCrmMapper;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
-use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
-use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskStatusChanged;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskLog;
@@ -18,7 +16,6 @@ use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
 use App\Modules\Tasks\Service\PlannedDateManager;
 use App\Modules\Tasks\Service\StateManager;
-use App\Modules\Tasks\Service\TasksService;
 use App\Modules\Tasks\Service\TaskStatusService;
 use App\Source\AmoCrm\AmoCrmSource;
 use App\Source\Telegram\TelegramSource;
@@ -200,25 +197,18 @@ class TaskSyncService
                 );
             }
 
-            $changeResponsibleDto = new ChangeResponsibleDto();
-            $user = new \App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\Partials\User();
-            $user->id = $dto->responsible_id;
-            $changeResponsibleDto->responsibleUser = $user;
-            $changeResponsibleDto->userId = $dto->author_id;
-
             DB::beginTransaction();
             $previousResponsibleId = $task->responsible_id;
-            $task->stackEvent(new TaskResponsibleChanged($task, $changeResponsibleDto));
             $repository = new TaskRepository($task);
             if ($task->status === TaskStatus::EXECUTING) {
                 $service = new TaskStatusService($repository, new StateManager($repository));
-                $service->ready($task, $changeResponsibleDto->userId);
+                $service->ready($task, $dto->author_id);
             }
-            $repository->changeResponsible($task, $changeResponsibleDto);
+            $repository->changeResponsible($task, $dto->responsible_id);
             if ($task->estimate_in_minutes) {
                 if ($task->status === TaskStatus::NEW) {
                     $service = new TaskStatusService($repository, new StateManager($repository));
-                    $service->ready($task, $changeResponsibleDto->userId);
+                    $service->ready($task, $dto->author_id);
                 }
             }
             PlannedDateManager::recalculate($previousResponsibleId);

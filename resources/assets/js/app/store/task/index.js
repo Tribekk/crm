@@ -20,10 +20,6 @@ export default {
     isTaskLoaded: state => state.task.id !== undefined,
   },
   mutations: {
-    fillTypes: (state, payload) => {
-      state.types = payload
-      state.typesById = _.keyBy(payload, 'id')
-    },
     fillTask: (state, payload) => state.task = payload,
     fillTaskHistory: (state, payload) => state.history = payload,
     reset: state => Object.assign(state, getDefaultState()),

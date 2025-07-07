@@ -4,10 +4,10 @@
       <div class="flex items-center justify-between mb-4">
         <h1 class="text-xl font-semibold">Год работы</h1>
         <div class="flex items-center gap-2 ml-6">
-          <a :href="excel" class="yo-button yo-button-ghost text-sm">
+          <a :href="excel" class="btn btn-primary btn-sm">
             <i class="pi pi-download mr-1" /> Excel
           </a>
-          <button @click="print" class="yo-button yo-button-ghost text-sm">
+          <button @click="print" class="btn btn-primary btn-sm">
             <i class="pi pi-print mr-1" /> Печать
           </button>
         </div>
@@ -38,12 +38,11 @@ import ApiAnalytics from "@/js/api/Analytics/Analytics";
 import InternshipEffectivenessTable from "@/js/analytics/modules/Financial/InternshipEffectiveness/InternshipEffectivenessTable.vue";
 import EmptyResult from "@/js/analytics/components/EmptyResult.vue";
 import MonthAndYearFilter from "@/js/analytics/components/MonthAndYearFilter.vue";
-import ConsolidatedBanksTable from "@/js/analytics/modules/Financial/ConsolidatedBanks/ConsolidatedBanksTable.vue";
 import {objectStorage, remember} from "@/js/api/utils/storage";
 
 export default {
   name: "InternshipEffectiveness",
-  components: {ConsolidatedBanksTable, MonthAndYearFilter, EmptyResult, InternshipEffectivenessTable},
+  components: {MonthAndYearFilter, EmptyResult, InternshipEffectivenessTable},
   data() {
     const sort = objectStorage('analytics.internshipEffectiveness.sort', { column: null, direction: null })
     return {

@@ -41,7 +41,8 @@ class CrmBoard extends Model
 
     public function states(): HasMany
     {
-        return $this->hasMany(CrmState::class, 'board_id');
+        return $this->hasMany(CrmState::class, 'board_id')
+            ->orderBy('priority');
     }
 
     public static function getDefault(): CrmBoard

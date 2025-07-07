@@ -18,11 +18,13 @@
       <template v-if="isEmpty">
         <div class="alert alert-secondary">
           Не найдено ни одной задачи для заданных параметров фильтрации. Вы можете
-          <yo-button
+          <button
             class="btn btn-sm mx-2"
             label="очистить фильтр"
             @click="clearFilter"
-          />
+          >
+            очистить фильтр
+          </button>
         </div>
       </template>
       <template v-else>
@@ -204,10 +206,10 @@ export default {
       tasks: 'tasks/tasks',
       pagination: 'tasks/pagination',
       isTaskNonViewed: 'common/isTaskNonViewed',
-      typesForSelect: 'tasks/typesForSelect',
       isTaskListLoading: 'tasks/isTaskListLoading',
       userEmployees: 'list/userEmployees',
       userCurators: 'list/userCurators',
+      taskTypes: 'list/taskTypes',
     }),
     assignableUsers() {
       return this.userEmployees.map(state => {
@@ -243,7 +245,7 @@ export default {
           label: 'Тип задачи',
           value: 'type',
           type: 'select',
-          options: this.typesForSelect,
+          options: this.taskTypes.map(item => ({label: item.title, value: item.id})),
         },
         text: {
           label: 'Текст задачи',

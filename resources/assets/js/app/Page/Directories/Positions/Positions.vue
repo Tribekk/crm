@@ -31,8 +31,12 @@
             </td>
             <td class="text-right">
               <div v-if="$store.getters['user/hasPermission']('directory.write')" class="inline-flex gap-2 justify-end">
-                <yo-button label="Изменить" @click="showEditPositionModal(position)" />
-                <yo-button label="Удалить" @click="showConfirmRemoval(position)" />
+                <button class="btn btn-sm" @click="showEditPositionModal(position)">
+                  Изменить
+                </button>
+                <button class="btn btn-sm" @click="showConfirmRemoval(position)">
+                  Удалить
+                </button>
               </div>
             </td>
           </tr>
@@ -48,7 +52,9 @@
       </div>
 
       <div v-if="$store.getters['user/hasPermission']('directory.write')" class="text-right">
-        <yo-button class-list="btn-primary" label="Добавить должность" @click="showAddPositionModal" />
+        <button class="btn btn-sm btn-primary" @click="showAddPositionModal">
+          Добавить должность
+        </button>
       </div>
     </div>
 
@@ -91,16 +97,15 @@ export default {
   methods: {
     async loadPositions() {
       this.loading = true;
-      await ApiPositionService.getPositions().then(list => {
-        this.positions = list.map(pos => ({
-          ...pos,
-          is_manager: pos.isManager,
-          is_analyst: pos.isAnalyst,
-          is_curator: pos.isCurator,
-          is_analyst_bo: pos.isAnalystBo,
-          is_curator_bo: pos.isCuratorBo,
-        }));
-      });
+      await this.$store.dispatch('list/loadPositions')
+      this.positions = this.$store.getters['list/positions'].map(position => ({
+        ...position,
+        is_manager: position.isManager,
+        is_analyst: position.isAnalyst,
+        is_curator: position.isCurator,
+        is_analyst_bo: position.isAnalystBo,
+        is_curator_bo: position.isCuratorBo,
+      }));
       this.loading = false;
     },
     showEditPositionModal(position) {

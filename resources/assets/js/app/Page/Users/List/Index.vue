@@ -8,7 +8,7 @@
         <router-link
           v-if="$store.getters['user/hasPermission'](['user.write'])"
           :to="{name:'user-create'}"
-          class="text-white yo-button btn _md_padding _hide_md_text"
+          class="text-white btn-primary btn _md_padding _hide_md_text"
         >
           <i class="pi pi-user-plus mr-2 text-white"/>
            <span style="color: white !important;">Пользователь</span>
@@ -21,7 +21,7 @@
           <user-filter-block
             ref="userFilterBlock"
             :filter="filter"
-            :roles="roles"
+            :roles="roles.items"
           />
         </div>
       </div>
@@ -117,11 +117,12 @@
         </table>
         <div v-else class="alert alert-secondary mt-4">
           Не найдено ни одного пользователя для заданных параметров фильтрации. Вы можете
-          <yo-button
+          <button
             class="btn btn-sm mx-2"
-            label="очистить фильтр"
             @click="clearFilter"
-          />
+          >
+            очистить фильтр
+          </button>
         </div>
       </div>
       <yo-pagination
@@ -144,6 +145,7 @@ import tableFilterMixin from "@app/mixins/table-filter";
 import ApiPermissionService from "@/js/api/PermissionService";
 import ViewStyle from "@app/components/_ui/ViewStyle/ViewStyle.vue";
 import {forget, hasStorage, objectStorage, remember} from "@/js/api/utils/storage";
+import {mapGetters} from "vuex";
 
 export default {
   name: 'Index',
@@ -161,9 +163,14 @@ export default {
         hideBlock: false,
         roles: [],
         types: [],
+        departments: [],
       },
-      roles: [],
     }
+  },
+  computed: {
+    ...mapGetters({
+      roles: 'list/roles',
+    }),
   },
   filters: {
     phoneFormat(v) {
@@ -182,7 +189,7 @@ export default {
       }
     }
     this.blockWatcher = true;
-    this.loadRoleList();
+    await this.$store.dispatch('list/loadRoles')
     await this.loadItems()
     this.blockWatcher = false;
   },
@@ -220,12 +227,8 @@ export default {
         this.$toast.error('Не удалось заблокировать');
       }
     },
-    async loadRoleList() {
-      const response = await ApiPermissionService.getRoleList() ?? [];
-      this.roles = response.items ?? [];
-    },
     getRoleTitle(role) {
-      return Object.values(this.roles).find(item => item.id === role)?.name || 'Не определена';
+      return Object.values(this.roles.items).find(item => item.id === role)?.name || 'Не определена';
     },
     clearFilter() {
       forget('users.filter');

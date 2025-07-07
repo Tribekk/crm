@@ -20,42 +20,6 @@
       </div>
     </div>
 
-    <!-- Доп. ИНН / ОГРН -->
-    <div v-if="isOrg" class="px-4 pt-2 text-sm text-gray-500">
-      <div>
-        <span>ИНН:</span> {{ agent.entity.inn ?? '-' }}
-        <i
-          v-if="agent.entity.inn"
-          v-clipboard="() => agent.entity.inn"
-          v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
-          v-tooltip="{content:'Скопировать ИНН'}"
-          class="pi pi-copy cursor-pointer ml-1"
-          @click.prevent
-        />
-      </div>
-      <div class="mt-1">
-        <span>{{ isIP ? 'ОГРНИП:' : 'ОГРН:' }}</span> {{ agent.entity.ogrn ?? '-' }}
-        <i
-          v-if="agent.entity.ogrn"
-          v-clipboard="() => agent.entity.ogrn"
-          v-clipboard:success="()=>{$toast.success(isIP?'ОГРНИП скопирован':'ОГРН скопирован')}"
-          v-tooltip="{content:isIP?'Скопировать ОГРНИП':'Скопировать ОГРН'}"
-          class="pi pi-copy cursor-pointer ml-1"
-          @click.prevent
-        />
-      </div>
-      <div v-if="agent.entity.kpp" class="mt-1">
-        <span>КПП:</span> {{ agent.entity.kpp }}
-        <i
-          v-clipboard="() => agent.entity.kpp"
-          v-clipboard:success="()=>{$toast.success('КПП скопирован')}"
-          v-tooltip="{content:'Скопировать КПП'}"
-          class="pi pi-copy cursor-pointer ml-1"
-          @click.prevent
-        />
-      </div>
-    </div>
-
     <!-- Вкладки -->
     <div class="flex px-4 gap-4 border-b border-gray-200 bg-white mt-2">
       <div
@@ -85,8 +49,12 @@
       v-if="isModified && !readonly && !duplicate"
       class="bg-white border-t border-gray-200 px-4 py-3 flex justify-end gap-2"
     >
-      <yo-button class-list="btn-sm bg-blue-600 text-white" label="Сохранить" @click="update" />
-      <yo-button class-list="btn-sm" label="Отменить" @click="cancel" />
+      <button class="btn btn-sm btn-primary" @click="update">
+        Сохранить
+      </button>
+      <button class="btn btn-sm" @click="cancel">
+        Отменить
+      </button>
     </div>
     <div v-else-if="duplicate" class="text-left p-4 bg-warning fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
       <div>Такой агент уже существует</div>
@@ -102,7 +70,6 @@
 
 <script>
 
-import {isIp} from "@app/util/helper";
 import {remember, storage} from "@/js/api/utils/storage";
 import MainSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/MainSection.vue";
 import ContactsSection from "@app/modules/CRM/Agents/SingleAgent/AgentCard/ContactsSection.vue";
@@ -182,25 +149,25 @@ export default {
     isOrg() {
       return this.agent.type === PartnerType.ORG.id
     },
-    isIP() {
-      return isIp(this.agent.entity.inn)
-    },
     isModified() {
       return !_.isEqual(this.agent, this.originalAgent)
     },
     readonly() {
       return !this.$store.getters['user/hasPermission']('agent.write')
     },
+    agentEntitiesInn() {
+      if (!this.agent.entities) return [];
+      return this.agent.entities.map(entity => entity.inn)
+    },
     duplicate() {
-      if (this.isOrg && !!(this.agent.entity?.inn ?? null)) {
-        return this.agents.find(a =>
-          (a.entity?.inn) === (this.agent.entity?.inn ?? null)
-          && a.id !== this.agent.id
+      if (this.isOrg && this.agentEntitiesInn.length !== 0) {
+        return this.agents.find(agent => !!agent.entities.find(entity => this.agentEntitiesInn.includes(entity.inn))
+          && agent.id !== this.agent.id
         )
       }
       return this.agents.find(a =>
         a.last_name === this.agent.last_name
-        && a.first_name === this.agent.first_name
+        && (a.first_name === this.agent.first_name || !this.agent.first_name)
         && a.id !== this.agent.id
       )
     },

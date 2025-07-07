@@ -32,16 +32,20 @@
           :list="years"
         />
         <template v-if="$store.getters['user/hasPermission']('personnel.timesheet.write')">
-          <yo-button
+          <button
             v-if="!isEditable"
-            label="Редактировать"
             @click="isEditable = true"
-          />
-          <yo-button
+            class="btn btn-sm"
+          >
+            Редактировать
+          </button>
+          <button
             v-else
-            label="Режим просмотра"
             @click="isEditable = false"
-          />
+            class="btn btn-sm"
+          >
+            Режим просмотра
+          </button>
         </template>
       </div>
     </div>
@@ -113,7 +117,6 @@ export default {
       year: integerStorage('personnel.timesheet.year', this.moment(new Date()).year()),
       month: integerStorage('personnel.timesheet.month', this.moment(new Date()).month() + 1),
       department: null,
-      departments: [],
       position: null,
       positions: [],
       months: Object.values(MonthsEnum),
@@ -128,6 +131,13 @@ export default {
     ...mapGetters({
       userGroupByDepartment: 'list/userGroupByDepartment',
     }),
+    departments() {
+      let options = this.userGroupByDepartment.map(item => {
+        return {title: item.department, id: item.department}
+      });
+      options.push({title: 'Все', id: null})
+      return options
+    },
     title() {
       return `${this.months[this.month - 1]} ${this.year}`;
     },
@@ -167,7 +177,6 @@ export default {
   },
   async mounted() {
     this.loadLists();
-    this.loadEmployees();
     await this.loadPositions();
     await this.loadProductionCalendar();
     await this.loadTimeSheet();
@@ -177,15 +186,9 @@ export default {
     loadLists() {
       ApiListService.timeSheetType().then(list => this.types = list)
     },
-    loadEmployees() {
-      this.departments = this.userGroupByDepartment.map(item => {
-        return {title: item.department, id: item.department}
-      });
-      this.departments.push({title: 'Все', id: null})
-    },
     async loadPositions() {
-      const response = await ApiPositionService.getPositions();
-      this.positions = response.map(item => {
+      await this.$store.dispatch('list/loadPositions')
+      this.positions = this.$store.getters['list/positions'].map(item => {
         return { title: item.title, id: item.id }
       })
       this.positions.push({ title: 'Все должности', id: null })

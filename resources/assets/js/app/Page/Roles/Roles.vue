@@ -23,12 +23,13 @@
               type="text"
               @input="searchFilterChange"
             >
-            <yo-button
+            <button
               :disabled="!searchFilter"
               class="btn btn-sm mr-4"
-              label="Очистить"
               @click="searchFilterClear"
-            />
+            >
+              Очистить
+            </button>
           </div>
         </div>
       </div>
@@ -71,11 +72,12 @@
           </template>
           <div v-else class="alert alert-secondary mt-4">
             Не найдено ни одной роли для заданных параметров фильтрации. Вы можете
-            <yo-button
+            <button
               class="btn btn-sm mx-2"
-              label="очистить фильтр"
               @click="searchFilterClear"
-            />
+            >
+              очистить фильтр
+            </button>
           </div>
         </div>
       </div>

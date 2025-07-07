@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-wrap gap-1 right-block-menu p-4 pr-16">
-    <button class="btn btn-sm block-menu-item" :class="{'btn-primary': section === 'main'}" @click="select('main')">
+    <button class="btn btn-sm block-menu-item" :class="{'btn-primary': section === 'history'}" @click="select('history')">
       История сделки
     </button>
     <button
@@ -65,7 +65,7 @@ export default {
   },
   data() {
     return {
-      section: 'main',
+      section: 'history',
     }
   },
   methods: {

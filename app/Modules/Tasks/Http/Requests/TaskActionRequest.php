@@ -2,6 +2,7 @@
 
 namespace App\Modules\Tasks\Http\Requests;
 
+use App\Http\Requests\AuthFormRequest;
 use App\Modules\Tasks\Models\Task;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -9,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 /**
  * @property-read ?string $message
  */
-class TaskActionRequest extends FormRequest
+class TaskActionRequest extends AuthFormRequest
 {
     private ?Task $task = null;
 
@@ -27,10 +28,5 @@ class TaskActionRequest extends FormRequest
         return [
             'message' => ['nullable', 'string'],
         ];
-    }
-
-    public function getUserId(): string
-    {
-        return Auth::user()->id;
     }
 }

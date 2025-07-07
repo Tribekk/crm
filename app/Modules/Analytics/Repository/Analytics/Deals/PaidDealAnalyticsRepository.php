@@ -118,10 +118,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                 crm_deals.source_type,
                 crm_deals.client_type,
                 (CASE
-                    WHEN (crm_deal_commissions.is_budget_empty = TRUE AND agents.type = 'FL')
-                        THEN CONCAT(agents.last_name, ' ', agents.first_name)
-                    WHEN crm_deal_commissions.is_budget_empty = TRUE
-                        THEN agent_entity.short_name
+                    WHEN crm_deal_commissions.is_budget_empty = TRUE THEN agents.name
                     END
                 ) as agent_name, -- Наименование Агента
                 (CASE
@@ -151,7 +148,6 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN users as leader ON leader.id = departments.leader_user_id
         LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
         LEFT JOIN agents ON agents.id = crm_deal_agents.agent_id
-        LEFT JOIN entities as agent_entity ON agent_entity.id = agents.entity_id
         WHERE crm_deals.deleted_at IS NULL
             AND crm_states.name = 'PAID'
             AND crm_deals.paid_for >= :from
@@ -190,10 +186,7 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
                crm_deal_commissions.budget, -- Сумма комиссионного вознаграждения = ананас
                crm_deals.source_type,
                crm_deals.client_type,
-               (CASE
-                    WHEN agents.type = 'FL' THEN CONCAT(agents.last_name, ' ', agents.first_name)
-                    ELSE agent_entity.short_name END
-               ) as agent_name, -- Наименование Агента
+               agents.name as agent_name, -- Наименование Агента
                crm_deal_agents.commission as agent_commission, -- Комиссионное вознаграждение агента/клиента
                crm_deal_agents.payment_status, -- Статус оплаты агенту/клиенту
                crm_deal_commissions.income_by_budget as income, -- Доход ФКЦ (комиссия минус комиссия агентов)
@@ -213,7 +206,6 @@ class PaidDealAnalyticsRepository extends AbstractDealAnalyticsRepository
         LEFT JOIN users as leader ON leader.id = departments.leader_user_id
         LEFT JOIN crm_deal_agents ON crm_deal_agents.deal_id = crm_deals.id
         LEFT JOIN agents ON agents.id = crm_deal_agents.agent_id
-        LEFT JOIN entities as agent_entity ON agent_entity.id = agents.entity_id
         WHERE crm_deals.deleted_at IS NULL
             AND crm_states.name = 'PAID'
             AND crm_deal_commissions.budget_paid_for IS NOT NULL

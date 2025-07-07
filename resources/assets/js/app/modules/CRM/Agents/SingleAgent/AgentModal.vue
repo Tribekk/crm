@@ -34,9 +34,7 @@ export default {
   data() {
     return {
       agent: {
-        entity: {
-          inn: null
-        },
+        entities: [],
         contacts: [],
         type: PartnerType.FL.id,
       },

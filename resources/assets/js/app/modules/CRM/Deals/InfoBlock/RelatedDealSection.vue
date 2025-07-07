@@ -42,11 +42,12 @@
         </div>
       </template>
       <div v-if="isEditable" class="text-right mt-2">
-        <yo-button
+        <button
           class="btn btn-sm btn-primary"
-          label="Добавить сделку"
           @click="showAddDealModal"
-        />
+        >
+          Добавить сделку
+        </button>
       </div>
     </div>
   </div>
@@ -82,7 +83,7 @@ export default {
     },
   },
   async created() {
-    await this.loadBoards();
+    await this.$store.dispatch('list/loadBoards')
     await this.loadDealRelated();
   },
   methods: {

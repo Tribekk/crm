@@ -64,6 +64,7 @@ const getDefaultState = () => {
       fio: null,
       phone: null,
       email: null,
+      isOwner: true,
     },
     agentBlueprint: {
       agent_id: null,

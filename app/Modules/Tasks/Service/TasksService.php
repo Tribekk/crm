@@ -110,10 +110,13 @@ readonly class TasksService
         DB::beginTransaction();
         $previousResponsibleId = $task->responsible_id;
         $task->stackEvent(new TaskChanged($task, new TaskChangedDto($initiatorId, EventType::RESPONSIBLE_CHANGE)));
-        $task->status = TaskStatus::NEW;
         $this->taskRepository->changeResponsible($task, $responsibleUserId);
-        if ($task->estimate_in_minutes) {
-            $this->taskStatusService->ready($task, $initiatorId);
+        if (!$task->useEstimate() || $task->hasEstimate()) {
+            if ($task->status !== TaskStatus::READY) {
+                $this->taskStatusService->ready($task, $initiatorId);
+            }
+        } elseif ($task->status !== TaskStatus::NEW) {
+            $this->taskStatusService->new($task, $initiatorId);
         }
         PlannedDateManager::recalculate($previousResponsibleId);
         DB::commit();

@@ -165,6 +165,11 @@ class Task extends Model implements HistoryRecordInterface
         return $this->estimate_in_minutes !== null;
     }
 
+    public function useEstimate(): bool
+    {
+        return $this->responsibleUser && $this->responsibleUser->hasPermissionTo('task.useEstimate');
+    }
+
     public function lastUserIdInChain(): string
     {
         return $this->user_chain[count($this->user_chain) - 1];

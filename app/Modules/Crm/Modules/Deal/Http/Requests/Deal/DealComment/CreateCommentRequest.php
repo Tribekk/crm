@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
 
 /**
- * Class AddCommentRequest
+ * Class CreateCommentRequest
  *
  * @property-read string     $message
  * @property-read array|null $prepareAttachments

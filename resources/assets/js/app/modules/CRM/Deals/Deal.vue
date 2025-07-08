@@ -31,12 +31,15 @@ import RightBlock from "./RightBlock/RightBlock.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import {Centrifuge} from "centrifuge";
+import _ from "lodash";
 
 export default {
   name: "Deal",
   components: {Modal, RightBlock, InfoBlock},
   computed: {
     ...mapGetters({
+      userId: 'user/id',
+      departmentId: 'user/departmentId',
       deal: 'deal/deal',
       isDealLoaded: 'deal/isDealLoaded',
       hasPreviousPage: 'hasPreviousPage',
@@ -48,15 +51,13 @@ export default {
     isNewDeal() {
       return this.$route.name === 'crm-deal-create'
     },
-    shouldDisplayDeal() {
-      return this.isDealLoaded
-    },
   },
   created() {
     this.$store.dispatch('list/loadDepartments')
   },
   async mounted() {
     this.fillDealFromBlueprint()
+    this.init()
   },
   methods: {
     ...mapActions({
@@ -68,10 +69,8 @@ export default {
     ...mapMutations({
       fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
       resetStore: 'deal/reset',
+      fillDeal: 'deal/fillDeal',
     }),
-    onHideDeal() {
-      this.$router.go(-1)
-    },
     centrifuge() {
       const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
       const centrifuge = new Centrifuge(endpoint, {
@@ -85,6 +84,24 @@ export default {
         this.$store.dispatch('broadcastProcess', data);
       });
       centrifuge.connect();
+    },
+    init() {
+      if (!this.isNewDeal) return
+      const deal = _.cloneDeep(this.deal);
+      if (this.$route.params.company) {
+        deal.company = _.cloneDeep(this.$route.params.company);
+      }
+      deal.title = this.$route.params.title ?? deal.title;
+      deal.productType = this.$route.params.productType ?? deal.productType;
+      deal.execSum = this.$route.params.execSum ?? deal.execSum;
+      deal.purchaseLink = this.$route.params.purchaseLink ?? deal.purchaseLink;
+      deal.purchaseNumber = this.$route.params.purchaseNumber ?? deal.purchaseNumber;
+      deal.procurementObject = this.$route.params.procurementObject ?? deal.procurementObject;
+      deal.responsibleUser =  { id: this.userId };
+      deal.manager =  { id: this.userId };
+      deal.department =  { id: this.departmentId };
+      this.fillDeal(deal)
+      console.log(deal)
     },
   },
   beforeDestroy() {

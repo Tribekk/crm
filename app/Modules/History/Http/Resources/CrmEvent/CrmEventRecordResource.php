@@ -18,8 +18,8 @@ class CrmEventRecordResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->crmEvent->id,
             'event' => $this->crmEvent->event,
+            'id' => $this->crmEvent->id,
             'eventTitle' => $this->crmEvent->event->getTitle(),
             'content' => new CrmEventContentResource($this->crmEvent->content),
             'createdAt' => $this->crmEvent->created_at,

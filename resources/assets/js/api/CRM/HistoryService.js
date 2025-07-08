@@ -15,4 +15,10 @@ export default class ApiHistoryService {
       return Promise.resolve(response.data.data);
     })
   }
+
+  static async getCompanyHistory(companyId) {
+    return await Server.get(`history/company/${companyId}`).then((response) => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

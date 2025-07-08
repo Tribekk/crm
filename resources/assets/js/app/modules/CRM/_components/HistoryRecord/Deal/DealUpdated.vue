@@ -7,16 +7,18 @@
             <div>{{ record.createdAt | dateTimeSeconds }}</div>
             <div class="text-gray-300">{{ record.user.fio }}</div>
           </div>
-          <div v-if="isStateChange">
-            <div class="flex items-center">
-              <div class="badge badge-info" :style="{'background-color':changeState.before.color}">
-                {{ changeState.before.title }}
+          <div>
+            <template v-if="isStateChange">
+              <div class="flex items-center">
+                <div class="badge badge-info" :style="{'background-color':changeState.before.color}">
+                  {{ changeState.before.title }}
+                </div>
+                <i class="pi pi-angle-right text-sm mx-1"/>
+                <div class="badge badge-info" :style="{'background-color':changeState.after.color}">
+                  {{ changeState.after.title }}
+                </div>
               </div>
-              <i class="pi pi-angle-right text-sm mx-1"/>
-              <div class="badge badge-info" :style="{'background-color':changeState.after.color}">
-                {{ changeState.after.title }}
-              </div>
-            </div>
+            </template>
             <div v-if="changeFields.length === 1" class="mt-1">
               {{ !!changeFields[0].before ? 'Изменено поле' : 'Установлено значение для поля' }}
               "{{ changeFields[0].title }}":

@@ -59,9 +59,6 @@ export default {
   created() {
     this.$store.dispatch('list/loadUserEmployees')
   },
-  mounted() {
-    this.$refs.companyModal.show();
-  },
   methods: {
     ...mapActions({
       loadCompany: "company/loadCompany",
@@ -75,9 +72,6 @@ export default {
       } else {
         this.$router.push({ name: "index" });
       }
-    },
-    hide() {
-      this.$refs.companyModal.hide();
     },
   },
   watch: {

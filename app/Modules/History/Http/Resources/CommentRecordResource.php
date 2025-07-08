@@ -7,6 +7,7 @@ use App\Helper\FormatterHelper;
 use App\Models\TaskType;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmComment;
+use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Tasks\Enums\EventType;
 use App\Modules\Tasks\Enums\TaskStatus;
@@ -17,7 +18,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\File;
 
-class DealCommentRecordResource extends JsonResource
+class CommentRecordResource extends JsonResource
 {
     public function __construct(
         private readonly CrmComment $comment,
@@ -29,9 +30,7 @@ class DealCommentRecordResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'event' => $this->comment->commentable_type === CrmDeal::class
-                ? CrmEventEnum::DEAL_COMMENT
-                : CrmEventEnum::TASK_COMMENT,
+            'event' => $this->getEvent(),
             'id' => $this->comment->id,
             'prepareHtmlMessage' => FormatterHelper::prepareHtmlText($this->comment->message),
             'message' => $this->comment->message,
@@ -46,5 +45,18 @@ class DealCommentRecordResource extends JsonResource
                 'name' => File::basename($file->path),
             ])
         ];
+    }
+
+    /**
+     * @return CrmEventEnum|null
+     */
+    private function getEvent(): CrmEventEnum|null
+    {
+        return match ($this->comment->commentable_type) {
+            CrmDeal::class => CrmEventEnum::DEAL_COMMENT,
+            CrmCompany::class => CrmEventEnum::COMPANY_COMMENT,
+            Task::class => CrmEventEnum::TASK_COMMENT,
+            default => null,
+        };
     }
 }

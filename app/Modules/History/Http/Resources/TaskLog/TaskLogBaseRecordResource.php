@@ -26,7 +26,7 @@ class TaskLogBaseRecordResource extends JsonResource
             'task_type' => TaskType::find($this->record->content['new']['type_id'] ?? null)->title ?? null,
             'type' => $this->record->type,
             'content' => $this->record->content,
-            'created_at' => $this->record->created_at,
+            'createdAt' => $this->record->created_at,
             'user' => [
                 'id' => $this->record->user->id,
                 'fio' => $this->record->user->getShortFio(),

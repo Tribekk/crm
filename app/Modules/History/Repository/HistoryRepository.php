@@ -2,6 +2,7 @@
 
 namespace App\Modules\History\Repository;
 
+use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskLog;
@@ -38,6 +39,33 @@ class HistoryRepository
                 $events = $events->merge($status->events);
             }
         }
+
+        return $this->sort($events);
+    }
+
+    /**
+     * @param CrmCompany $company
+     *
+     * @return Collection
+     */
+    public function getByCompany(CrmCompany $company): Collection
+    {
+        $events = $company->events
+            ->merge($company->entity->events)
+            ->merge($company->comments()->with(['user', 'files'])->get());
+
+        foreach ($company->deals as $deal) {
+            $events = $events->merge($this->getByDeal($deal));
+        }
+
+        $tasks = $company->tasks()->with(['responsibleUser', 'type'])->get();
+
+        $tasksHistory = new Collection();
+        /** @var Task $task */
+        foreach ($tasks as $task) {
+            $tasksHistory = $tasksHistory->merge($task->logs()->with(['task', 'user'])->get());
+        }
+        $events = $events->merge($tasksHistory);
 
         return $this->sort($events);
     }

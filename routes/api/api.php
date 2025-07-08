@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\PurchaseSearchController;
 use App\Http\Controllers\Api\User\PermissionController;
 use App\Http\Controllers\Api\User\RoleController;
+use App\Modules\History\Http\Controllers\CompanyHistoryController;
 use App\Modules\History\Http\Controllers\DealHistoryController;
 use App\Modules\History\Http\Controllers\TaskHistoryController;
 use App\Modules\Tasks\Http\Controllers\TaskCommentController;
@@ -176,6 +177,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::prefix('history')->name('history.')->group(function () {
         Route::get('/deal/{deal}', [DealHistoryController::class, 'index'])->name('deal');
+        Route::get('/company/{company}', [CompanyHistoryController::class, 'index'])->name('company');
         Route::get('/task/{task}', [TaskHistoryController::class, 'index'])->name('task');
     });
 });

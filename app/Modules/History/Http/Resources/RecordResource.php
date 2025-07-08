@@ -30,7 +30,7 @@ class RecordResource extends JsonResource
         } else if ($this->record instanceof TaskLog) {
             return (new TaskLogRecordResource($this->record))->toArray($request);
         } else if ($this->record instanceof CrmComment) {
-            return (new DealCommentRecordResource($this->record))->toArray($request);
+            return (new CommentRecordResource($this->record))->toArray($request);
         }
         return [];
     }

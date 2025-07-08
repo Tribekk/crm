@@ -134,17 +134,15 @@ import {mapGetters, mapMutations} from "vuex";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {priceFilter} from "@/js/api/filters/filters";
 import {IssuedPortal} from "@/js/api/Enums/EnumList";
-import {DealSourceChannel, DealSourceType, CompanySourceType, DealClientType} from "@app/modules/CRM/Enum/EnumList";
+import {CompanySourceType, DealClientType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import InnSearch from "@app/components/InnSearch.vue";
 import moment from "moment/moment";
-import ApiAgentService from "@/js/api/AgentService";
 import AgentContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/AgentContactsSection.vue";
 import CompanyContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/CompanyContactsSection.vue";
 import DealContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/DealContactsSection.vue";
-import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import AgentSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/AgentSection.vue";
 
 export default {
@@ -180,20 +178,6 @@ export default {
     companyInn() {
       return this.$route.query.companyInn
     },
-  },
-  async created() {
-    if (this.isNewDeal) {
-      if (this.$route.params.company) {
-        this.deal.company = {...this.$route.params.company};
-      }
-      this.deal.title = this.$route.params.title ?? this.deal.title;
-      this.deal.productType = this.$route.params.productType ?? this.deal.productType;
-      this.deal.execSum = this.$route.params.execSum ?? this.deal.execSum;
-      this.deal.purchaseLink = this.$route.params.purchaseLink ?? this.deal.purchaseLink;
-      this.deal.purchaseNumber = this.$route.params.purchaseNumber ?? this.deal.purchaseNumber;
-      this.deal.procurementObject = this.$route.params.procurementObject ?? this.deal.procurementObject;
-      this.deal.responsibleUser.id = this.userId;
-    }
   },
   data() {
     return {

@@ -4,7 +4,7 @@
       <div class="text-gray-400">
         <div class="flex items-top gap-3">
           <div class="flex flex-col">
-            <div>{{ record.created_at | dateTimeSeconds }}</div>
+            <div>{{ record.createdAt | dateTimeSeconds }}</div>
             <div class="text-gray-300">{{ record.user.fio }}</div>
           </div>
           <div>

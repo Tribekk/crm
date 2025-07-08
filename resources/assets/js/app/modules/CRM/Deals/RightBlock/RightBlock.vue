@@ -1,6 +1,6 @@
 <template>
   <div id="dealRightSection" class="p-4 pt-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
-    <right-block-menu @change="selectSection"/>
+    <right-block-menu @change="selectSection" />
     <template v-if="currentSection === 'history'">
       <right-block-history v-if="currentSection === 'history'" />
       <right-block-actions />

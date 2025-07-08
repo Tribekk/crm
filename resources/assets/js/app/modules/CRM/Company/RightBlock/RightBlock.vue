@@ -1,268 +1,36 @@
 <template>
-  <div class="p-4 pt-12 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
-    <div class="flex-grow-1 gap-3 flex flex-col">
-      <div
-        v-for="record in history"
-        class="flex gap-3 flex-col"
-      >
-        <div
-          v-if="record.event === 'comment'"
-          class="flex flex-col border p-2 comment-block"
-        >
-          <div class="text-gray-400 flex gap-3">
-            <div>{{ record.createdAt | dateTimeSeconds }}</div>
-            <div>{{ record.user.fio }}</div>
-          </div>
-          <div>
-            {{ record.message }}
-          </div>
-        </div>
-
-        <div
-          v-else-if="record.event === 'task'"
-          class="flex flex-col border p-2"
-        >
-          <div class="flex gap-3">
-            <div class="text-gray-400">
-              {{ record.createdAt | dateTimeSeconds }}
-            </div>
-            <div>
-              <router-link :to="{name: 'task', params: {id: record.id}}" class="task-link">Задача</router-link>&nbsp;
-              <span>для {{ record.responsibleUser.fio }} на <b>{{ record.plannedDate | dateTime }}</b></span>
-            </div>
-          </div>
-          <div>
-            {{ record.type.title }}: {{ record.message }}
-          </div>
-        </div>
-
-        <div v-else class="flex gap-1 p-2 flex-col">
-          <div class="flex gap-3">
-            <div class="text-gray-400">
-              {{ record.createdAt | dateTimeSeconds }}
-            </div>
-            <div>
-              {{ record.eventTitle }}
-            </div>
-            <div v-if="hasContent(record)">
-            <span
-              class="text-gray-400 cursor-pointer text-decoration-underline"
-              @click="toggleContent(record)"
-            >
-              {{ contentActionTitle(record) }}
-            </span>
-            </div>
-          </div>
-          <div
-            v-if="isExpanded(record)"
-            class="border border-gray-300 p-3"
-          >
-            <div v-for="(value, key) in record.content" class="mt-3">
-              <div>Изменено поле: <b>{{ key }}</b></div>
-              <div class="mt-1">
-                <div><span class="text-gray-400">Было:</span> {{ parseValue(value[0]) }}</div>
-                <div><span class="text-gray-400">Стало:</span> {{ parseValue(value[1]) }}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-    <div class="flex gap-2 flex-wrap">
-      <yo-select
-        v-model="inputType"
-        :disabled="isNewCompany"
-        :list="inputTypeList"
-      />
-      <template v-if="isTaskAction">
-        <span>на</span>
-        <date-time
-          v-model="task.plannedDate"
-        />
-        <span>для</span>
-        <yo-grouped-select
-          v-model="task.responsibleId"
-          :list="userEmployees"
-          class="col-span-2"
-          group-by-path="department.id"
-          group-by-title-path="department.title"
-          option-key="fio"
-          placeholder="Выберите ответственного"
-          value-key="id"
-        />
-        <yo-select
-          v-model="task.typeId"
-          :list="taskTypes"
-          option-key="title"
-          value-key="id"
-        />
-      </template>
-    </div>
-    <div class="input-block flex gap-3">
-      <yo-text
-        v-model="comment"
-        :disabled="isCommentingDisabled"
-        class="flex-grow-2"
-      />
-      <button
-        v-if="isTaskAction"
-        :disabled="isActionButtonDisabled"
-        class="btn action-button"
-        @click="createTask"
-      >
-        Поставить
-      </button>
-      <button
-        v-else
-        :disabled="isActionButtonDisabled"
-        class="btn action-button"
-        @click="addComment"
-      >
-        Добавить
-      </button>
-    </div>
+  <div id="companyRightSection" class="p-4 pt-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
+    <right-block-menu @change="selectSection" />
+    <template v-if="currentSection === 'history'">
+      <history />
+      <controls />
+    </template>
+    <tasks v-if="currentSection === 'tasks'" />
   </div>
 </template>
 <script>
-import YoText from "@app/components/_ui/YoText.vue";
-import {mapActions, mapGetters} from "vuex";
-import {format} from "date-fns";
-import YoSelect from "@/js/api/components/YoSelect.vue";
-import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
-import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
-import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
+import Controls from "@app/modules/CRM/Company/RightBlock/Controls.vue";
+import History from "@app/modules/CRM/Company/RightBlock/History.vue";
+import RightBlockMenu from "@app/modules/CRM/Company/RightBlock/RightBlockMenu.vue";
+import Tasks from "@app/modules/CRM/Company/RightBlock/Tasks.vue";
 
 export default {
   name: "RightBlock",
-  components: {YoGroupedSelect, DateTime, YoSelect, YoText},
-  filters: {
-    dateTimeSeconds(value) {
-      return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')
-    },
-    dateTime(value) {
-      return format(new Date(value), 'dd.MM.yyyy HH:mm')
-    },
-  },
-  computed: {
-    ...mapGetters({
-      company: 'company/company',
-      history: 'company/companyHistory',
-      userEmployees: 'list/userEmployees',
-      taskTypes: 'list/taskTypes',
-    }),
-    isCommentingDisabled() {
-      return !this.company.id;
-    },
-    isActionButtonDisabled() {
-      let allowed = !this.isCommentingDisabled
-      if (this.isTaskAction) {
-        allowed = allowed && this.isTaskDataFilled
-      } else {
-        allowed = allowed && this.isCommentDataFilled
-      }
-      return !allowed
-    },
-    isTaskDataFilled() {
-      return this.task.plannedDate
-        && this.task.responsibleId
-        && this.task.typeId
-        && this.comment
-    },
-    isCommentDataFilled() {
-      return !!this.comment
-    },
-    isTaskAction() {
-      return this.inputType === 'task'
-    },
-    isNewCompany() {
-      return this.$route.name === 'crm-new-company'
-    },
+  components: {
+    Tasks,
+    RightBlockMenu,
+    History,
+    Controls,
   },
   data() {
     return {
-      comment: null,
-      expandedRecords: [],
-      inputType: 'note',
-      inputTypeList: [
-        {value: 'task', label: 'Задача'},
-        {value: 'note', label: 'Примечание'},
-      ],
-      task: {
-        plannedDate: null,
-        responsibleId: null,
-        typeId: null,
-      },
+      currentSection: 'history',
     }
   },
-  async created() {
-    await this.$store.dispatch('list/loadTaskTypes');
-    this.task.typeId = this.taskTypes[0].id;
-  },
   methods: {
-    ...mapActions({
-      loadCompanyHistory: 'company/loadCompanyHistory',
-    }),
-    hasContent(record) {
-      return Object.values(record.content).length > 0;
-    },
-    toggleContent(record) {
-      if (this.expandedRecords.includes(record.id)) {
-        const index = this.expandedRecords.findIndex(item => item === record.id)
-        this.expandedRecords.splice(index, 1)
-      } else {
-        this.expandedRecords.push(record.id);
-      }
-    },
-    contentActionTitle(record) {
-      return this.isExpanded(record) ? 'Свернуть' : 'Развернуть'
-    },
-    isExpanded(record) {
-      return this.expandedRecords.includes(record.id);
-    },
-    addComment() {
-      return CrmCompanyService.addCompanyComment(this.company.id, this.comment).then(() => {
-        this.loadCompanyHistory(this.company.id)
-        this.comment = null
-      })
-    },
-    createTask() {
-      const data = {
-        title: this.taskTypes.find(type => type.id === this.task.typeId).title,
-        message: this.comment,
-        responsibleId: this.task.responsibleId,
-        plannedDate: format(this.task.plannedDate, 'yyyy-MM-dd HH:mm:ss'),
-        typeId: this.task.typeId,
-      }
-
-      return CrmCompanyService.createTaskFromCompany(this.company.id, data).then(() =>
-        this.loadCompanyHistory(this.company.id)
-      )
-    },
-    parseValue(value) {
-      if (value === null || value === undefined) {
-        return 'Нет данных'
-      }
-      if (typeof value === 'boolean') {
-        return value ? 'Да' : 'Нет'
-      }
-      if (String(value).trim() === '') {
-        return 'Нет данных'
-      }
-      return value
+    selectSection(section) {
+      this.currentSection = section;
     },
   }
 }
 </script>
-<style lang="scss" scoped>
-::v-deep(.calendar-selector) {
-  input[type=text].form-control {
-    height: 1.6rem;
-    padding: 0.5rem .1rem 0.5rem 2.2rem;
-  }
-
-  .date-clear {
-    top: inherit;
-  }
-}
-</style>

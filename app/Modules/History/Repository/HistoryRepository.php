@@ -87,7 +87,9 @@ class HistoryRepository
         return $events->sort(function ($a, $b) {
             if ($a->created_at->equalTo($b->created_at)) {
                 if ($a instanceof TaskLog) {
-                    return $a->type->getPriority() > $b->type->getPriority() ? 1 : -1;
+                    return ($a->type && $b->type)
+                        ? ($a->type->getPriority() > $b->type->getPriority() ? 1 : -1)
+                        : 0;
                 }
                 return 0;
             }

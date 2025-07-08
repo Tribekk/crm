@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div :class="{'text-decoration-line-through': record.status === TaskStatus.FINISHED.id}">
     <task-log-created v-if="record.type === 'CREATED'" :record="record"/>
     <task-log-status-change v-if="record.type === 'STATUS_CHANGE'" :record="record"/>
     <task-log-responsible-change v-if="record.type === 'RESPONSIBLE_CHANGE'" :record="record"/>
@@ -13,9 +13,15 @@ import TaskLogStatusChange from "@app/modules/CRM/_components/HistoryRecord/Task
 import TaskLogResponsibleChange from "@app/modules/CRM/_components/HistoryRecord/Task/TaskLogResponsibleChange.vue";
 import TaskLogEstimateChange from "@app/modules/CRM/_components/HistoryRecord/Task/TaskLogEstimateChange.vue";
 import TaskCommentLogCreated from "@app/modules/CRM/_components/HistoryRecord/Task/TaskCommentLogCreated.vue";
+import {TaskStatus} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "TaskLog",
+  computed: {
+    TaskStatus() {
+      return TaskStatus
+    }
+  },
   components: {
     TaskCommentLogCreated,
     TaskLogEstimateChange,

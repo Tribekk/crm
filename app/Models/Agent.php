@@ -24,7 +24,7 @@ use Illuminate\Support\Collection;
  * @property Carbon            $birth_date                            Дата рождения
  * @property string            $entity_id                             ИД Организации агента
  * @property PartnerTypeEnum   $type                                  Тип: ФЛ или организация
- * @property AgentCategoryEnum $category                              Категория: агент или банкир
+ * @property AgentCategoryEnum $category                              Категория: агент или банкир, или клиент
  * @property PlatformEnum      $platform                              Источник
  * @property ?string           $contact_phone                         Телефон
  * @property ?string           $contact_email                         Email

@@ -15,6 +15,7 @@ class PlatformType extends AbstractEnum {
 class AgentCategory extends AbstractEnum {
   static AGENT = new PlatformType('AGENT', 'Агент');
   static BANKER = new PlatformType('BANKER', 'Банкир');
+  static CLIENT = new PlatformType('CLIENT', 'Клиент');
 }
 
 class MonthsEnum extends AbstractEnum {

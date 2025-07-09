@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2 items-start">
       <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
       <div class="col-span-2 text-right">
         <inn-search
@@ -25,7 +25,17 @@
           @change="selectCompany"
         />
         <template v-else>
-          <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
+          <div class="flex items-center">
+            <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
+            <i
+              v-if="deal.company.entity.shortName"
+              v-clipboard="() => deal.company.entity.shortName"
+              v-clipboard:success="()=>{$toast.success('Наименование скопировано')}"
+              v-tooltip="{content:'Скопировать наименование'}"
+              class="pi pi-copy cursor-pointer ml-1"
+              @click.prevent
+            />
+          </div>
           <div class="text-right">
             <router-link
               v-if="deal.company.id && $store.getters['user/hasPermission']('company.read')"

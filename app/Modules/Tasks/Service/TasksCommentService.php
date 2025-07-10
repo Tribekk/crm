@@ -15,6 +15,7 @@ use App\Modules\Tasks\Models\Task;
 use App\Service\Comment\CommentFileService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 readonly class TasksCommentService
@@ -46,6 +47,8 @@ readonly class TasksCommentService
         ]);
         (new CommentFileService())->upload($comment, $request->prepareAttachments);
         DB::commit();
+        Log::channel('task-actions')
+            ->debug('Добавлен комментарий: ' . $task->id . PHP_EOL . $request->message);
         return $comment;
     }
 

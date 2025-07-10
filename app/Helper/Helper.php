@@ -64,6 +64,19 @@ class Helper
     }
 
     /**
+     * @param string|null $input
+     *
+     * @return string|null
+     */
+    public static function capitalLetter(string|null $input = null): ?string
+    {
+        if (empty($input)) {
+            return null;
+        }
+        return mb_strtoupper(mb_substr($input, 0, 1)) . mb_strtolower(mb_substr($input, 1));
+    }
+
+    /**
      * Преобразует объект в массив
      *
      * @param object|array $object

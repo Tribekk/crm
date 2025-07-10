@@ -218,7 +218,7 @@ export default {
         kpp: company.kpp,
         shortName: company.shortName,
         fullName: company.fullName,
-        address: company.address?.str ?? null,
+        address: company.address ?? null,
         registrationDate: company.registrationDate,
       }
       this.fillDeal({

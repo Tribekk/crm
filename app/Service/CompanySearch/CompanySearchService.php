@@ -11,6 +11,9 @@ use App\Service\CompanySearch\Dto\CompanyDto;
 use App\Service\CompanySearch\Dto\DirectorDto;
 use App\Service\CompanySearch\Dto\FounderDto;
 use App\Source\Broker\BrokerSource;
+use App\Source\EgrulItsoftRu\Dto\DirectorDto\DirectorDto as EgrulDirectorDto;
+use App\Source\EgrulItsoftRu\Dto\FounderDto\FounderDto as EgrulFounderDto;
+use App\Source\EgrulItsoftRu\EgrulItsoftRuSource;
 use Exception;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -25,14 +28,16 @@ use Illuminate\Support\Collection;
 class CompanySearchService
 {
     private BrokerSource $brokerSource;
+    private EgrulItsoftRuSource $egrulSource;
 
-    private CompanyDto|null $firstBrokerResult;
+    private CompanyDto|null $egrulCompany;
 
     public function __construct(
         private string $inn
     )
     {
         $this->brokerSource = new BrokerSource();
+        $this->egrulSource = new EgrulItsoftRuSource();
     }
 
     /**
@@ -41,10 +46,9 @@ class CompanySearchService
      */
     public function search(): Collection
     {
-        $brokerResult = $this->searchBroker();
-        $this->firstBrokerResult = $brokerResult->first();
+        $this->egrulCompany = $this->egrulSearch();
         $result = $this->searchCrmCompany();
-        return $result->isEmpty() ? $brokerResult : $result->merge($brokerResult);
+        return $result->isEmpty() ? collect([$this->egrulCompany]) : $result->push($this->egrulCompany);
     }
 
     /**
@@ -116,61 +120,49 @@ class CompanySearchService
     }
 
     /**
-     * @return Collection
+     * @return CompanyDto|null
      * @throws Exception
      */
-    private function searchBroker(): Collection
+    private function egrulSearch(): CompanyDto|null
     {
-        try {
-            $response = $this->brokerSource->findCompany($this->inn);
-        } catch (Exception $exception) {
-            return new Collection();
+        $company = $this->egrulSource->search($this->inn);
+        if (!$company) {
+            return null;
+        }
+        $dto = new CompanyDto();
+        $dto->source = CompanySourceEnum::EGRUL;
+        $dto->id = $this->inn;
+        $dto->inn = $company->inn;
+        $dto->ogrn = $company->ogrn;
+        $dto->kpp = $company->kpp;
+        $dto->shortName = $company->shortName;
+        $dto->fullName = $company->fullName;
+        $dto->address = $company->address;
+        $dto->registrationDate = $company->registrationDate;
+
+        $dto->director = new DirectorDto();
+        if ($company->directors->isNotEmpty()) {
+            /** @var EgrulDirectorDto $director */
+            $director = $company->directors->first(fn (EgrulDirectorDto $directorDto) => $directorDto->type === 'PERSON');
+            $dto->director->firstName = $director->person->firstName;
+            $dto->director->lastName = $director->person->lastName;
+            $dto->director->middleName = $director->person->middleName;
+            $dto->director->position = $director->person->position;
         }
 
-        if (empty($response) || empty($response->data ?? null)) {
-            return new Collection();
-        }
-
-        return collect($response->data)->map(function (mixed $company) {
-            $dto = new CompanyDto();
-            $dto->source = CompanySourceEnum::BROKER;
-            $dto->id = $company->id;
-            $dto->inn = $company->inn;
-            $dto->ogrn = $company->ogrn ?? null;
-            $dto->kpp = $company->kpp ?? null;
-            $dto->shortName = $company->short_name ?? $company->full_name ?? null;
-            $dto->fullName = $company->full_name ?? $company->short_name ?? null;
-            $dto->address = $company->address->str ?? null;
-            $dto->registrationDate = $company->date_reg ?? null;
-            $dto->director = $this->findDirector($company->id);
-            $dto->founders = $this->findFounders($company->id);
-            return $dto;
+        $dto->founders = $company->founders->filter(function (EgrulFounderDto $founderDto) {
+            return $founderDto->type === 'PERSON';
+        })->map(function (EgrulFounderDto $egrulFounderDto) {
+            $founderDto = new FounderDto();
+            $founderDto->firstName = $egrulFounderDto->person->firstName;
+            $founderDto->lastName = $egrulFounderDto->person->lastName;
+            $founderDto->middleName = $egrulFounderDto->person->middleName;
+            $founderDto->inn = $egrulFounderDto->person->inn;
+            $founderDto->share = $egrulFounderDto->sharePercent;
+            return $founderDto;
         });
-    }
 
-    private function findDirector(string $id): DirectorDto
-    {
-        $director = new DirectorDto();
-
-        try {
-            $response = $this->brokerSource->getCompanyDirectors($id);
-        } catch (Exception $exception) {
-            return $director;
-        }
-
-        if (empty($response) || empty($response->data ?? null)) {
-            return $director;
-        }
-
-        $data = $response->data[0];
-        if ($data->type !== 'PERSON' || empty($data->person ?? null)) {
-            return $director;
-        }
-        $director->firstName = $data->person->first_name ?? null;
-        $director->lastName = $data->person->last_name ?? null;
-        $director->middleName = $data->person->middle_name ?? null;
-        $director->position = $data->position ?? null;
-        return $director;
+        return $dto;
     }
 
     private function findFounders(string $id): Collection

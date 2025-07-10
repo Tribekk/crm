@@ -142,7 +142,7 @@
                 <div class="flex gap-4">
                   <div class="flex flex-column gap-1 mt-2">
                     <small>Юридический адрес</small>
-                    <b>{{ founder.company.address?.str ?? '-' }}</b>
+                    <b>{{ founder.company.address ?? '-' }}</b>
                   </div>
                 </div>
                 <div class="flex gap-4">

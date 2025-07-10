@@ -390,7 +390,7 @@ export default {
         kpp: company.kpp,
         fullName: company.full_name ?? company.short_name,
         shortName: company.short_name ?? company.full_name,
-        address: company.address?.str ?? null,
+        address: company.address ?? null,
         director: {}
       }
       this.searchDirector();

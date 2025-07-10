@@ -219,7 +219,7 @@ export default {
             kpp: company.kpp,
             shortName: company.shortName,
             fullName: company.fullName,
-            address: company.address?.str ?? null,
+            address: company.address ?? null,
             registrationDate: company.registrationDate,
             director: {
               ...this.deal.company.entity.director,
@@ -265,7 +265,7 @@ export default {
           kpp: company.kpp,
           shortName: company.shortName,
           fullName: company.fullName,
-          address: company.address?.str ?? null,
+          address: company.address ?? null,
           registrationDate: company.registrationDate,
           director: {
             ...this.deal.company.entity.director,

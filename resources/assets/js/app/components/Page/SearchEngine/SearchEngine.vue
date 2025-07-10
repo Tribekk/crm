@@ -73,16 +73,14 @@
           все задачи
         </router-link>
       </div>
-      <template v-for="item in brokers">
+      <template v-for="item in egrul">
         <div class="flex items-center">
-          <router-link :to="{name: 'broker-company', params: {id: item.id}}" @click.native="clear">
-            <search-engine-item
-              class="cursor-pointer"
-              :value="item"
-            />
+          <router-link v-if="!!item.id" :to="{name: 'broker-company', params: {id: item.id}}" @click.native="clear">
+            <search-engine-item class="cursor-pointer" :value="item"/>
           </router-link>
+          <search-engine-item v-else class="cursor-pointer" :value="item"/>
           <button
-              @click="createDealByBroker(item)"
+              @click="createDealByEgrul"
               class="btn btn-sm btn-primary ml-2"
               v-tooltip='`Создать сделку для "${item.title}"`'
           >
@@ -122,16 +120,16 @@ export default {
       return this.list.length === 0;
     },
     deals() {
-      return this.list.filter(item => item.type === 'deal');
+      return !this.list ? [] : this.list.filter(item => item.type === 'deal');
     },
     companies() {
-      return this.list.filter(item => item.type === 'company');
+      return !this.list ? [] : this.list.filter(item => item.type === 'company');
     },
     tasks() {
-      return this.list.filter(item => item.type === 'task');
+      return !this.list ? [] : this.list.filter(item => item.type === 'task');
     },
-    brokers() {
-      return this.list.filter(item => item.type === 'broker');
+    egrul() {
+      return !this.list ? [] : this.list.filter(item => item.type === 'egrul');
     },
   },
   methods: {
@@ -161,26 +159,14 @@ export default {
       })
       this.clear()
     },
-    async createDealByBroker(item) {
-      this.$loader.show()
-      this.$server.get('/company/broker/' + item.id).then(response => {
-        const entity = {
-            address: response.data?.data?.address?.str ?? null,
-            brokerId: response.data?.data?.brokerId ?? null,
-            director: response.data?.data?.director ?? {},
-            founders: response.data?.data?.founders ?? [],
-            fullName: response.data?.data?.fullName ?? null,
-            shortName: response.data?.data?.shortName ?? null,
-            inn: response.data?.data?.inn ?? null,
-            kpp: response.data?.data?.kpp ?? null,
-            ogrn: response.data?.data?.ogrn ?? null,
-            registrationDate: response.data?.data?.registrationDate ?? null,
-        };
-        this.$router.push({
-          name: 'crm-deal-create',
-          params: {company: {entity}}
-        })
-      }).finally(() => this.$loader.hide());
+    async createDealByEgrul() {
+      if (this.$route.name === 'crm-deal-create' && this.$route.params.inn !== this.text) {
+        return
+      }
+      await this.$router.push({
+        name: 'crm-deal-create',
+        params: {inn: this.text}
+      })
       this.clear()
     },
   },

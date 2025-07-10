@@ -112,7 +112,7 @@ export default {
         inn: company.inn,
         kpp: company.kpp,
         ogrn: company.ogrn,
-        address: company.address?.str ?? null,
+        address: company.address ?? null,
         short_name: company.shortName,
       }
       this.$emit('change', {...this.contact, entity})

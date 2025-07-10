@@ -37,7 +37,6 @@ class ULParser extends AbstractParser
                 "Вот тут много директоров: {$dto->inn}"
             );
         }
-        dd($dto);
         return $dto;
     }
 

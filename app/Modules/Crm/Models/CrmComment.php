@@ -3,7 +3,7 @@
 namespace App\Modules\Crm\Models;
 
 use App\Models\User;
-use App\Modules\Crm\Modules\Base\Contracts\HistoryRecordInterface;
+use App\Modules\History\Contracts\HistoryRecordInterface;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

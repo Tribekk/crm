@@ -173,7 +173,7 @@
               <button
                 v-if="!!winner.inn && !!winner.purchase_number && hasBoards"
                 v-tooltip="'Создать сделку'"
-                class="btn btn-success btn-sm"
+                class="btn btn-primary btn-sm"
                 @click.prevent="createDeal(winner)"
               >
                 <i class="pi pi-plus-circle"></i>
@@ -492,7 +492,18 @@ export default {
     createDeal(winner) {
       this.$loader.show()
       this.$server.get('/company/broker/' + winner.company_id).then(response => {
-        const entity = response.data.data;
+          const entity = {
+            address: response.data?.data?.address?.str ?? null,
+            brokerId: response.data?.data?.brokerId ?? null,
+            director: response.data?.data?.director ?? {},
+            founders: response.data?.data?.founders ?? [],
+            fullName: response.data?.data?.fullName ?? null,
+            shortName: response.data?.data?.shortName ?? null,
+            inn: response.data?.data?.inn ?? null,
+            kpp: response.data?.data?.kpp ?? null,
+            ogrn: response.data?.data?.ogrn ?? null,
+            registrationDate: response.data?.data?.registrationDate ?? null,
+        };
         this.$router.push({
           name: 'crm-deal-create',
           query: {boardId: this.boards[0].id},

@@ -47,8 +47,6 @@ class OrganizationFullData implements ShouldQueue
             $this->entity->short_name = $this->entity->short_name ?? $data->short_name ?? $data->full_name ?? null;
             $this->entity->kpp = $this->entity->kpp ?? $data->kpp ?? null;
             $this->entity->address = $this->entity->address ?? $data->address->str ?? null;
-            // $this->entity->legal_address = $data->address ?? null;
-            // $this->entity->post_address = $data->address ?? null;
             $this->entity->legal_form = $data->okopf_name ?? null;
             $this->entity->registration_date = $data->date_reg ?? null;
             $this->entity->okpo = $data->okpo ?? null;

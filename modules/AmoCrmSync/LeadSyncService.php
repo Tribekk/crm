@@ -349,13 +349,6 @@ class LeadSyncService
         $user->password = Hash::make('pHl?k9U1!f4A');
         $user->is_blocked = true;
         $user->save();
-
-        $chatId = env('ADMIN_TG_ID', null);
-        if ($chatId) {
-            TelegramSource::send($chatId, 'Новый менеджер: ' . $value);
-        }
-
-
         return $user->id;
     }
 

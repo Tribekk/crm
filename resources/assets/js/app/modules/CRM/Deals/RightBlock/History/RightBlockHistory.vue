@@ -2,18 +2,18 @@
   <div class="flex-grow-1 flex flex-col gap-2">
     <div v-for="record in dealHistory">
       <deal-created v-if="record.event === CrmEventEnum.DEAL_CREATED.id" :record="record"/>
-      <deal-updated v-if="record.event === CrmEventEnum.DEAL_UPDATED.id" :record="record"/>
-      <deal-comment v-if="record.event === CrmEventEnum.DEAL_COMMENT.id" :record="record"/>
+      <deal-updated v-else-if="record.event === CrmEventEnum.DEAL_UPDATED.id" :record="record"/>
+      <deal-comment v-else-if="record.event === CrmEventEnum.DEAL_COMMENT.id" :record="record"/>
     </div>
   </div>
 </template>
 <script>
 
 import {mapActions, mapGetters} from "vuex";
-import DealComment from "@app/modules/CRM/Deals/RightBlock/History/Record/DealComment.vue";
+import DealComment from "@app/modules/CRM/_components/HistoryRecord/Deal/DealComment.vue";
 import {CrmEventEnum} from "@app/modules/CRM/Enum/EnumList";
-import DealUpdated from "@app/modules/CRM/Deals/RightBlock/History/Record/DealUpdated.vue";
-import DealCreated from "@app/modules/CRM/Deals/RightBlock/History/Record/DealCreated.vue";
+import DealUpdated from "@app/modules/CRM/_components/HistoryRecord/Deal/DealUpdated.vue";
+import DealCreated from "@app/modules/CRM/_components/HistoryRecord/Deal/DealCreated.vue";
 
 export default {
   name: "RightBlockHistory",

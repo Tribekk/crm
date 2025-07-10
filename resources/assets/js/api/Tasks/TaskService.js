@@ -64,12 +64,6 @@ export default class TaskService {
     })
   }
 
-  static async getTaskHistory(id) {
-    return await Server.get(`task/${id}/history`).then(response => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
   static async readyTask(taskId, data) {
     return await Server.post(`/task/${taskId}/ready`, data).then(response => {
       return Promise.resolve(response.data.data);

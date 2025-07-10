@@ -31,7 +31,7 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $ogrn
  * @property string|null                    $inn
  * @property string|null                    $kpp
- * @property string|null                    $address                                  TODO: Использовать legal_address
+ * @property string|null                    $address
  * @property string|null                    $egrul_status_name
  * @property string|null                    $status
  * @property string|null                    $date_end
@@ -44,19 +44,13 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $oktmo                                    ОКТМО
  * @property string|null                    $okved                                    ОКВЭД
  * @property string|null                    $okved_description                        ОКВЭД. Расшифровка
- * @property Address                        $legal_address                            Юридический адрес
- * @property Address                        $post_address                             Почтовый адрес
- * @property Address                        $real_address                             Фактический адрес
  * @property integer|null                   $region_code                              Код региона
- * @property string|null                    $contact_name                             Контактная информация (ФИО)
  * @property string|null                    $contact_phone                            Контактная информация (Телефон)
  * @property string|null                    $contact_email                            Контактная информация (Email)
- * @property string|null                    $contact_site                             Контактная информация (Сайт)
  * @property string|null                    $bank_name                                Банк
  * @property string|null                    $bank_bik                                 БИК банка
  * @property string|null                    $bank_account_number                      Расчетный счет
  * @property string|null                    $bank_correspondent_account               Корреспондентский счет
- * @property TaxationSystemEnum             $taxation_system                          Система налогообложения
  * @property AccountingTypeEnum             $accounting_type                          Тип ведения бух. учета
  * @property string|null                    $broker_id                                ИД компании в брокере
  *
@@ -76,11 +70,7 @@ class Entity extends Model
     protected $table = 'entities';
 
     protected $casts = [
-        'legal_address' => CastAddress::class,
-        'post_address' => CastAddress::class,
-        'real_address' => CastAddress::class,
         'accounting_type' => CastAccountingType::class,
-        'taxation_system' => CastTaxationSystem::class,
     ];
 
     protected static function newFactory(): Factory

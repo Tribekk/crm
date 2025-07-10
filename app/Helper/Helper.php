@@ -5,6 +5,7 @@ namespace App\Helper;
 use App\Enums\PeriodsEnum;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Log;
 use function strlen;
 
 /**
@@ -60,6 +61,19 @@ class Helper
             $fio[] = mb_substr(trim($middlename), 0, 1) . '.';
         }
         return empty($fio) ? null : implode(' ', $fio);
+    }
+
+    /**
+     * @param string|null $input
+     *
+     * @return string|null
+     */
+    public static function capitalLetter(string|null $input = null): ?string
+    {
+        if (empty($input)) {
+            return null;
+        }
+        return mb_strtoupper(mb_substr($input, 0, 1)) . mb_strtolower(mb_substr($input, 1));
     }
 
     /**
@@ -183,10 +197,9 @@ class Helper
         return str_replace("\r", '', mb_strtolower($str));
     }
 
-    public static function diffResult(array $array1, array $array2): array
+    public static function diffResult(mixed $array1, mixed $array2): array
     {
         $diff = static::diffRecursive($array1, $array2);
-
         $result = [];
         foreach (Arr::dot($diff) as $key => $value) {
             $result[$key] = [
@@ -202,10 +215,10 @@ class Helper
     {
         $difference = array();
         foreach ($array1 as $key => $value) {
-            if (is_array($value) && isset($array2[$key])) { // it's an array and both have the key
-                $new_diff = static::diffRecursive($value, $array2[$key]);
-                if (!empty($new_diff))
-                    $difference[$key] = $new_diff;
+            if (is_array($value) && isset($array2[$key])) {
+                $valueSecond = !is_array($array2[$key]) ? json_decode($array2[$key], true) : $array2[$key];
+                $newDiff = static::diffRecursive($value, $valueSecond);
+                if (!empty($newDiff)) $difference[$key] = $newDiff;
             } else if (!is_numeric($key) && !array_key_exists($key, $array2)) { // the key is not numberic and is missing from array B
                 $difference[$key] = "Missing from the second array";
             } else if (!is_numeric($key) && array_key_exists($key, $array2) && $array2[$key] !== $value) {

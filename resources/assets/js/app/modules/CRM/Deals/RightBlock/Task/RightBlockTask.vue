@@ -8,9 +8,9 @@
 <script>
 
 import {mapGetters} from "vuex";
-import BidCreatedEvent from "@app/modules/CRM/Deals/RightBlock/History/Record/Bid/BidCreatedEvent.vue";
-import BidStatusChangeEvent from "@app/modules/CRM/Deals/RightBlock/History/Record/Bid/BidStatusChangeEvent.vue";
-import TaskLog from "@app/modules/CRM/Deals/RightBlock/Task/TaskLog.vue";
+import BidCreatedEvent from "@app/modules/CRM/_components/HistoryRecord/Bid/BidCreatedEvent.vue";
+import BidStatusChangeEvent from "@app/modules/CRM/_components/HistoryRecord/Bid/BidStatusChangeEvent.vue";
+import TaskLog from "@app/modules/CRM/_components/HistoryRecord/Task/TaskLog.vue";
 import {CrmEventEnum} from "@app/modules/CRM/Enum/EnumList";
 
 export default {

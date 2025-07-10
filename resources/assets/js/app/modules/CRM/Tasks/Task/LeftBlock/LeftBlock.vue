@@ -156,6 +156,15 @@
           <div v-if="!!task.target.company" class="col-span-2">
             <div class="inline-text w-full relative">
               {{ task.target.company.title }}
+              (ИНН {{ task.target.company.inn }}
+                <i
+                  v-if="task.target.company.inn"
+                  v-clipboard="() => task.target.company.inn"
+                  v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+                  v-tooltip="{content:'Скопировать ИНН'}"
+                  class="pi pi-copy cursor-pointer ml-1"
+                  @click.prevent
+                />)
               <router-link :to="{name: `crm-company`, params: {id: task.target.company.id}}" class="absolute top-0 right-0 target-link">
                 <i class="pi pi-arrow-circle-right"/>
               </router-link>
@@ -167,6 +176,15 @@
           <div class="col-span-2">
             <div class="inline-text w-full relative">
               {{ task.target.title }}
+              (ИНН {{ task.target.inn }}
+              <i
+                v-if="task.target.inn"
+                v-clipboard="() => task.target.inn"
+                v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
+                v-tooltip="{content:'Скопировать ИНН'}"
+                class="pi pi-copy cursor-pointer ml-1"
+                @click.prevent
+              />)
               <router-link :to="{name: `crm-company`, params: {id: task.target.id}}" class="absolute top-0 right-0 target-link">
                 <i class="pi pi-arrow-circle-right"/>
               </router-link>

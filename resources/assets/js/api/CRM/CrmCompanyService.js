@@ -40,12 +40,6 @@ export default class CrmCompanyService {
     })
   }
 
-  static async getCompanyHistory(companyId) {
-    return await Server.get(`crm/v1/company/${companyId}/history`).then((response) => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
   static async getCompanyDeals(companyId) {
     return await Server.get(`crm/v1/company/${companyId}/deals`).then((response) => {
       return Promise.resolve(response.data.data);
@@ -65,7 +59,7 @@ export default class CrmCompanyService {
   }
 
   static async addCompanyComment(companyId, message) {
-    return await Server.post(`crm/v1/company/${companyId}/comment`, {message}).then((response) => {
+    return await Server.post(`crm/v1/company/${companyId}/comments`, {message}).then((response) => {
       return Promise.resolve(response.data.data);
     })
   }

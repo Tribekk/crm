@@ -22,13 +22,10 @@ class CompanyRepository extends BaseAbstract
         parent::__construct($company);
     }
 
-    public function create(CompanyDto $dto): CrmCompany
+    public function create(CrmCompany $company, CompanyDto $dto): CrmCompany
     {
-        $company = new CrmCompany();
-
         $company->entity_id = $dto->entity_id;
         $company->creator_user_id = $dto->user_id;
-
         return $this->update($company, $dto);
     }
 
@@ -79,16 +76,6 @@ class CompanyRepository extends BaseAbstract
             })
             ->limit($limit)
             ->get();
-    }
-
-    public function getHistory(CrmCompany $company): Collection
-    {
-        $events = $company->events
-            ->merge($company->entity->events)
-            ->merge($company->tasks()->with(['responsibleUser', 'type'])->get())
-            ->merge($company->comments()->with(['user', 'files'])->get());
-
-        return $events->sortBy('created_at');
     }
 
     private function getAllWithRelationsBuilder(): Builder

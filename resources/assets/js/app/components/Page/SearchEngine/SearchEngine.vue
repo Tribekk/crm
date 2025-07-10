@@ -39,7 +39,7 @@
           <div class="text-right">
             <button
               @click="createDeal(item)"
-              class="btn btn-sm ml-2"
+              class="btn btn-sm btn-primary ml-2"
               v-tooltip='`Создать сделку для "${item.title}"`'
             >
               создать сделку
@@ -83,7 +83,7 @@
           </router-link>
           <button
               @click="createDealByBroker(item)"
-              class="btn btn-sm ml-2"
+              class="btn btn-sm btn-primary ml-2"
               v-tooltip='`Создать сделку для "${item.title}"`'
           >
             создать сделку
@@ -104,7 +104,6 @@ import CrmSearchEngineService from "@/js/api/CRM/CrmSearchEngineService";
 import _ from "lodash";
 import SearchEngineItem from "@app/components/Page/SearchEngine/SearchEngineItem.vue";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
-import {mapGetters} from "vuex";
 
 export default {
   name: 'SearchEngine',
@@ -165,7 +164,18 @@ export default {
     async createDealByBroker(item) {
       this.$loader.show()
       this.$server.get('/company/broker/' + item.id).then(response => {
-        const entity = response.data.data;
+        const entity = {
+            address: response.data?.data?.address?.str ?? null,
+            brokerId: response.data?.data?.brokerId ?? null,
+            director: response.data?.data?.director ?? {},
+            founders: response.data?.data?.founders ?? [],
+            fullName: response.data?.data?.fullName ?? null,
+            shortName: response.data?.data?.shortName ?? null,
+            inn: response.data?.data?.inn ?? null,
+            kpp: response.data?.data?.kpp ?? null,
+            ogrn: response.data?.data?.ogrn ?? null,
+            registrationDate: response.data?.data?.registrationDate ?? null,
+        };
         this.$router.push({
           name: 'crm-deal-create',
           params: {company: {entity}}

@@ -63,7 +63,6 @@
             v-if="canReturned"
             v-tooltip="'Вернуть задачу на доработку автору'"
             class="btn btn-secondary btn-sm mr-2"
-            :disabled="!comment"
             @click="returnTask"
           >
             Вернуть
@@ -123,7 +122,7 @@
               @change="uploadCommentFiles"
             >
           </button>
-          <button @click="addComment" class="btn btn-sm btn-primary">
+          <button @click="addComment" class="btn btn-sm btn-primary" :disabled="!comment">
             Отправить
           </button>
         </div>

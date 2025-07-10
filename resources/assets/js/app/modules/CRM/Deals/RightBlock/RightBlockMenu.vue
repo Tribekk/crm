@@ -3,14 +3,7 @@
     <button class="btn btn-sm block-menu-item" :class="{'btn-primary': section === 'history'}" @click="select('history')">
       История сделки
     </button>
-    <button
-      class="btn btn-sm block-menu-item"
-      :class="{
-        'btn-primary': section === 'tasks',
-        'mr-3': taskCount !== 0,
-      }"
-      @click="select('tasks')"
-    >
+    <button class="btn btn-sm block-menu-item" :class="{ 'btn-primary': section === 'tasks', 'mr-3': taskCount !== 0, }" @click="select('tasks')">
       Задачи
       <div v-if="taskCount !== 0" class="text-sm badge badge-circle counter badge-primary-2">
         {{ taskCount > 99 ? '99+' : taskCount }}

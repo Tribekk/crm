@@ -187,7 +187,6 @@ export default {
     }
     this.$store.dispatch('list/loadUserEmployees')
     await this.$store.dispatch('list/loadBoardVerbose')
-    this.autofill();
   },
   data() {
     return {
@@ -278,17 +277,6 @@ export default {
     performReset() {
       this.resetDealToOriginal()
     },
-    autofill() {
-      if (!this.isNewDeal) {
-        return;
-      }
-      this.fillDeal({
-        ...this.deal,
-        responsibleUser: { id: this.userId },
-        manager: { id: this.userId },
-        department: { id: this.departmentId },
-      })
-    },
   },
   watch: {
     section(value) {
@@ -301,7 +289,6 @@ export default {
         this.section = 'MainSection';
         this.fillDealFromBlueprint()
         await this.loadDealHistory()
-        this.autofill();
       }
     },
     'deal.id': {

@@ -7,8 +7,8 @@ use App\Models\Traits\EventableModel;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmDeal;
-use App\Modules\Crm\Modules\Base\Contracts\HistoryRecordInterface;
 use App\Modules\Crm\Modules\Base\Traits\Commentable;
+use App\Modules\History\Contracts\HistoryRecordInterface;
 use App\Modules\Tasks\Enums\TaskStatus;
 use Carbon\Carbon;
 use Database\Factories\TaskFactory;
@@ -163,6 +163,11 @@ class Task extends Model implements HistoryRecordInterface
     public function hasEstimate(): bool
     {
         return $this->estimate_in_minutes !== null;
+    }
+
+    public function useEstimate(): bool
+    {
+        return $this->responsibleUser && $this->responsibleUser->hasPermissionTo('task.useEstimate');
     }
 
     public function lastUserIdInChain(): string

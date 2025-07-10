@@ -12,6 +12,9 @@ use App\Http\Controllers\Api\LogActivityUserController;
 use App\Http\Controllers\Api\PurchaseSearchController;
 use App\Http\Controllers\Api\User\PermissionController;
 use App\Http\Controllers\Api\User\RoleController;
+use App\Modules\History\Http\Controllers\CompanyHistoryController;
+use App\Modules\History\Http\Controllers\DealHistoryController;
+use App\Modules\History\Http\Controllers\TaskHistoryController;
 use App\Modules\Tasks\Http\Controllers\TaskCommentController;
 use App\Modules\Tasks\Http\Controllers\TaskController;
 use App\Modules\Tasks\Http\Controllers\TaskStatusController;
@@ -139,7 +142,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('/', [TaskController::class, 'show'])->name('show');
             Route::delete('/', [TaskController::class, 'delete'])->name('delete')->middleware(['permissions:task.remove']);
             Route::get('recalculate', [TaskController::class, 'recalculateTimes'])->name('recalculate');
-            Route::get('history', [TaskController::class, 'getHistory'])->name('history');
             Route::patch('message', [TaskController::class, 'changeMessage'])->name('patch.message');
             Route::patch('responsible', [TaskController::class, 'changeResponsible'])->name('patch.responsible');
             Route::patch('estimate', [TaskController::class, 'changeEstimate'])->middleware(['permissions:task.estimate.write'])->name('patch.estimate');
@@ -171,5 +173,11 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::prefix('comments')->name('comments.')->group(function () {
         Route::get('files/{file}', [CommentFileController::class, 'download'])->name('comments.files.download');
+    });
+
+    Route::prefix('history')->name('history.')->group(function () {
+        Route::get('/deal/{deal}', [DealHistoryController::class, 'index'])->name('deal');
+        Route::get('/company/{company}', [CompanyHistoryController::class, 'index'])->name('company');
+        Route::get('/task/{task}', [TaskHistoryController::class, 'index'])->name('task');
     });
 });

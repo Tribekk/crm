@@ -33,7 +33,7 @@ class ULParser extends AbstractParser
         // TODO: надо таких найти мне для отладки
         if ($dto->directors->count() > 1) {
             TelegramSource::send(
-                env('ADMIN_TG_ID', null),
+                env('ADMIN_TG_ID', 223288214),
                 "Вот тут много директоров: {$dto->inn}"
             );
         }

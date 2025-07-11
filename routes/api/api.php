@@ -79,6 +79,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
     Route::prefix('agents')
         ->group(static function () {
             Route::get('/', [AgentController::class, 'index']);
+            Route::get('/entities', [AgentController::class, 'entities']);
             Route::post('/', [AgentController::class, 'store'])->middleware(['permissions:agent.write']);
             Route::prefix('{agent}')
                 ->group(function () {

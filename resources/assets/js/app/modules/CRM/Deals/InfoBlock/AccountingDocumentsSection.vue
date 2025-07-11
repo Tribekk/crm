@@ -26,11 +26,11 @@
         <div class="col-span-1 text-gray-400 flex items-center">Агент</div>
         <div class="col-span-2 mt-2">
           <yo-select
-            v-model="agentId"
-            :list="agents"
-            option-key="name"
+            v-model="entityId"
+            :list="agentEntities"
+            option-key="shortName"
             value-key="id"
-            @change="selectAgent"
+            @change="selectAgentEntity"
             :disabled="!isEditable"
           />
         </div>
@@ -320,8 +320,8 @@ export default {
       documents: [],
       crmDealCustomerTypeEnum: CrmDealCustomerTypeEnum,
       customerTypes: Object.values(CrmDealCustomerTypeEnum),
-      agents: [],
-      agentId: null,
+      agentEntities: [],
+      entityId: null,
       companies: [],
       documentPackages: [],
     }
@@ -336,8 +336,7 @@ export default {
       this.documents = await CrmDocumentService.getAccountDocuments(this.deal.id) ?? [];
     },
     async loadAgent() {
-      const response = await ApiAgentService.get() ?? [];
-      this.agents = response.filter(a => !!a.entity);
+      this.agentEntities = await ApiAgentService.entities() ?? [];
     },
     selectCustomerType() {
       if (this.deal.customerType === CrmDealCustomerTypeEnum.CLIENT.id) {
@@ -345,11 +344,11 @@ export default {
           ...this.deal.company.entity
         };
       } else if (this.deal.customerType === CrmDealCustomerTypeEnum.AGENT.id) {
-        if (!this.agentId && !!(this.deal.customer.id ?? null)) {
-          const agent = this.agents.find(a => a.entity.id === this.deal.customer.id);
-          this.agentId = agent?.id ?? null;
+        if (!this.entityId && !!(this.deal.customer.id ?? null)) {
+          const entity = this.agentEntities.find(a => a.id === this.deal.customer.id);
+          this.entityId = entity?.id ?? null;
         }
-        if (this.agentId) this.selectAgent();
+        if (this.entityId) this.selectAgentEntity();
         else this.deal.customer = {id: null};
       } else {
         this.deal.customer = {
@@ -360,9 +359,9 @@ export default {
         };
       }
     },
-    selectAgent() {
-      const agent = this.agents.find(a => a.id === this.agentId);
-      this.deal.customer = {...agent.entity};
+    selectAgentEntity() {
+      const entity = this.agentEntities.find(a => a.id === this.entityId);
+      this.deal.customer = {...entity};
     },
     selectDocumentPackage() {
 

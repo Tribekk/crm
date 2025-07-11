@@ -10,6 +10,7 @@ use App\Http\Resources\Agent\AgentCollectionPaginateResources;
 use App\Http\Resources\Agent\AgentCollectionResources;
 use App\Http\Resources\Agent\AgentDealsResource;
 use App\Http\Resources\Agent\AgentResources;
+use App\Http\Resources\Entity\EntityFullResource;
 use App\Models\Agent;
 use App\Models\User;
 use App\Service\Agent\AgentService;
@@ -46,6 +47,16 @@ final readonly class AgentController
             return ApiResponse::success(AgentCollectionResources::collection($result));
         }
         return ApiResponse::success(new AgentCollectionPaginateResources($result));
+    }
+
+    /**
+     * Получить список ЮЛ агентов
+     *
+     * @return JsonResponse
+     */
+    public function entities(): JsonResponse
+    {
+        return ApiResponse::success(EntityFullResource::collection($this->service->entitiesList()));
     }
 
     /**
@@ -86,7 +97,8 @@ final readonly class AgentController
     {
         /** @var User $user */
         $user = Auth::user();
-        return ApiResponse::success(new AgentResources($this->service->update($agent, $request, $user)));
+        $agent = $this->service->update($agent, $request, $user);
+        return ApiResponse::success(new AgentResources($agent));
     }
 
     /**

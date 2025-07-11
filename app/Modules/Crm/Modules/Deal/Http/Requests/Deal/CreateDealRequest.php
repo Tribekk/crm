@@ -65,6 +65,7 @@ class CreateDealRequest extends FormRequest
             'issuedChannel' => ['nullable', 'string', Rule::in(DealIssuedChannel::plain())],
             'issuedBank' => ['nullable', 'string'],
             'profileType' => ['nullable', 'string', Rule::in(DealProfileType::plain())],
+            'customerType' => ['nullable', 'string'],
             'warrantyEndDate' => ['nullable', 'string'],
             'purchaseNumber' => ['nullable', 'string'],
             'purchaseLink' => ['nullable', 'string'],

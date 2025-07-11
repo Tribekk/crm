@@ -5,7 +5,7 @@
       <div class="col-span-2">
         <inn-input v-model="inn" @input="onInput" :disabled="disabled"/>
       </div>
-      <div class="col-span-3 text-right">
+      <div class="col-span-3 text-right mb-2">
         <button v-if="company || inn" @click="refresh" class="btn btn-sm btn-link p-0">
           обновить из ЕГРЮЛ
         </button>

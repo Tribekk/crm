@@ -227,7 +227,7 @@ export default {
       const company = {
         inn: value.inn,
         ogrn: value.ogrn,
-        entity: { ...value }
+        entity: { ...value, id: (this.deal.company?.entity?.id ?? null) }
       };
       const clientType = value.source !== CompanySourceType.CRM_COMPANY.id
         ? DealClientType.NEW_CLIENT.id

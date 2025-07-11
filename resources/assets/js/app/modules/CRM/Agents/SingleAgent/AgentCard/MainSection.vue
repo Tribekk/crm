@@ -294,6 +294,7 @@ export default {
         inn: null,
       })
       this.currentEntityIndex = this.agent.entities.length - 1
+      console.log(this.agent.entities)
     },
     entityChange(entity) {
       this.agent.entities.splice(this.currentEntityIndex, 1, entity)

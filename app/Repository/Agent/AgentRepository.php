@@ -4,12 +4,14 @@ namespace App\Repository\Agent;
 
 use App\Http\Dto\Agent\CriteriaDto;
 use App\Models\Agent;
+use App\Models\Entity\Entity;
 use App\Models\User;
 use App\Repository\Agent\Dto\AgentDto;
 use App\Repository\BaseAbstract;
 use Illuminate\Contracts\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class AgentRepository
@@ -47,6 +49,20 @@ class AgentRepository extends BaseAbstract
         return $criteria->paginate
             ? $builder->paginate($criteria->paginate->limit, ['*'], 'page', $criteria->paginate->page)
             : $builder->get();
+    }
+
+    /**
+     * Все ЮЛ агентов
+     *
+     *
+     * @return Collection
+     */
+    public function allEntities(): Collection
+    {
+        return Entity::query()
+            ->select('entities.*')
+            ->join('agent_entities', 'agent_entities.entity_id', '=', 'entities.id')
+            ->get();
     }
 
     public function create(AgentDto $dto): Agent

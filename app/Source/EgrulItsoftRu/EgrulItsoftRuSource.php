@@ -40,8 +40,8 @@ class EgrulItsoftRuSource
      */
     public function search(string $search): CompanyDto|null
     {
-        if ($response = Cache::get(self::REDIS_KEY . ":{$search}")) {
-            return $response;
+        if ($content = Cache::get(self::REDIS_KEY . ":{$search}")) {
+            return $this->parse($content);
         }
         try {
             $response = $this->client->get(self::URL . "/{$search}.json");
@@ -53,9 +53,14 @@ class EgrulItsoftRuSource
         }
         $content = $response->getBody()->getContents();
         $content = $content ? json_decode($content) : null;
-        $response = $this->parse($content);
-        Cache::set(self::REDIS_KEY . ":{$search}", $response, self::REDIS_TIMEOUT);
-        return $response;
+
+        if (!$content) {
+            return null;
+        }
+
+        Cache::set(self::REDIS_KEY . ":{$search}", $content, self::REDIS_TIMEOUT);
+
+        return $this->parse($content);
     }
 
     private function parse(object|null $content): ?CompanyDto

@@ -86,7 +86,6 @@ const getDefaultState = () => {
       inn: null,
       lastName: null,
       middleName: null,
-      share: 0
     },
   }
 }

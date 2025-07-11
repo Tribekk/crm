@@ -225,7 +225,7 @@ import UserSelect from "@/js/api/components/UserSelect.vue";
 import {DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import ApiAgentService from "@/js/api/AgentService";
 import {mailto, whatsapp} from "@/js/api/filters/filters";
-import InnSearch from "@app/components/InnSearch.vue";
+import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
 
 export default {
   name: "MainSection",
@@ -303,6 +303,7 @@ export default {
       const response = await ApiAgentService.find(this.company.sourceAgentId)
       this.selectedAgent = {...response}
     },
+    // TODO: INN UPDATE
     async innUpdate(companies) {
       if (companies.length === 0) return;
       this.companies = companies.filter(item => item.source === 'CRM_COMPANY')

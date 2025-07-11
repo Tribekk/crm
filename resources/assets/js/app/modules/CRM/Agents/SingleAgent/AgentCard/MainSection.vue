@@ -195,7 +195,7 @@
 
 <script>
 
-import InnSearch from "@app/components/InnSearch.vue";
+import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
 import {fioSplit} from "@app/util/helper";
 import {AgentCategory, PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
 import YoSelect from "@/js/api/components/YoSelect.vue";

@@ -91,7 +91,7 @@ class UpdateCompanyRequest extends FormRequest
         $dto->address = $this->entity['address'] ?? null;
         $dto->registrationDate = $this->entity['registrationDate'] ?? null;
         $dto->contactEmail = $this->entity['contactEmail'] ?? null;
-        $dto->contactPhone = $this->entity['contactPhone'] ?? null;
+        $dto->contactPhone = Helper::preparePhone($this->entity['contactPhone'] ?? null);
         $dto->contactSite = $this->entity['contactSite'] ?? null;
         $dto->bankBik = $this->entity['bankBik'] ?? null;
         $dto->bankCorrespondentAccount = $this->entity['bankCorrespondentAccount'] ?? null;

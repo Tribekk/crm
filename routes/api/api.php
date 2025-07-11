@@ -24,6 +24,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::get('bank/search/{bik}', [BankSearchController::class, 'search']);
     Route::get('company/search/{inn}', [CompanySearchController::class, 'search']);
+    Route::get('company/egrul/{inn}', [CompanySearchController::class, 'egrul']);
     Route::get('company/{entity}/broker', [CompanySearchController::class, 'brokerByEntity']);
     Route::get('company/broker/{id}', [CompanySearchController::class, 'broker']);
     Route::post('purchase/search', [PurchaseSearchController::class, 'search']);

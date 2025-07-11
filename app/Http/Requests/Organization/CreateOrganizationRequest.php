@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Organization;
 
+use App\Helper\Helper;
 use App\Http\Dto\Entity\EntityAccountantDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityDto;
@@ -96,7 +97,7 @@ class CreateOrganizationRequest extends FormRequest
         $dto->shortName = $this->shortName;
         $dto->address = $this->address;
         $dto->contactEmail = $this->contactEmail;
-        $dto->contactPhone = $this->contactPhone;
+        $dto->contactPhone = Helper::preparePhone($this->contactPhone);
         $dto->bankName = $this->bankName;
         $dto->bankBik = $this->bankBik;
         $dto->bankAccountNumber = $this->bankAccountNumber;

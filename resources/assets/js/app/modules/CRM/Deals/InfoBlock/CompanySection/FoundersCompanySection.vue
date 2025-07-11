@@ -13,7 +13,7 @@
         </button>
       </div>
     </div>
-    <div v-for="(founder, i) in deal.company.entity.founders" class="p-4 grid grid-cols-3 gap-2">
+    <div v-for="(founder, i) in deal.company.entity.founders" :key="i" class="p-4 grid grid-cols-3 gap-2">
       <div class="col-span-2 text-gray-400 text-left">
         <template v-if="isEditable">
           <button
@@ -23,12 +23,9 @@
             class="btn-link cursor-pointer text-primary text-decoration-underline text-left"
             :class="{'opacity-25': founder.removable}"
           >
-          <span class="text-danger" v-if="!founder.lastName && !founder.firstName && !founder.middleName">
-            Не указано имя учредителя
-          </span>
-            <span v-else>
-            {{ founder.lastName }} {{ founder.firstName }} {{ founder.middleName }}
-          </span>
+            <span :class="{'text-danger':isEmptyFounderName(founder)}">
+              {{ getFounderName(founder) }}
+            </span>
           </button>
           <button
             v-else
@@ -36,21 +33,15 @@
             v-tooltip="'Скрыть данные учредителя'"
             class="btn-link cursor-pointer text-primary text-decoration-underline text-left"
           >
-            <span class="text-danger" v-if="!founder.lastName && !founder.firstName && !founder.middleName">
-              Не указано имя учредителя
-            </span>
-            <span v-else>
-              {{ founder.lastName }} {{ founder.firstName }} {{ founder.middleName }}
+            <span :class="{'text-danger':isEmptyFounderName(founder)}">
+              {{ getFounderName(founder) }}
             </span>
           </button>
         </template>
         <template v-else>
-          <span class="text-danger" v-if="!founder.lastName && !founder.firstName && !founder.middleName">
-            Не указано имя учредителя
-          </span>
-          <span v-else>
-            {{ founder.lastName }} {{ founder.firstName }} {{ founder.middleName }}
-          </span>
+            <span :class="{'text-danger':isEmptyFounderName(founder)}">
+              {{ getFounderName(founder) }}
+            </span>
         </template>
       </div>
       <div class="col-span-1 text-gray-400 text-right items-center flex justify-end">
@@ -92,59 +83,166 @@
       </div>
       <template v-if="isEditable">
         <div v-show="showFounderIndex === i" class="col-span-4" :class="{ 'opacity-25': founder.removable }">
-          <div class="mt-2 grid grid-cols-3 gap-2">
-            <div class="col-span-1 text-gray-400 flex items-center">Фамилия *</div>
-            <div class="col-span-2">
-              <yo-input
-                v-model="founder.lastName"
-                placeholder="Фамилия"
-                @input="fioChange(i)"
-                :disabled="founder.removable"
-              />
+          <template v-if="founder.type === FounderType.PERSON.id">
+            <div class="mt-2 grid grid-cols-3 gap-2">
+              <div class="col-span-1 text-gray-400 flex items-center">Фамилия *</div>
+              <div class="col-span-2">
+                <yo-input
+                  v-model="founder.person.lastName"
+                  placeholder="Фамилия"
+                  @input="fioChange(i)"
+                  :disabled="founder.removable"
+                />
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Имя *</div>
+              <div class="col-span-2">
+                <yo-input v-model="founder.person.firstName" placeholder="Имя" :disabled="founder.removable"/>
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Отчество *</div>
+              <div class="col-span-2">
+                <yo-input v-model="founder.person.middleName" placeholder="Отчество" :disabled="founder.removable"/>
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
+              <div class="col-span-2">
+                <inn-input v-model="founder.person.inn" :disabled="founder.removable"/>
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Доля *</div>
+              <div class="col-span-2">
+                <input
+                  v-model="founder.share"
+                  type="number"
+                  step="0.00001"
+                  min="0"
+                  max="100"
+                  placeholder="0.00"
+                  :disabled="founder.removable"
+                >
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Паспорт серия *</div>
+              <div class="col-span-2">
+                <passport-series-input v-model="founder.person.documentSeries" :disabled="founder.removable"/>
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Номер *</div>
+              <div class="col-span-2">
+                <passport-number-input v-model="founder.person.documentNumber" :disabled="founder.removable"/>
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Код подразделения *</div>
+              <div class="col-span-2">
+                <passport-code-input v-model="founder.person.documentCode" :disabled="founder.removable"/>
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Кем выдан *</div>
+              <div class="col-span-2">
+                <yo-input v-model="founder.person.documentIssued" placeholder="Кем выдан"
+                          :disabled="founder.removable"/>
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Дата выдачи *</div>
+              <div class="col-span-2">
+                <yo-date-picker
+                  v-model="founder.person.documentDate"
+                  format="DD.MM.YYYY"
+                  placeholder="дд.мм.гггг"
+                  position="right"
+                  :disabled="founder.removable"
+                />
+              </div>
             </div>
-            <div class="col-span-1 text-gray-400 flex items-center">Имя *</div>
-            <div class="col-span-2">
-              <yo-input v-model="founder.firstName" placeholder="Имя" :disabled="founder.removable"/>
+          </template>
+          <template v-else-if="founder.type === FounderType.FOREIGNER.id">
+            <div class="mt-2 grid grid-cols-3 gap-2">
+              <div class="col-span-1 text-gray-400 flex items-center">Наименование организации *</div>
+              <div class="col-span-2">
+                <yo-input
+                  v-model="founder.company.fullName"
+                  placeholder="Наименование организации"
+                  :disabled="founder.removable"
+                />
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Страна</div>
+              <div class="col-span-2">
+                <yo-input
+                  v-model="founder.company.country"
+                  placeholder="Страна"
+                  :disabled="founder.removable"
+                />
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Адрес</div>
+              <div class="col-span-2">
+                <yo-input
+                  v-model="founder.company.address"
+                  placeholder="Страна"
+                  :disabled="founder.removable"
+                />
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">ОКСМ</div>
+              <div class="col-span-2">
+                <yo-input
+                  v-model="founder.company.oksm"
+                  placeholder="ОКСМ"
+                  :disabled="founder.removable"
+                />
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Регистрационный код</div>
+              <div class="col-span-2">
+                <yo-input
+                  v-model="founder.company.registrationCode"
+                  placeholder="Регистрационный код"
+                  :disabled="founder.removable"
+                />
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Регистрирующий орган</div>
+              <div class="col-span-2">
+                <yo-input
+                  v-model="founder.company.registrationAgency"
+                  placeholder="Регистрирующий орган"
+                  :disabled="founder.removable"
+                />
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Доля *</div>
+              <div class="col-span-2">
+                <input
+                  v-model="founder.share"
+                  type="number"
+                  step="0.00001"
+                  min="0"
+                  max="100"
+                  placeholder="0.00"
+                  :disabled="founder.removable"
+                >
+              </div>
             </div>
-            <div class="col-span-1 text-gray-400 flex items-center">Отчество *</div>
-            <div class="col-span-2">
-              <yo-input v-model="founder.middleName" placeholder="Отчество" :disabled="founder.removable"/>
+          </template>
+          <template v-else>
+            <div class="mt-2 grid grid-cols-3 gap-2">
+              <div class="col-span-1 text-gray-400 flex items-center">Наименование организации *</div>
+              <div class="col-span-2">
+                <yo-input
+                  v-model="founder.company.fullName"
+                  placeholder="Наименование организации"
+                  :disabled="founder.removable"
+                />
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
+              <div class="col-span-2">
+                <inn-input
+                  v-model="founder.company.country"
+                  placeholder="Страна"
+                  :disabled="founder.removable"
+                />
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Доля *</div>
+              <div class="col-span-2">
+                <input
+                  v-model="founder.share"
+                  type="number"
+                  step="0.00001"
+                  min="0"
+                  max="100"
+                  placeholder="0.00"
+                  :disabled="founder.removable"
+                >
+              </div>
             </div>
-            <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
-            <div class="col-span-2">
-              <inn-input v-model="founder.inn" :disabled="founder.removable"/>
-            </div>
-            <div class="col-span-1 text-gray-400 flex items-center">Доля *</div>
-            <div class="col-span-2">
-              <yo-currency-input v-model="founder.share" :valueRange="{min: 0, max: 100}" :disabled="founder.removable"/>
-            </div>
-            <div class="col-span-1 text-gray-400 flex items-center">Паспорт серия *</div>
-            <div class="col-span-2">
-              <passport-series-input v-model="founder.documentSeries" :disabled="founder.removable"/>
-            </div>
-            <div class="col-span-1 text-gray-400 flex items-center">Номер *</div>
-            <div class="col-span-2">
-              <passport-number-input v-model="founder.documentNumber" :disabled="founder.removable"/>
-            </div>
-            <div class="col-span-1 text-gray-400 flex items-center">Код подразделения *</div>
-            <div class="col-span-2">
-              <passport-code-input v-model="founder.documentCode" :disabled="founder.removable"/>
-            </div>
-            <div class="col-span-1 text-gray-400 flex items-center">Кем выдан *</div>
-            <div class="col-span-2">
-              <yo-input v-model="founder.documentIssued" placeholder="Кем выдан" :disabled="founder.removable"/>
-            </div>
-            <div class="col-span-1 text-gray-400 flex items-center">Дата выдачи *</div>
-            <div class="col-span-2">
-              <yo-date-picker
-                v-model="founder.documentDate"
-                format="DD.MM.YYYY"
-                placeholder="дд.мм.гггг"
-                position="right"
-                :disabled="founder.removable"
-              />
-            </div>
-          </div>
+          </template>
         </div>
       </template>
     </div>
@@ -157,6 +255,7 @@ import PassportNumberInput from "@app/components/Passport/PassportNumberInput.vu
 import PassportCodeInput from "@app/components/Passport/PassportCodeInput.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import {fioSplit} from "@app/util/helper";
+import {FounderType} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "FoundersCompanySection",
@@ -172,6 +271,7 @@ export default {
   data() {
     return {
       showFounderIndex: null,
+      FounderType
     };
   },
   methods: {
@@ -180,13 +280,25 @@ export default {
       restoreFounderByIndex: 'deal/restoreFounderByIndex',
       removeFounderByIndex: 'deal/removeFounderByIndex',
     }),
+    isEmptyFounderName(founder) {
+      if (founder.type === FounderType.PERSON.id) {
+        return !founder.person.lastName && !founder.person.firstName && !founder.person.middleName;
+      }
+      return !founder.company.fullName;
+    },
+    getFounderName(founder) {
+      if (founder.type === FounderType.PERSON.id) {
+        return `${founder.person.lastName} ${founder.person.firstName} ${founder.person.middleName}`;
+      }
+      return founder.company.fullName;
+    },
     fioChange(i) {
       let founder = { ...this.deal.company.entity.founders[i] };
-      let fio = fioSplit(founder.lastName);
+      let fio = fioSplit(founder.person.lastName);
       if (!fio) return;
-      founder.lastName = fio.lastName;
-      founder.firstName = fio.firstName;
-      founder.middleName = fio.middleName;
+      founder.person.lastName = fio.lastName;
+      founder.person.firstName = fio.firstName;
+      founder.person.middleName = fio.middleName;
       this.deal.company.entity.founders.splice(i, 1, founder)
     },
     add() {

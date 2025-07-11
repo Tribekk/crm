@@ -4,10 +4,12 @@ namespace App\Models;
 
 use App\Enums\PersonDocumentTypeEnum;
 use App\Models\Casts\Person\CastDocumentType;
+use App\Models\Entity\EntityDirector;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Ramsey\Uuid\Uuid;
 
 /**

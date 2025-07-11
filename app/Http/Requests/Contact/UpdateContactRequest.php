@@ -2,15 +2,12 @@
 
 namespace App\Http\Requests\Contact;
 
-use App\Helper\FormatterHelper;
 use App\Helper\Helper;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Dto\Entity\EntityFounderDto;
-use App\Http\Dto\Person\PersonDto;
 use App\Models\User;
-use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
@@ -99,7 +96,7 @@ class UpdateContactRequest extends CreateContactRequest
         $dto->shortName = $this->entity['short_name'] ?? null;
         $dto->fullName = $this->entity['full_name'] ?? $this->entity['short_name'] ?? null;
         $dto->registrationDate = $this->entity['registration_date'] ?? null;
-        $dto->contactPhone = $this->entity['contact_phone'] ?? null;
+        $dto->contactPhone = Helper::preparePhone($this->entity['contact_phone'] ?? null);
         $dto->contactEmail = $this->entity['contact_email'] ?? null;
         $dto->bankName = $this->entity['bank_name'] ?? null;
         $dto->bankBik = $this->entity['bank_bik'] ?? null;

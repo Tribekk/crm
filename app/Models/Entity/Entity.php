@@ -51,7 +51,10 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $bank_bik                                 БИК банка
  * @property string|null                    $bank_account_number                      Расчетный счет
  * @property string|null                    $bank_correspondent_account               Корреспондентский счет
- * @property AccountingTypeEnum             $accounting_type                          Тип ведения бух. учета
+ * @property string|null                    $oksm                                     Для иностранных компаний: ОКСМ (код страны)
+ * @property string|null                    $country                                  Для иностранных компаний: страна
+ * @property string|null                    $registration_code                        Для иностранных компаний: регистрационный код
+ * @property string|null                    $registration_agency                      Для иностранных компаний: регистратор
  * @property string|null                    $broker_id                                ИД компании в брокере
  *
  * @property-read null|EntityDirector       $director                                 Директор

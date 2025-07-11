@@ -2,6 +2,7 @@
 
 namespace App\Repository\Entity;
 
+use App\Enums\FounderTypeEnum;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Models\Entity\Entity;
 use App\Models\Entity\EntityDirector;
@@ -16,20 +17,30 @@ class EntityDirectorRepository
 
     public function create(EntityDirectorDto $dto, string $entityId): EntityDirector
     {
-        $person = new Person();
-        $person->first_name = $dto->firstName;
-        $person->last_name = $dto->lastName;
-        $person->middle_name = $dto->middleName;
-        $person->inn = $dto->inn;
-        $person->save();
 
         $entityDirector = new EntityDirector();
         $entityDirector->entity_id = $entityId;
-        $entityDirector->person_id = $person->id;
         $entityDirector->position = $dto->position;
         $entityDirector->power_document = $dto->powerDocument;
-        $entityDirector->save();
 
+        if ($dto->type === FounderTypeEnum::PERSON) {
+            $person = new Person();
+            $person->first_name = $dto->person->firstName;
+            $person->last_name = $dto->person->lastName;
+            $person->middle_name = $dto->person->middleName;
+            $person->save();
+            $entityDirector->directorable_type = Person::class;
+            $entityDirector->directorable_id = $person->id;
+        } else {
+            $company = new Entity();
+            $company->full_name = $dto->company->fullName;
+            $company->inn = $dto->company->inn;
+            $company->save();
+            $entityDirector->directorable_type = Entity::class;
+            $entityDirector->directorable_id = $company->id;
+        }
+
+        $entityDirector->save();
         return $entityDirector;
     }
 
@@ -39,11 +50,17 @@ class EntityDirectorRepository
         $entityDirector->power_document = $dto->powerDocument;
         $entityDirector->save();
 
-        $entityDirector->person->first_name = $dto->firstName;
-        $entityDirector->person->last_name = $dto->lastName;
-        $entityDirector->person->middle_name = $dto->middleName;
-        $entityDirector->person->inn = $dto->inn;
-        $entityDirector->person->save();
+        if ($dto->type === FounderTypeEnum::PERSON) {
+            $person = $entityDirector->person();
+            $person->first_name = $dto->person->firstName;
+            $person->last_name = $dto->person->lastName;
+            $person->middle_name = $dto->person->middleName;
+            $person->save();
+        } else {
+            $company = $entityDirector->company();
+            $company->full_name = $dto->company->fullName;
+            $company->inn = $dto->company->inn;
+        }
 
         return $entityDirector;
     }

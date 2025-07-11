@@ -222,7 +222,7 @@ import YoSelect from "@/js/api/components/YoSelect.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
-import InnSearch from "@app/components/InnSearch.vue";
+import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
 import {AgentCategory, PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
 import {fioSplit, isIp} from "@app/util/helper";
 import ApiAgentService from "@/js/api/AgentService";
@@ -308,6 +308,7 @@ export default {
       ]
       this.agent = {...this.agent, name: fio.join(' ')}
     },
+    // TODO: INN UPDATE
     innUpdate(companies) {
       if (companies.length === 0) return;
       this.companies = companies.filter(item => item.source === 'CRM_COMPANY')

@@ -151,7 +151,7 @@ import {
 } from "@app/modules/CRM/Enum/EnumList";
 import ApiListService from "@/js/api/List/ListService";
 import KppInput from "@app/components/KppInput.vue";
-import InnSearch from "@app/components/InnSearch.vue";
+import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
 
 export default {
   name: "DealSection",
@@ -195,6 +195,7 @@ export default {
       deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),
+    // TODO: INN UPDATE
     innUpdate(companies) {
       if (companies.length === 0) return;
       this.companies = companies.filter(item => item.source === 'CRM_COMPANY')

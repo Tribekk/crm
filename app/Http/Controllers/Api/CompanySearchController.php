@@ -26,8 +26,20 @@ class CompanySearchController extends Controller
      */
     public function search(string $inn): JsonResponse
     {
-        $companies = (new CompanySearchService($inn))->search();
-        return ApiResponse::success($companies);
+        return ApiResponse::success((new CompanySearchService($inn))->search());
+    }
+
+    /**
+     *  Метод для поиска компании по ИНН в ЕГРЮЛ
+     *
+     * @param string $inn
+     *
+     * @return JsonResponse
+     * @throws Exception
+     */
+    public function egrul(string $inn): JsonResponse
+    {
+        return ApiResponse::success((new CompanySearchService($inn))->egrulSearch());
     }
 
     /**

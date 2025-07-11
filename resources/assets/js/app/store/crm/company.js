@@ -35,7 +35,6 @@ const getDefaultState = () => {
       inn: null,
       lastName: null,
       middleName: null,
-      share: 0
     },
   }
   data.originalCompany = _.cloneDeep(data.company)

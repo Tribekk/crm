@@ -260,6 +260,7 @@ export default {
       }
       ApiOrganizationService.create(this.organization).then(() => this.$emit('update')).finally(() => this.hide())
     },
+    // TODO: INN UPDATE
     async searchCompany(inn) {
       this.companies = [];
       this.clearCompany();

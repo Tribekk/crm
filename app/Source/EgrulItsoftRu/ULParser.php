@@ -30,13 +30,6 @@ class ULParser extends AbstractParser
         $dto->directors = ULDirectorsParser::parse($this->content);
         $dto->founders = ULFoundersParser::parse($this->content);
 
-        // TODO: надо таких найти мне для отладки
-        if ($dto->directors->count() > 1) {
-            TelegramSource::send(
-                env('ADMIN_TG_ID', 223288214),
-                "Вот тут много директоров: {$dto->inn}"
-            );
-        }
         return $dto;
     }
 

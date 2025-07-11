@@ -73,17 +73,58 @@ export default {
       fillDeal: 'deal/fillDeal',
     }),
     centrifuge() {
-      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
+      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`;
+
+      // Счетчик неудачных попыток
+      let failedAttempts = 0;
+      const MAX_RECONNECT_ATTEMPTS = 3; // Максимальное количество попыток
+
+      // Конфигурация Centrifuge с обработкой ошибок
       const centrifuge = new Centrifuge(endpoint, {
-        token: this.deal.tokenPublic
+        token: this.deal.tokenPublic,
+        maxReconnectDelay: 10000,
+        minReconnectDelay: 1000,
+        reconnectAttempts: 3,
       })
+
       const privateChannel = centrifuge.newSubscription(`fkc:deal-${this.dealId}`, {
         token: this.deal.tokenPrivate
       })
+
       privateChannel.subscribe()
       privateChannel.on('publication', ({data}) => {
         this.$store.dispatch('broadcastProcess', data);
       });
+
+      centrifuge.on('connecting', (ctx) => {
+        console.log(`[centrifugo by deal] попытка подключения (${failedAttempts + 1}/${MAX_RECONNECT_ATTEMPTS})`);
+      });
+
+      centrifuge.on('connected', (ctx) => {
+        console.log('[centrifugo by deal] успешное подключение');
+        failedAttempts = 0;
+      });
+
+      centrifuge.on('disconnected', (ctx) => {
+        console.log(`[centrifugo by deal] отключено (${ctx.code}, ${ctx.reason})`);
+      });
+
+      centrifuge.on('error', (err) => {
+        console.error('[centrifugo by deal] ошибка:', err);
+        failedAttempts++;
+
+        // Если превышен лимит попыток - отключаемся
+        if (failedAttempts >= MAX_RECONNECT_ATTEMPTS) {
+          console.error(`[centrifugo by deal] достигнут лимит попыток (${MAX_RECONNECT_ATTEMPTS}). Отключаемся.`);
+          centrifuge.disconnect();
+        }
+      });
+
+      // Обработчик ошибок подписки
+      privateChannel.on('error', (err) => {
+        console.error('[centrifugo by deal] ошибка канала:', err);
+      });
+
       centrifuge.connect();
     },
     init() {
@@ -119,6 +160,7 @@ export default {
       this.selectCompany(companies[0])
       this.$loader.hide()
     },
+    // TODO: INN UPDATE
     selectCompany(company) {
       const dealCompany = {
         ...this.deal.company,

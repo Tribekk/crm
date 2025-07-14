@@ -41,7 +41,7 @@ class EntityFounderRepository
             $person->last_name = $dto->person->lastName;
             $person->middle_name = $dto->person->middleName;
             $person->inn = $dto->person->inn;
-            $person->document_type = $dto->person->documentType;
+            $person->document_type = $dto->person->documentType ?? PersonDocumentTypeEnum::PASSPORT;
             $person->document_series = $dto->person->documentSeries;
             $person->document_number = $dto->person->documentNumber;
             $person->document_date = $dto->person->documentDate;

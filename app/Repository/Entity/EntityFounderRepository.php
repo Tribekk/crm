@@ -14,7 +14,9 @@ class EntityFounderRepository
     public function updateOrCreate(Entity $entity, EntityFounderDto $dto): EntityFounder|null
     {
         /** @var EntityFounder $founder */
-        $founder = $entity->founders->first(function (EntityFounder $entityFounder) use ($dto) {
+        $founder = $entity->founders->filter(function (EntityFounder $entityFounder) use ($dto) {
+            return $entityFounder->type === $dto->type;
+        })->first(function (EntityFounder $entityFounder) use ($dto) {
             return ($entityFounder->person() && $entityFounder->person()->inn === $dto->person->inn)
                 || ($entityFounder->company() && $entityFounder->company()->inn === $dto->company->inn);
         });

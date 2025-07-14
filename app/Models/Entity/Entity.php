@@ -2,13 +2,9 @@
 
 namespace App\Models\Entity;
 
-use App\Enums\AccountingTypeEnum;
-use App\Enums\TaxationSystemEnum;
 use App\Helper\Helper;
-use App\Models\Base\Address;
-use App\Models\Casts\Common\CastAddress;
+use App\Models\Address;
 use App\Models\Casts\Person\CastAccountingType;
-use App\Models\Casts\Person\CastTaxationSystem;
 use App\Models\Contact;
 use App\Models\User;
 use Database\Factories\EntityFactory;
@@ -56,9 +52,11 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $registration_code                        Для иностранных компаний: регистрационный код
  * @property string|null                    $registration_agency                      Для иностранных компаний: регистратор
  * @property string|null                    $broker_id                                ИД компании в брокере
+ * @property string|null                    $address_id                               ИД адреса
  *
  * @property-read null|EntityDirector       $director                                 Директор
  * @property-read null|EntityAccountant     $accountant                               Главный бухгалтер
+ * @property-read null|Address              $addressData                              Данные адреса
  * @property-read Collection<EntityFounder> $founders                                 Учредители (включая тех, что были удалены)
  * @property-read Collection<EntityFounder> $actualFounders                           Учредители
  */
@@ -102,6 +100,11 @@ class Entity extends Model
             ->where(function (Builder $query) {
                 $query->whereNull('is_deleted')->orWhere('is_deleted', false);
             });
+    }
+
+    public function addressData(): HasOne
+    {
+        return $this->hasOne(Address::class, 'id', 'address_id');
     }
 
     /**

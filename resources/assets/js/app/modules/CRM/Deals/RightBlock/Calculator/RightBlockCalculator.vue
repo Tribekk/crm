@@ -95,6 +95,7 @@
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
+import { mapGetters } from 'vuex';
 
 
 export default {
@@ -125,6 +126,7 @@ export default {
       procurementTypes: [
         { value: '44-ФЗ', label: '44-ФЗ' },
         { value: '223-ФЗ', label: '223-ФЗ' },
+        { value: '615пп/185фз', label: '615пп/185фз' },
         { value: 'Коммерческие', label: 'Коммерческие' },
       ],
       guaranteeTypes: [
@@ -157,6 +159,9 @@ export default {
     };
   },
   computed: {
+    ...mapGetters({
+      deal: 'deal/deal',
+    }),
     days() {
       if (!this.form.dateFrom || !this.form.dateTo) return 0;
       const from = new Date(this.form.dateFrom);
@@ -164,6 +169,16 @@ export default {
       const diff = to - from;
       return diff > 0 ? Math.ceil(diff / (1000 * 60 * 60 * 24)) : 0;
     },
+  },
+  mounted() {
+  const { deal } = this;
+
+    this.form.guaranteeAmount = deal.execSum ?? '';
+    this.form.procurementNumber = deal.purchaseNumber ?? '';
+    this.form.procurementType = deal.productType ?? null;
+    this.form.guaranteeType = deal.productPurpose ?? null;
+    this.form.customer = deal.beneficiary?.fullName ?? null;
+    this.form.dateTo = deal.warrantyEndDate ?? null;
   },
   methods: {
     clearForm() {

@@ -110,15 +110,6 @@
               v-model="agent.contact_phone"
             />
           </div>
-          <div class="col-span-1 text-gray-400">Сайт</div>
-          <div class="col-span-2">
-            <input
-              v-model="agent.contact_site"
-              autocomplete="off"
-              class="form-control"
-              type="text"
-            >
-          </div>
           <template v-if="isOrg">
             <div class="col-span-3 text-gray-400 my-2 font-bold">Организация агента</div>
             <div class="col-span-1 text-gray-400">ИНН</div>

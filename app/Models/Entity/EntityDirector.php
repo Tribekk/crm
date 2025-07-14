@@ -63,4 +63,15 @@ class EntityDirector extends Model
         $company = $this->directorable instanceof Entity ? $this->directorable : null;
         return $company;
     }
+
+    /**
+     * @return string
+     */
+    public function getFullName(): string
+    {
+        if ($this->isPerson()) {
+            return $this->person()->getFullNameAttribute();
+        }
+        return $this->company()->full_name;
+    }
 }

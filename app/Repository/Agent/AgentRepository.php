@@ -84,8 +84,6 @@ class AgentRepository extends BaseAbstract
         $agent->birth_date = $dto->birth_date ?? $agent->birth_date;
         $agent->contact_email = $dto->contact_email ?? $agent->contact_email;
         $agent->contact_phone = $dto->contact_phone ?? $agent->contact_phone;
-        $agent->contact_site = $dto->contact_site ?? $agent->contact_site;
-        // $agent->entity_id = $dto->entity_id ?? $agent->entity_id;
         $agent->save();
         return $agent;
     }

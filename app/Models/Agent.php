@@ -28,7 +28,6 @@ use Illuminate\Support\Collection;
  * @property PlatformEnum      $platform                              Источник
  * @property ?string           $contact_phone                         Телефон
  * @property ?string           $contact_email                         Email
- * @property ?string           $contact_site                          Сайт
  *
  * @property-read Collection<Entity>  $entities             Организации агента
  * @property-read Collection<CrmDeal> $deals                Сделки

@@ -29,7 +29,6 @@ use Illuminate\Validation\Rule;
  * @property-read   string|null $birth_date
  * @property-read   string|null $contact_email
  * @property-read   string|null $contact_phone
- * @property-read   string|null $contact_site
  * @property-read   array       $entity
  * @property-read   array|null  $contacts
  * @property-read   array|null  $managers
@@ -51,7 +50,6 @@ class CreateAgentRequest extends FormRequest
             'birth_date' => ['nullable', 'string'],
             'contact_email' => ['nullable', 'string'],
             'contact_phone' => ['nullable', 'string'],
-            'contact_site' => ['nullable', 'string'],
             'type' => ['required', 'string', Rule::in(PartnerTypeEnum::plain())],
             'platform' => ['nullable', 'string', Rule::in(PlatformEnum::plain())],
             'category' => ['nullable', 'string', Rule::in(AgentCategoryEnum::plain())],
@@ -90,7 +88,6 @@ class CreateAgentRequest extends FormRequest
         $dto->middle_name = $this->middle_name;
         $dto->contact_email = $this->contact_email;
         $dto->contact_phone = $this->contact_phone;
-        $dto->contact_site = $this->contact_site;
         $dto->birth_date = $this->birth_date;
         $dto->managers = collect($this->managers ?? [])->map(fn($manager) => $manager['id'])->toArray();
         $dto->entities = collect($this->entities ?? [])->map(fn($entity) => $this->toEntityDto($entity))->toArray();

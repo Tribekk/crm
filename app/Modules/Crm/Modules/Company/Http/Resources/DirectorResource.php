@@ -21,8 +21,8 @@ class DirectorResource extends JsonResource
             'position' => $this->director->position ?? null,
             'powerDocument' => $this->director->power_document ?? null,
             'type' => $this->director->type(),
-            'person' => $this->director->person,
-            'company' => $this->director->company,
+            'person' => $this->director->person(),
+            'company' => $this->director->company(),
         ];
     }
 }

@@ -282,20 +282,23 @@ class CreateDealRequest extends FormRequest
         return $contacts;
     }
 
-    private function toCustomer(): EntityDto
+    private function toCustomer(): ?EntityDto
     {
+        if (empty($this->customer)) {
+            return null;
+        }
         $dto = new EntityDto();
-        $dto->id = $this->customer['id'];
-        $dto->fullName = $this->customer['fullName'];
-        $dto->inn = $this->customer['inn'];
-        $dto->kpp = $this->customer['kpp'];
-        $dto->ogrn = $this->customer['ogrn'];
-        $dto->contactEmail = $this->customer['contactEmail'];
-        $dto->contactPhone = $this->customer['contactPhone'];
-        $dto->bankBik = $this->customer['bankBik'];
-        $dto->bankName = $this->customer['bankName'];
-        $dto->bankAccountNumber = $this->customer['bankAccountNumber'];
-        $dto->bankCorrespondentAccount = $this->customer['bankCorrespondentAccount'];
+        $dto->id = $this->customer['id'] ?? null;
+        $dto->fullName = $this->customer['fullName'] ?? null;
+        $dto->inn = $this->customer['inn'] ?? null;
+        $dto->kpp = $this->customer['kpp'] ?? null;
+        $dto->ogrn = $this->customer['ogrn'] ?? null;
+        $dto->contactEmail = $this->customer['contactEmail'] ?? null;
+        $dto->contactPhone = $this->customer['contactPhone'] ?? null;
+        $dto->bankBik = $this->customer['bankBik'] ?? null;
+        $dto->bankName = $this->customer['bankName'] ?? null;
+        $dto->bankAccountNumber = $this->customer['bankAccountNumber'] ?? null;
+        $dto->bankCorrespondentAccount = $this->customer['bankCorrespondentAccount'] ?? null;
         $dto->director = $this->customer['director']
             ? (new Hydrator())->create(EntityDirectorDto::class, $this->customer['director'])
             : null;

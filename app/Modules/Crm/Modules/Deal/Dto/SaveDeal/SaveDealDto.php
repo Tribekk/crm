@@ -48,7 +48,7 @@ class SaveDealDto implements Arrayable
     public ?DealUser $manager = null;
     public ?Department $department = null;
     public CommissionDto|null $commission = null;
-    public EntityDto $customer;
+    public EntityDto|null $customer;
     public EntityDto|null $beneficiary;
     public CompanyDto|null $company = null;
     public string|null $accountingComment = null;

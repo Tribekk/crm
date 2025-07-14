@@ -51,7 +51,7 @@ class EntityRepository extends BaseAbstract
         $entity->contact_phone = $dto->contactPhone ?? $entity->contact_phone;
         $entity->save();
 
-        if ($dto->director) {
+        if ($entity->isUL() && $dto->director) {
             (new EntityDirectorRepository())
                 ->updateOrCreate($entity, $dto->director);
         }

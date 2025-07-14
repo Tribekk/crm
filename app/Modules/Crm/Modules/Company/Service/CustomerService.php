@@ -30,7 +30,7 @@ readonly class CustomerService
         $entity->bank_correspondent_account = $dto->bankCorrespondentAccount;
         $entity->save();
 
-        if ($dto->director) {
+        if ($entity->isUL() && $dto->director) {
             (new EntityDirectorRepository())
                 ->updateOrCreate($entity, $dto->director);
         }

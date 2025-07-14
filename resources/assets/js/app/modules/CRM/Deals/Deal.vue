@@ -147,52 +147,6 @@ export default {
       deal.manager =  { id: this.userId };
       deal.department =  { id: this.departmentId };
       this.fillDeal(deal)
-      this.search();
-    },
-    async search() {
-      if (!this.deal.company.inn) {
-        return;
-      }
-      this.$loader.show()
-      const response = await this.$server.get('/company/search/' + this.deal.company.inn);
-      const companies = response.data.data
-      if (companies.length === 0) return;
-      this.selectCompany(companies[0])
-      this.$loader.hide()
-    },
-    // TODO: INN UPDATE
-    selectCompany(company) {
-      const dealCompany = {
-        ...this.deal.company,
-        inn: company.inn,
-        ogrn: company.ogrn,
-        entity: {
-          ...this.deal.company.entity,
-          inn: company.inn,
-          ogrn: company.ogrn,
-          kpp: company.kpp,
-          shortName: company.shortName,
-          fullName: company.fullName,
-          address: company.address ?? null,
-          registrationDate: company.registrationDate,
-          director: {
-            ...this.deal.company.entity.director,
-            firstName: company.director.firstName ?? null,
-            lastName: company.director.lastName ?? null,
-            middleName: company.director.middleName ?? null,
-            position: company.director.position ?? null,
-            powerDocument: company.director.powerDocument ?? 'Устав',
-          },
-          founders: company.founders
-        },
-      }
-      this.fillDeal({
-        ...this.deal,
-        company: dealCompany,
-        clientType: company.source === CompanySourceType.BROKER.id
-          ? DealClientType.NEW_CLIENT.id
-          : (company.hasPaidDeal ? DealClientType.PAYMENT_PERFORMED.id : DealClientType.RETURNED_CLIENT.id)
-      })
     },
   },
   beforeDestroy() {

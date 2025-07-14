@@ -4,6 +4,7 @@
       v-model="deal.company.entity.inn"
       @input="companyOnChange"
       :disabled="!isEditable"
+      :auto-load="isNewDeal"
     />
     <div class="p-4 mt-2 grid grid-cols-3 gap-2 items-start">
       <div class="col-span-1 text-gray-400 flex items-center">Наименование компании *</div>
@@ -242,6 +243,16 @@ export default {
           ? (this.agents[0]?.id ?? null)
           : null;
     },
+  },
+  watch: {
+    'deal.company.inn': {
+      immediate: true,
+      async handler(inn) {
+        if (!this.isNewDeal) return
+        console.log('ИНН')
+        console.log(this.deal.company.inn)
+      }
+    }
   },
 }
 </script>

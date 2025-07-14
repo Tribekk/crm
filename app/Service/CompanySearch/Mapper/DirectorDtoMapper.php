@@ -40,9 +40,9 @@ class DirectorDtoMapper
         $dto = new DirectorDto();
         if ($director->type === FounderTypeEnum::PERSON) {
             $dto->person = new DirectorPersonDto();
-            $dto->person->firstName = $director->person()->firstName ?? null;
-            $dto->person->lastName = $director->person()->lastName ?? null;
-            $dto->person->middleName = $director->person()->middleName ?? null;
+            $dto->person->firstName = $director->person->firstName ?? null;
+            $dto->person->lastName = $director->person->lastName ?? null;
+            $dto->person->middleName = $director->person->middleName ?? null;
             $dto->position = $director->person->position ?? null;
         } else {
             $dto->type = FounderTypeEnum::COMPANY;

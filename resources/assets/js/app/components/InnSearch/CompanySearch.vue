@@ -50,6 +50,10 @@ export default {
       type: String|null,
       required: true,
     },
+    autoLoad: {
+      type: Boolean,
+      default: false,
+    },
     disabled: {
       type: Boolean,
       default: false,
@@ -125,6 +129,9 @@ export default {
   watch: {
     value() {
       this.inn = this.value;
+      if (this.autoLoad) {
+        this.onInput()
+      }
     },
   }
 }

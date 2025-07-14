@@ -23,21 +23,21 @@ class FounderDtoMapper
         $dto->share = $founder->share ?? 0.0;
         if ($founder->type() === FounderTypeEnum::PERSON) {
             $dto->person = new FounderPersonDto();
-            $dto->person->inn = $founder->person->inn;
-            $dto->person->firstName = $founder->person->first_name;
-            $dto->person->lastName = $founder->person->last_name;
-            $dto->person->middleName = $founder->person->middle_name;
-            $dto->person->documentType = $founder->person->document_type->value;
-            $dto->person->documentSeries = $founder->person->document_series;
-            $dto->person->documentNumber = $founder->person->document_number;
-            $dto->person->documentCode = $founder->person->document_code;
-            $dto->person->documentDate = Helper::prepareDate($founder->person->document_date);
-            $dto->person->documentIssued = $founder->person->document_issued;
+            $dto->person->inn = $founder->person()->inn;
+            $dto->person->firstName = $founder->person()->first_name;
+            $dto->person->lastName = $founder->person()->last_name;
+            $dto->person->middleName = $founder->person()->middle_name;
+            $dto->person->documentType = $founder->person()->document_type->value;
+            $dto->person->documentSeries = $founder->person()->document_series;
+            $dto->person->documentNumber = $founder->person()->document_number;
+            $dto->person->documentCode = $founder->person()->document_code;
+            $dto->person->documentDate = Helper::prepareDate($founder->person()->document_date);
+            $dto->person->documentIssued = $founder->person()->document_issued;
         } else {
             $dto->type = FounderTypeEnum::COMPANY;
             $dto->company = new FounderCompanyDto();
-            $dto->company->inn = $founder->company->inn;
-            $dto->company->fullName = $founder->company->full_name;
+            $dto->company->inn = $founder->company()->inn;
+            $dto->company->fullName = $founder->company()->full_name;
         }
         return $dto;
     }

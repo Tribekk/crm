@@ -114,18 +114,14 @@
           :disabled="!isEditable"
         />
       </div>
+    </div>
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
         Заказчик
       </div>
-      <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
-      <div class="col-span-2">
-        <inn-search
-          ref="innSearch"
-          v-model="deal.beneficiary.inn"
-          @update="innUpdate"
-          :disabled="!isEditable"
-        />
-      </div>
+    </div>
+    <company-search v-model="deal.beneficiary.inn" @input="companyOnChange" />
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400 flex items-center">ОГРН *</div>
       <div class="col-span-2">
         <ogrn-input v-model="deal.beneficiary.ogrn" :disabled="!isEditable"/>
@@ -151,12 +147,12 @@ import {
 } from "@app/modules/CRM/Enum/EnumList";
 import ApiListService from "@/js/api/List/ListService";
 import KppInput from "@app/components/KppInput.vue";
-import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
+import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
 
 export default {
   name: "DealSection",
   components: {
-    InnSearch,
+    CompanySearch,
     KppInput,
     YoDatePicker,
     YoSelect,
@@ -195,36 +191,14 @@ export default {
       deleteDeal: 'deal/deleteDeal',
       toggleRemovableAgent: 'deal/toggleRemovableAgent',
     }),
-    // TODO: INN UPDATE
-    innUpdate(companies) {
-      if (companies.length === 0) return;
-      this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
-      if (this.companies.length === 0) {
-        this.companies = companies;
-      }
-      const company = this.companies.find(item => item.source === 'CRM_COMPANY');
-      if (company) {
-        this.sourceCompanyId = company.id;
-      } else {
-        this.sourceCompanyId = this.companies[0].id;
-      }
-      this.selectCompany();
-    },
-    selectCompany() {
-      const company = this.companies.find(c => c.id === this.sourceCompanyId);
-      const beneficiary = {
-        ...this.deal.beneficiary,
-        inn: company.inn,
-        ogrn: company.ogrn,
-        kpp: company.kpp,
-        shortName: company.shortName,
-        fullName: company.fullName,
-        address: company.address ?? null,
-        registrationDate: company.registrationDate,
-      }
+    companyOnChange(value) {
       this.fillDeal({
         ...this.deal,
-        beneficiary: beneficiary
+        beneficiary: {
+          ...this.deal.beneficiary,
+          ...value,
+          id: this.deal.beneficiary.id,
+        }
       })
     },
     loadLists() {

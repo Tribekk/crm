@@ -115,10 +115,7 @@
           <div class="p-4 mt-2 grid grid-cols-3 gap-2">
             <div class="col-span-3 text-gray-400 my-2 font-bold">Организация агента</div>
           </div>
-          <company-search
-            v-model="entity.inn"
-            @input="companyOnChange"
-          />
+          <company-search v-model="entity.inn" @input="companyOnChange"/>
           <div class="p-4 mt-2 grid grid-cols-3 gap-2">
             <div class="col-span-1 text-gray-400">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
             <div class="col-span-2">
@@ -213,7 +210,6 @@ import YoSelect from "@/js/api/components/YoSelect.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import UserMultiSelect from "@/js/api/components/UserMultiSelect.vue";
-import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
 import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
 import {AgentCategory, PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
 import {fioSplit, isIp} from "@app/util/helper";
@@ -223,7 +219,8 @@ export default {
   name: "CreateAgentModal",
   components: {
     CompanySearch,
-    InnSearch, UserMultiSelect, YoDatePicker,
+    UserMultiSelect,
+    YoDatePicker,
     Modal,
     YoSelect
   },

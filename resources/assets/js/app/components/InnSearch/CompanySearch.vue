@@ -1,12 +1,12 @@
 <template>
   <div>
     <div class="px-4 pt-4 grid grid-cols-3 gap-2 items-start">
-      <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
-      <div class="col-span-2">
-        <inn-input v-model="inn" @input="onInput" :disabled="disabled"/>
+      <div v-if="label" class="col-span-1 text-gray-400 flex items-center">{{ label }} *</div>
+      <div :class="{'col-span-2':label,'col-span-3':!label}">
+        <inn-input v-model="inn" @input="onInput" :disabled="disabled" :placeholder="placeholder"/>
       </div>
       <div class="col-span-3 text-right mb-2">
-        <button v-if="company || inn" @click="refresh" class="btn btn-sm btn-link p-0">
+        <button v-if="(!!company && !!company.inn) || inn" @click="refresh" class="btn btn-sm btn-link p-0">
           обновить из ЕГРЮЛ
         </button>
       </div>
@@ -57,6 +57,14 @@ export default {
     disabled: {
       type: Boolean,
       default: false,
+    },
+    label: {
+      type: [String, null],
+      default: 'ИНН'
+    },
+    placeholder: {
+      type: [String, null],
+      default: null
     },
   },
   mounted() {
@@ -129,6 +137,7 @@ export default {
   watch: {
     value() {
       this.inn = this.value;
+      debugger
       if (this.autoLoad) {
         this.onInput()
       }

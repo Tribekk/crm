@@ -2,7 +2,6 @@
 
 namespace App\Repository\Entity;
 
-use App\Enums\Document\DocumentTypeEnum;
 use App\Enums\FounderTypeEnum;
 use App\Enums\PersonDocumentTypeEnum;
 use App\Http\Dto\Entity\EntityFounderDto;
@@ -16,10 +15,8 @@ class EntityFounderRepository
     {
         /** @var EntityFounder $founder */
         $founder = $entity->founders->first(function (EntityFounder $entityFounder) use ($dto) {
-            return ($entityFounder->type === FounderTypeEnum::PERSON
-                && $entityFounder->person()->inn === $dto->person->inn)
-                || ($entityFounder->type !== FounderTypeEnum::PERSON
-                    && $entityFounder->company()->inn === $dto->company->inn);
+            return ($entityFounder->person() && $entityFounder->person()->inn === $dto->person->inn)
+                || ($entityFounder->company() && $entityFounder->company()->inn === $dto->company->inn);
         });
         return $founder ? $this->update($founder, $dto) : $this->create($dto, $entity->id);
     }

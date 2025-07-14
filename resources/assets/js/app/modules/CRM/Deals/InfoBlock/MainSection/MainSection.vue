@@ -244,16 +244,6 @@ export default {
           : null;
     },
   },
-  watch: {
-    'deal.company.inn': {
-      immediate: true,
-      async handler(inn) {
-        if (!this.isNewDeal) return
-        console.log('ИНН')
-        console.log(this.deal.company.inn)
-      }
-    }
-  },
 }
 </script>
 <style lang="scss" scoped>

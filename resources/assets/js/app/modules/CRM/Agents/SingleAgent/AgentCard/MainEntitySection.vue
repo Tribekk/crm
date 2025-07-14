@@ -111,12 +111,6 @@ export default {
       required: true
     },
   },
-  data() {
-    return {
-      companies: [],
-      sourceCompanyId: null,
-    };
-  },
   computed: {
     isIP() {
       return isIp(this.value.inn)

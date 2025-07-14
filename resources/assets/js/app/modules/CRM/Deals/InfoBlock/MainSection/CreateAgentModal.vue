@@ -251,7 +251,7 @@ export default {
       )
     },
   },
-  async created() {
+  created() {
     this.loadAgents()
   },
   data() {
@@ -262,8 +262,6 @@ export default {
     });
     platformType.push({id: null, title: 'Не задано'})
     return {
-      companies: [],
-      sourceCompanyId: null,
       agents: [],
       agent: {
         type: PartnerType.FL.id,

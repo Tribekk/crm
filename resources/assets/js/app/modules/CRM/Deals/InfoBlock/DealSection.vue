@@ -179,8 +179,6 @@ export default {
     return {
       dealProductPurpose: [],
       DealProductType,
-      companies: [],
-      sourceCompanyId: null,
     }
   },
   methods: {

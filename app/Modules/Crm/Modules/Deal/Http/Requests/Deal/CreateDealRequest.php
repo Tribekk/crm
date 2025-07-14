@@ -311,11 +311,11 @@ class CreateDealRequest extends FormRequest
             return null;
         }
         $dto = new EntityDto();
-        $dto->id = $this->beneficiary['id'];
-        $dto->fullName = $this->beneficiary['fullName'];
-        $dto->inn = $this->beneficiary['inn'];
-        $dto->kpp = $this->beneficiary['kpp'];
-        $dto->ogrn = $this->beneficiary['ogrn'];
+        $dto->id = $this->beneficiary['id'] ?? null;
+        $dto->fullName = $this->beneficiary['fullName'] ?? null;
+        $dto->inn = $this->beneficiary['inn'] ?? null;
+        $dto->kpp = $this->beneficiary['kpp'] ?? null;
+        $dto->ogrn = $this->beneficiary['ogrn'] ?? null;
         return $dto;
     }
 

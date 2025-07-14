@@ -35,26 +35,13 @@
           />
         </div>
       </template>
+    </div>
       <template v-if="deal.customerType === crmDealCustomerTypeEnum.ENTITY.id">
-        <div class="col-span-1 text-gray-400 flex items-center">ИНН</div>
-        <div class="col-span-2 mt-2">
-          <inn-input v-model="deal.customer.inn" @change="searchCompany(deal.customer.inn)" :disabled="!isEditable"/>
-        </div>
-        <template v-if="!!deal.customer.inn">
+        <company-search v-model="deal.customer.inn" @input="companyOnChange" />
+        <div v-if="!!deal.customer.inn" class="p-4 mt-2 grid grid-cols-3 gap-2">
           <div class="col-span-1 text-gray-400 flex items-center">Наименование</div>
           <div class="col-span-2 relative">
-            <yo-select
-              v-if="companies.length > 1"
-              v-model="deal.customer.id"
-              :list="companies"
-              class="col-span-2"
-              option-key="title"
-              value-key="id"
-              @change="selectCompanyChange"
-              :disabled="!isEditable"
-            />
             <yo-input
-              v-else
               v-model="deal.customer.fullName"
               :disabled="!isEditable"
             />
@@ -126,7 +113,7 @@
           <div class="col-span-1 text-gray-400 flex items-center">Фамилия</div>
           <div class="col-span-2">
             <yo-input
-              v-model="deal.customer.director.lastName"
+              v-model="deal.customer.director.person.lastName"
               placeholder="Фамилия"
               :disabled="!isEditable"
             />
@@ -134,7 +121,7 @@
           <div class="col-span-1 text-gray-400 flex items-center">Имя</div>
           <div class="col-span-2">
             <yo-input
-              v-model="deal.customer.director.firstName"
+              v-model="deal.customer.director.person.firstName"
               placeholder="Имя"
               :disabled="!isEditable"
             />
@@ -142,7 +129,7 @@
           <div class="col-span-1 text-gray-400 flex items-center">Отчество</div>
           <div class="col-span-2">
             <yo-input
-              v-model="deal.customer.director.middleName"
+              v-model="deal.customer.director.person.middleName"
               placeholder="Отчество"
               :disabled="!isEditable"
             />
@@ -163,7 +150,7 @@
               :disabled="!isEditable"
             />
           </div>
-        </template>
+        </div>
       </template>
       <div v-if="!!(deal.customer?.id ?? null)" class="col-span-3 text-gray-400 mt-2">
         <div class="alert alert-secondary">
@@ -175,6 +162,7 @@
                                                                         class="mr-1">{{ deal.customer.kpp }}</b>
         </div>
       </div>
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-3">
         <textarea
           v-model="deal.accountingComment"
@@ -268,7 +256,7 @@
 </template>
 <script>
 
-import {mapGetters} from "vuex";
+import {mapGetters, mapMutations} from "vuex";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
 import CrmDocumentService from "@/js/api/CRM/CrmDocumentService";
@@ -281,10 +269,12 @@ import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import KppInput from "@app/components/KppInput.vue";
 import ApiAgentService from "@/js/api/AgentService";
 import ApiListService from "@/js/api/List/ListService";
+import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
 
 export default {
   name: "AccountingDocumentsSection",
   components: {
+    CompanySearch,
     KppInput,
     YoFile,
     YoSelect
@@ -327,6 +317,9 @@ export default {
     }
   },
   methods: {
+    ...mapMutations({
+      fillDeal: 'deal/fillDeal',
+    }),
     isIp,
     dateFormat,
     async loadOrganizations() {
@@ -366,51 +359,15 @@ export default {
     selectDocumentPackage() {
 
     },
-    // TODO: INN UPDATE
-    async searchCompany(inn) {
-      this.companies = [];
-      this.clearCompany();
-      if (!inn) {
-        return
-      }
-      this.$loader.show()
-      this.companies = await BrokerCompanyService.find(inn);
-      this.$loader.hide()
-      if (this.companies.length === 0) {
-        return
-      }
-      this.setOrganization(this.companies[0]);
-    },
-    setOrganization(company) {
-      this.deal.customer = {
-        ...this.deal.customer,
-        brokerId: company.id,
-        title: company.short_name ?? company.full_name,
-        ogrn: company.ogrn,
-        kpp: company.kpp,
-        fullName: company.full_name ?? company.short_name,
-        shortName: company.short_name ?? company.full_name,
-        address: company.address ?? null,
-        director: {}
-      }
-      this.searchDirector();
-    },
-    async searchDirector() {
-      if (!this.deal.customer.brokerId) return
-      this.$loader.show()
-      const directors = await BrokerCompanyService.directors(this.deal.customer.brokerId);
-      this.deal.customer = {
-        ...this.deal.customer,
-        director: {
-          firstName: directors[0]?.person?.first_name ?? null,
-          lastName: directors[0]?.person?.last_name ?? null,
-          middleName: directors[0]?.person?.middle_name ?? null,
-          inn: directors[0]?.person?.inn ?? null,
-          position: directors[0]?.position ?? null,
-          powerDocument: 'Устав',
-        },
-      }
-      this.$loader.hide()
+    companyOnChange(value) {
+      this.fillDeal({
+        ...this.deal,
+        customer: {
+          ...this.deal.customer,
+          ...value,
+          id: this.deal.customer.id
+        }
+      })
     },
     loadBankByBik() {
       this.deal.customer = {

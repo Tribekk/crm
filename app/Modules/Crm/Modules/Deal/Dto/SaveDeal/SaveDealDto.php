@@ -4,6 +4,7 @@ namespace App\Modules\Crm\Modules\Deal\Dto\SaveDeal;
 
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
+use App\Http\Dto\Entity\EntityDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use App\Modules\Crm\Modules\Company\Dto\SaveBeneficiaryDto;
 use App\Modules\Crm\Modules\Company\Dto\SaveCustomerDto;
@@ -47,52 +48,12 @@ class SaveDealDto implements Arrayable
     public ?DealUser $manager = null;
     public ?Department $department = null;
     public CommissionDto|null $commission = null;
-    public Entity $customer;
-    public Entity $beneficiary;
+    public EntityDto $customer;
+    public EntityDto|null $beneficiary;
     public CompanyDto|null $company = null;
     public string|null $accountingComment = null;
     public string|null $accountingPackage = null;
 
     /** @var Collection<ContactDto> */
     public Collection $contacts;
-
-    public function toSaveCustomerDto(): SaveCustomerDto|null
-    {
-        if (empty($this->customer)) {
-            return null;
-        }
-        $dto = new SaveCustomerDto();
-        $dto->entityId = $this->customer->id;
-        $dto->fullName = $this->customer->fullName;
-        $dto->inn = $this->customer->inn;
-        $dto->kpp = $this->customer->kpp;
-        $dto->ogrn = $this->customer->ogrn;
-        $dto->contactEmail = $this->customer->contactEmail;
-        $dto->contactPhone = $this->customer->contactPhone;
-        $dto->bankBik = $this->customer->bankBik;
-        $dto->bankName = $this->customer->bankName;
-        $dto->bankAccountNumber = $this->customer->bankAccountNumber;
-        $dto->bankCorrespondentAccount = $this->customer->bankCorrespondentAccount;
-        $dto->director = new EntityDirectorDto();
-        $dto->director->firstName = $this->customer->director->firstName;
-        $dto->director->lastName = $this->customer->director->lastName;
-        $dto->director->middleName = $this->customer->director->middleName;
-        $dto->director->position = $this->customer->director->position;
-        $dto->director->powerDocument = $this->customer->director->powerDocument;
-        return $dto;
-    }
-
-    public function toSaveBeneficiaryDto(): SaveBeneficiaryDto|null
-    {
-        if (empty($this->beneficiary)) {
-            return null;
-        }
-        $dto = new SaveBeneficiaryDto();
-        $dto->entityId = $this->beneficiary->id ?? null;
-        $dto->fullName = $this->beneficiary->fullName ?? null;
-        $dto->inn = $this->beneficiary->inn ?? null;
-        $dto->kpp = $this->beneficiary->kpp ?? null;
-        $dto->ogrn = $this->beneficiary->ogrn ?? null;
-        return $dto;
-    }
 }

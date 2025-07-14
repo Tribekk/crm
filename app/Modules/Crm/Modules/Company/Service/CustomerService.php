@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Company\Service;
 
+use App\Http\Dto\Entity\EntityDto;
 use App\Models\Entity\Entity;
 use App\Modules\Crm\Modules\Company\Dto\SaveCustomerDto;
 use App\Repository\Entity\EntityDirectorRepository;
@@ -9,13 +10,13 @@ use App\Repository\Entity\EntityDirectorRepository;
 readonly class CustomerService
 {
     /**
-     * @param SaveCustomerDto $dto
+     * @param EntityDto $dto
      *
      * @return Entity
      */
-    public function updateOrCreate(SaveCustomerDto $dto): Entity
+    public function updateOrCreate(EntityDto $dto): Entity
     {
-        $entity = $dto->entityId ? Entity::find($dto->entityId) : new Entity();
+        $entity = $dto->id ? Entity::find($dto->id) : new Entity();
         $entity->full_name = $dto->fullName;
         $entity->short_name = $dto->fullName;
         $entity->inn = $dto->inn;
@@ -29,8 +30,10 @@ readonly class CustomerService
         $entity->bank_correspondent_account = $dto->bankCorrespondentAccount;
         $entity->save();
 
-        (new EntityDirectorRepository())
-            ->updateOrCreate($entity, $dto->director);
+        if ($dto->director) {
+            (new EntityDirectorRepository())
+                ->updateOrCreate($entity, $dto->director);
+        }
 
         return $entity;
     }

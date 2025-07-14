@@ -167,11 +167,6 @@ export default {
           map: deal => deal.phones.slice(0, 3).map(phone => phoneFilter(phone)).join('<br/>'),
           class: 'nowrap'
         },
-        entitySite: {
-          label: 'Сайт организации',
-          value: 'entitySite',
-          map: deal => deal.company?.entity?.contactSite ?? null
-        },
         entityContactFio: {
           label: 'ФИО контактного лица',
           value: 'entityContactFio',

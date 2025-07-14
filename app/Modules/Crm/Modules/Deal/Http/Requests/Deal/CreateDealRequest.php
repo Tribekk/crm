@@ -94,7 +94,6 @@ class CreateDealRequest extends FormRequest
             'company.entity.registrationDate' => ['nullable', 'string'],
             'company.entity.contactPhone' => ['nullable', 'string'],
             'company.entity.contactEmail' => ['nullable', 'string'],
-            'company.entity.contactSite' => ['nullable', 'string'],
             'company.entity.bank_bik' => ['nullable', 'string'],
             'company.entity.bank_account_number' => ['nullable', 'string'],
             'company.entity.bank_name' => ['nullable', 'string'],
@@ -157,14 +156,20 @@ class CreateDealRequest extends FormRequest
     public function toSaveDealDto(): SaveDealDto
     {
         $data = $this->all();
+
         unset($data['company']);
         unset($data['commission']);
         unset($data['contacts']);
+        unset($data['customer']);
+        unset($data['beneficiary']);
 
         $dto = (new Hydrator())->create(SaveDealDto::class, $data);
         $dto->commission = $this->toCommissionDto();
         $dto->company = $this->toCompanyDto();
+        $dto->customer = $this->toCustomer();
+        $dto->beneficiary = $this->toBeneficiary();
         $dto->contacts = $this->toDealContactDtoCollection(!empty($dto->company));
+
         $currentUser = new CurrentUser();
         $currentUser->id = $this->user()->id;
         $dto->currentUser = $currentUser;
@@ -236,7 +241,6 @@ class CreateDealRequest extends FormRequest
         $dto->registrationDate = $this->company['entity']['registrationDate'] ?? null;
         $dto->contactEmail = $this->company['entity']['contactEmail'] ?? null;
         $dto->contactPhone = Helper::preparePhone($this->company['entity']['contactPhone'] ?? null);
-        $dto->contactSite = $this->company['entity']['contactSite'] ?? null;
         $dto->bankBik = $this->company['entity']['bankBik'] ?? null;
         $dto->bankName = $this->company['entity']['bankName'] ?? null;
         $dto->bankCorrespondentAccount = $this->company['entity']['bankCorrespondentAccount'] ?? null;
@@ -276,6 +280,40 @@ class CreateDealRequest extends FormRequest
             $contacts->push($dto);
         }
         return $contacts;
+    }
+
+    private function toCustomer(): EntityDto
+    {
+        $dto = new EntityDto();
+        $dto->id = $this->customer['id'];
+        $dto->fullName = $this->customer['fullName'];
+        $dto->inn = $this->customer['inn'];
+        $dto->kpp = $this->customer['kpp'];
+        $dto->ogrn = $this->customer['ogrn'];
+        $dto->contactEmail = $this->customer['contactEmail'];
+        $dto->contactPhone = $this->customer['contactPhone'];
+        $dto->bankBik = $this->customer['bankBik'];
+        $dto->bankName = $this->customer['bankName'];
+        $dto->bankAccountNumber = $this->customer['bankAccountNumber'];
+        $dto->bankCorrespondentAccount = $this->customer['bankCorrespondentAccount'];
+        $dto->director = $this->customer['director']
+            ? (new Hydrator())->create(EntityDirectorDto::class, $this->customer['director'])
+            : null;
+        return $dto;
+    }
+
+    private function toBeneficiary(): ?EntityDto
+    {
+        if (empty($this->beneficiary)) {
+            return null;
+        }
+        $dto = new EntityDto();
+        $dto->id = $this->beneficiary['id'];
+        $dto->fullName = $this->beneficiary['fullName'];
+        $dto->inn = $this->beneficiary['inn'];
+        $dto->kpp = $this->beneficiary['kpp'];
+        $dto->ogrn = $this->beneficiary['ogrn'];
+        return $dto;
     }
 
     private function toCommissionDto(): CommissionDto

@@ -20,8 +20,6 @@ import RightBlockCall from "@app/modules/CRM/Deals/RightBlock/Call/RightBlockCal
 import RightBlockTask from "@app/modules/CRM/Deals/RightBlock/Task/RightBlockTask.vue";
 import RightBlockHistory from "@app/modules/CRM/Deals/RightBlock/History/RightBlockHistory.vue";
 import RightBlockActions from "@app/modules/CRM/Deals/RightBlock/History/RightBlockActions.vue";
-import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
-import ApiDealCommentService from "@/js/api/CRM/DealCommentService";
 import RightBlockCalculator from "@app/modules/CRM/Deals/RightBlock/Calculator/RightBlockCalculator.vue";
 
 export default {
@@ -33,8 +31,7 @@ export default {
     RightBlockCall,
     RightBlockMail,
     RightBlockMenu,
-    BidStatusChangeEvent,
-    Comment, BidCreatedEvent, TaskLog, YoGroupedSelect, YoSelect, YoText,
+    Comment,
     RightBlockCalculator,
   },
   filters: {

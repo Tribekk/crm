@@ -7,24 +7,9 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * Class CreateAgentRequest
+ * Class AuthFormRequest
  *
- * @property-read   string      $type
- * @property-read   string|null $position
- * @property-read   string|null $platform
- * @property-read   string|null $name
- * @property-read   string|null $last_name
- * @property-read   string|null $first_name
- * @property-read   string|null $middle_name
- * @property-read   string|null $birth_date
- * @property-read   string|null $contact_email
- * @property-read   string|null $contact_phone
- * @property-read   string|null $contact_site
- * @property-read   array       $entity
- * @property-read   array|null  $contacts
- * @property-read   array|null  $managers
- *
- * @package App\Http\Requests\Agent
+ * @package App\Http\Requests
  *
  * @author  leliaoff <leliaoff@ya.ru>
  */

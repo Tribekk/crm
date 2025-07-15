@@ -2,6 +2,7 @@
 
 namespace App\Source\EgrulItsoftRu;
 
+use App\Enums\FounderTypeEnum;
 use App\Helper\Helper;
 use App\Source\EgrulItsoftRu\Dto\DirectorDto\DirectorDto;
 use App\Source\EgrulItsoftRu\Dto\DirectorDto\OrganizationDto;
@@ -35,7 +36,7 @@ class ULDirectorsParser
             return null;
         }
         $dto = new DirectorDto();
-        $dto->type = 'ORGANIZATION';
+        $dto->type = FounderTypeEnum::COMPANY;
         $dto->organization = new OrganizationDto();
         $dto->organization->inn =  $content->{'СвУпрОрг'}->{'НаимИННЮЛ'}->{'@attributes'}->{'ИНН'} ?? null;
         $dto->organization->ogrn =  $content->{'СвУпрОрг'}->{'НаимИННЮЛ'}->{'@attributes'}->{'ОГРН'} ?? null;

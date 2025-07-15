@@ -2,7 +2,9 @@
 
 namespace App\Http\Resources\Organization;
 
+use App\Models\Entity\EntityDirector;
 use App\Models\Organization;
+use App\Modules\Crm\Modules\Deal\Http\Resources\DirectorResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -40,16 +42,13 @@ class OrganizationResource extends JsonResource
             'bankBik' => $this->organization->entity->bank_bik ?? null,
             'bankAccountNumber' => $this->organization->entity->bank_account_number ?? null,
             'bankCorrespondentAccount' => $this->organization->entity->bank_correspondent_account ?? null,
-            'directorFirstName' => $this->organization->entity->director->person->first_name ?? null,
-            'directorLastName' => $this->organization->entity->director->person->last_name ?? null,
-            'directorMiddleName' => $this->organization->entity->director->person->middle_name ?? null,
-            'directorInn' => $this->organization->entity->director->person->inn ?? null,
-            'directorPosition' => $this->organization->entity->director->position ?? null,
-            'directorPowerDocument' => $this->organization->entity->director->power_document ?? null,
-            'accountantFirstName' => $this->organization->entity->accountant->person->first_name ?? null,
-            'accountantLastName' => $this->organization->entity->accountant->person->last_name ?? null,
-            'accountantMiddleName' => $this->organization->entity->accountant->person->middle_name ?? null,
-            'accountantPosition' => $this->organization->entity->accountant->position ?? null,
+            'director' => DirectorResource::make($this->organization->entity->director ?? new EntityDirector()),
+            'accountant' => [
+                'firstName' => $this->organization->entity->accountant->person->first_name ?? null,
+                'lastName' => $this->organization->entity->accountant->person->last_name ?? null,
+                'middleName' => $this->organization->entity->accountant->person->middle_name ?? null,
+                'position' => $this->organization->entity->accountant->position ?? null,
+            ],
             'profileTypes' => $this->organization->profile_types,
         ];
     }

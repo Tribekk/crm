@@ -2,6 +2,7 @@
 
 namespace App\Source\EgrulItsoftRu;
 
+use App\Enums\FounderTypeEnum;
 use App\Helper\Helper;
 use App\Source\EgrulItsoftRu\Dto\FounderDto\FounderDto;
 use App\Source\EgrulItsoftRu\Dto\FounderDto\OrganizationDto;
@@ -22,8 +23,10 @@ class ULFoundersParser
         if (!($content->{'СвУчредит'} ?? null)) {
             return $founders;
         }
+
         return self::personsParse($content)
             ->merge(self::organizationParse($content))
+            ->merge(self::foreignerParse($content))
             ->merge(self::stateParse($content));
     }
 
@@ -81,7 +84,7 @@ class ULFoundersParser
     }
 
     /**
-     * Учредители - муниципальные образования РФ
+     * Учредители - ЮЛ
      *
      * @param object $content
      *
@@ -96,6 +99,7 @@ class ULFoundersParser
         $data = is_array($content->{'СвУчредит'}->{'УчрЮЛРос'}) ? $content->{'СвУчредит'}->{'УчрЮЛРос'} : [$content->{'СвУчредит'}->{'УчрЮЛРос'}];
         foreach ($data as $item) {
             $dto = new FounderDto();
+            $dto->type = FounderTypeEnum::COMPANY;
 
             if (isset($item->{'ОгрДосСв'})) {
                 $dto->hidden = true;
@@ -108,7 +112,6 @@ class ULFoundersParser
                 continue;
             }
 
-            $dto->type = 'ORGANIZATION';
             $dateStart = $item->{'ГРНДатаПерв'}->{'@attributes'}->{'ДатаЗаписи'} ?? null;
             $dto->dateStart = $dateStart ? Carbon::parse($dateStart) : null;
 
@@ -116,6 +119,64 @@ class ULFoundersParser
             $dto->organization->fullName = $item->{'НаимИННЮЛ'}->{'@attributes'}->{'НаимЮЛПолн'} ?? null;
             $dto->organization->inn = $item->{'НаимИННЮЛ'}->{'@attributes'}->{'ИНН'} ?? null;
             $dto->organization->ogrn = $item->{'НаимИННЮЛ'}->{'@attributes'}->{'ОГРН'} ?? null;
+
+            if ($item->{'ДоляУстКап'} ?? null) {
+                $dto->shareSum = (float)($item->{'ДоляУстКап'}->{'@attributes'}->{'НоминСтоим'} ?? null);
+            }
+            if ($item->{'ДоляУстКап'}->{'РазмерДоли'} ?? null) {
+                $dto->sharePercent = (float)($item->{'ДоляУстКап'}->{'РазмерДоли'}->{'Процент'} ?? null);
+                if (!$dto->sharePercent) {
+                    $numerator = (float)($item->{'ДоляУстКап'}->{'РазмерДоли'}->{'ДробПрост'}->{'@attributes'}->{'Числит'} ?? null);
+                    $denominator = (float)($item->{'ДоляУстКап'}->{'РазмерДоли'}->{'ДробПрост'}->{'@attributes'}->{'Знаменат'} ?? null);
+                    $dto->sharePercent = empty($denominator) ? 0 : (($numerator / $denominator) * 100);
+                }
+            }
+            if (!self::exists($founders, $dto)) {
+                $founders->push($dto);
+            }
+        }
+        return $founders;
+    }
+
+    /**
+     * Учредители - иностранная компания
+     *
+     * @param object $content
+     *
+     * @return Collection
+     */
+    private static function foreignerParse(object $content): Collection
+    {
+        $founders = new Collection();
+        if (!($content->{'СвУчредит'}->{'УчрЮЛИн'} ?? null)) {
+            return $founders;
+        }
+        $data = is_array($content->{'СвУчредит'}->{'УчрЮЛИн'}) ? $content->{'СвУчредит'}->{'УчрЮЛИн'} : [$content->{'СвУчредит'}->{'УчрЮЛИн'}];
+        foreach ($data as $item) {
+            $dto = new FounderDto();
+            $dto->type = FounderTypeEnum::FOREIGNER;
+
+            if (isset($item->{'ОгрДосСв'})) {
+                $dto->hidden = true;
+                $dto->dateStart = $item->{'ОгрДосСв'}->{'ГРНДата'}->{'@attributes'}->{'ДатаЗаписи'}
+                    ? Carbon::parse($item->{'ОгрДосСв'}->{'ГРНДата'}->{'@attributes'}->{'ДатаЗаписи'})
+                    : null;
+                if (!self::exists($founders, $dto)) {
+                    $founders->push($dto);
+                }
+                continue;
+            }
+
+            $dateStart = $item->{'ГРНДатаПерв'}->{'@attributes'}->{'ДатаЗаписи'} ?? null;
+            $dto->dateStart = $dateStart ? Carbon::parse($dateStart) : null;
+
+            $dto->organization = new OrganizationDto();
+            $dto->organization->fullName = $item->{'НаимИННЮЛ'}->{'@attributes'}->{'НаимЮЛПолн'} ?? null;
+            $dto->organization->oksm = $item->{'СвРегИн'}->{'@attributes'}->{'ОКСМ'} ?? null;
+            $dto->organization->country = $item->{'СвРегИн'}->{'@attributes'}->{'НаимСтран'} ?? null;
+            $dto->organization->address = $item->{'СвРегИн'}->{'@attributes'}->{'АдрСтр'} ?? null;
+            $dto->organization->registrationCode = $item->{'СвРегИн'}->{'@attributes'}->{'РегНомер'} ?? null;
+            $dto->organization->registrationAgency = $item->{'СвРегИн'}->{'@attributes'}->{'НаимРегОрг'} ?? null;
 
             if ($item->{'ДоляУстКап'} ?? null) {
                 $dto->shareSum = (float)($item->{'ДоляУстКап'}->{'@attributes'}->{'НоминСтоим'} ?? null);
@@ -157,6 +218,7 @@ class ULFoundersParser
 
             foreach ($organizations as $organization) {
                 $dto = new FounderDto();
+                $dto->type = FounderTypeEnum::STATE;
 
                 if (isset($organization->{'ОгрДосСв'})) {
                     $dto->hidden = true;
@@ -167,7 +229,6 @@ class ULFoundersParser
                     continue;
                 }
 
-                $dto->type = 'STATE';
                 $dateStart = $item->{'НаимИННЮЛ'}->{'ГРНДата'}->{'@attributes'}->{'ДатаЗаписи'}
                     ?? $item->{'ГРНДатаПерв'}->{'@attributes'}->{'ДатаЗаписи'}
                     ?? null;
@@ -213,12 +274,12 @@ class ULFoundersParser
         if ($founder->hidden) {
             return false;
         }
-        if ($founder->type === 'PERSON') {
+        if ($founder->type === FounderTypeEnum::PERSON) {
             if (empty($founder->person ?? null)) {
                 return false;
             }
             return !!$founders
-                ->filter(fn(FounderDto $item) => ($item->type === 'PERSON' && !$item->hidden))
+                ->filter(fn(FounderDto $item) => ($item->type === FounderTypeEnum::PERSON && !$item->hidden))
                 ->first(function (FounderDto $item) use ($founder) {
                     if (!empty($item->person->inn ?? null) && $item->person->inn === $founder->person->inn) {
                         return true;
@@ -235,7 +296,7 @@ class ULFoundersParser
             return false;
         }
         return !!$founders
-            ->filter(fn(FounderDto $item) => ($item->type !== 'PERSON' && !$item->hidden))
+            ->filter(fn(FounderDto $item) => ($item->type !== FounderTypeEnum::PERSON && !$item->hidden))
             ->first(function (FounderDto $item) use ($founder) {
                 if (!empty($item->organization->inn ?? null) && $item->organization->inn === $founder->organization->inn) {
                     return true;

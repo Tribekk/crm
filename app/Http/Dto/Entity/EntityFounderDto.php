@@ -4,21 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Dto\Entity;
 
-use App\Enums\PersonDocumentTypeEnum;
+use App\Enums\FounderTypeEnum;
 
 class EntityFounderDto
 {
-    public string $inn;
-    public ?string $country = null;
-    public ?string $firstName = null;
-    public ?string $lastName = null;
-    public ?string $middleName = null;
-    public string $documentType = PersonDocumentTypeEnum::PASSPORT->value;
-    public ?string $documentSeries = null;
-    public ?string $documentNumber = null;
-    public ?string $documentDate = null;
-    public ?string $documentCode = null;
-    public ?string $documentIssued = null;
-    public float|null $share = null;
+    public FounderTypeEnum $type = FounderTypeEnum::PERSON;
+    public float|null $share = 0;
+    public EntityFounderPersonDto|null $person;
+    public EntityFounderCompanyDto|null $company;
     public bool $removable = false;
 }

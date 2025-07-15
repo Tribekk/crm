@@ -30,7 +30,7 @@ class DealFullResource extends JsonResource
         $token = $this->token($this->deal->id);
         return [
             'id' => $this->deal->id,
-            'paidFor' => $this->deal->paid_for ?? null,
+            'paidFor' => $this->deal->paid_for ? $this->deal->paid_for->format('Y-m-d') : null,
             'title' => $this->deal->title,
             'execSum' => round($this->deal->exec_sum, 2),
             'plannedDate' => $this->deal->planned_date,

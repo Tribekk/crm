@@ -58,7 +58,7 @@ export default {
         case 'company': return 'компания'
         case 'task': return 'задача'
         case 'comment': return 'примечание'
-        case 'broker': return 'база'
+        case 'egrul': return 'ЕГРЮЛ'
       }
     }
   },

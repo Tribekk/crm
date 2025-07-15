@@ -58,7 +58,7 @@ class DealCallJob implements ShouldQueue
         try {
             $this->importByChannel($source);
             $this->importByAnswer($source);
-            Cache::set("DEAL-CALLS:{$this->deal->id}", self::REDIS_TIMEOUT);
+            Cache::set("DEAL-CALLS:{$this->deal->id}", true, self::REDIS_TIMEOUT);
         } catch (Throwable $e) {
             Log::error("Ошибка экспорта звонков: " . $e->getMessage(), [
                 'dealId' => $this->deal->id,

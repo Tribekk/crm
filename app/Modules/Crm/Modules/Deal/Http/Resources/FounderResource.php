@@ -18,18 +18,10 @@ class FounderResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'fio' => $this->founder->person->getFullNameAttribute() ?? null,
-            'firstName' => $this->founder->person->first_name ?? null,
-            'lastName' => $this->founder->person->last_name ?? null,
-            'middleName' => $this->founder->person->middle_name ?? null,
-            'inn' => $this->founder->person->inn,
-            'documentType' => $this->founder->person->document_type,
-            'documentSeries' => $this->founder->person->document_series,
-            'documentNumber' => $this->founder->person->document_number,
-            'documentCode' => $this->founder->person->document_code,
-            'documentIssued' => $this->founder->person->document_issued,
-            'documentDate' => $this->founder->person->document_date,
             'share' => $this->founder->share ?? 0.0,
+            'type' => $this->founder->type(),
+            'person' => $this->founder->isPerson() ? new FounderPersonResource($this->founder->person()) : null,
+            'company' => $this->founder->isCompany() ? new FounderCompanyResource($this->founder->company()) : null,
         ];
     }
 }

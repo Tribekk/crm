@@ -21,7 +21,6 @@ class AgentDto
     public string|null $birth_date = null;
     public string|null $contact_email = null;
     public string|null $contact_phone = null;
-    public string|null $contact_site = null;
     public string|null $entity_id = null;
     public array $managers = [];
     public array $entities = [];

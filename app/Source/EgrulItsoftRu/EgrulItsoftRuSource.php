@@ -7,6 +7,7 @@ namespace App\Source\EgrulItsoftRu;
 use App\Source\EgrulItsoftRu\Dto\CompanyDto;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -20,6 +21,10 @@ class EgrulItsoftRuSource
 {
     private Client $client;
     private const URL = 'https://egrul.itsoft.ru';
+
+    private const REDIS_KEY = 'EGRUL';
+
+    private const REDIS_TIMEOUT = 4 * 60 * 60;
 
     /**
      */
@@ -35,6 +40,9 @@ class EgrulItsoftRuSource
      */
     public function search(string $search): CompanyDto|null
     {
+        if ($content = Cache::get(self::REDIS_KEY . ":{$search}")) {
+            return $this->parse($content);
+        }
         try {
             $response = $this->client->get(self::URL . "/{$search}.json");
         } catch (GuzzleException $e) {
@@ -45,10 +53,17 @@ class EgrulItsoftRuSource
         }
         $content = $response->getBody()->getContents();
         $content = $content ? json_decode($content) : null;
+
+        if (!$content) {
+            return null;
+        }
+
+        Cache::set(self::REDIS_KEY . ":{$search}", $content, self::REDIS_TIMEOUT);
+
         return $this->parse($content);
     }
 
-    public function parse(object|null $content): ?CompanyDto
+    private function parse(object|null $content): ?CompanyDto
     {
         if (!$content) {
             return null;

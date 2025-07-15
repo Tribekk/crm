@@ -116,7 +116,15 @@
             </div>
             <div class="col-span-1 text-gray-400 flex items-center">Доля *</div>
             <div class="col-span-2">
-              <yo-currency-input v-model="founder.share" :valueRange="{min: 0, max: 100}" :disabled="founder.removable"/>
+              <input
+                v-model="founder.share"
+                type="number"
+                step="0.00001"
+                min="0"
+                max="100"
+                placeholder="0.00"
+                :disabled="founder.removable"
+              >
             </div>
             <div class="col-span-1 text-gray-400 flex items-center">Паспорт серия *</div>
             <div class="col-span-2">

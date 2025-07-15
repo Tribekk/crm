@@ -45,6 +45,15 @@ readonly class AgentService
     }
 
     /**
+     *
+     * @return Collection
+     */
+    public function entitiesList(): Collection
+    {
+        return $this->repository->allEntities();
+    }
+
+    /**
      * @param Agent $agent
      *
      * @return Collection

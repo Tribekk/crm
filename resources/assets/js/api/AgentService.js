@@ -10,6 +10,13 @@ export default class ApiAgentService {
       return Promise.reject(error.response ?? null);
     });
   }
+  static async entities() {
+    return await Server.get('/agents/entities').then((response) => {
+      return Promise.resolve(response.data.data);
+    }).catch((error) => {
+      return Promise.reject(error.response ?? null);
+    });
+  }
   static async getByCriteria(filter, sort, page, limit) {
     return await Server.getSerializer('/agents', {filter, sort, page, limit}).then((response) => {
       return Promise.resolve(response.data.data);

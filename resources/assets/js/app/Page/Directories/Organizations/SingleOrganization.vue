@@ -4,142 +4,75 @@
       {{ organization.id ? `Редактирование организации "${organization.title}"` : 'Создание новой организации' }}
     </template>
     <template v-slot:body>
-      <div class="row form-group">
-        <div :class="{'col-3':!!organization.inn,'col-12':!organization.inn}" class="mt-4">
-          <inn-input v-model="organization.inn" label="ИНН" @change="searchCompany(organization.inn)"/>
+      <div>
+        <div class="row form-group">
+          <div class="col-12 mt-4">
+            <company-search v-model="organization.inn" @input="companyOnChange" :label="null" placeholder="Укажите ИНН"/>
+          </div>
         </div>
-        <template v-if="!!organization.inn">
+        <div v-if="!!organization.inn" class="row form-group">
           <div class="col-3 mt-4">
-            <yo-input
-              v-model="organization.kpp"
-              label="КПП"
-            />
+            <yo-input v-model="organization.kpp" label="КПП"/>
           </div>
           <div class="col-3 mt-4">
-            <yo-input
-              v-model="organization.ogrn"
-              label="ОГРН"
-            />
+            <yo-input v-model="organization.ogrn" label="ОГРН"/>
           </div>
           <div class="col-3 mt-4">
-            <yo-select
-              v-model="organization.vat"
-              :list="vatList"
-              class="col-span-2"
-              label="Размер НДС"
-              option-key="title"
-              value-key="value"
-            />
+            <yo-select v-model="organization.vat" :list="vatList" class="col-span-2" label="Размер НДС" option-key="title" value-key="value"/>
           </div>
           <div class="col-4 mt-4">
-            <yo-select
-              v-if="companiesList.length > 1"
-              v-model="organization.brokerId"
-              :list="companiesList"
-              class="col-span-2"
-              option-key="title"
-              value-key="id"
-              @change="selectCompanyChange"
-            />
-            <yo-input
-              v-else
-              v-model="organization.fullName"
-              label="Полное наименование"
-            />
+            <yo-input v-model="organization.fullName" label="Полное наименование"/>
           </div>
           <div class="col-4 mt-4">
-            <yo-input
-              v-model="organization.title"
-              label="Наименование в списке"
-            />
+            <yo-input v-model="organization.title" label="Наименование в списке"/>
           </div>
           <div class="col-4 mt-4">
-            <yo-input
-              v-model="organization.shortName"
-              label="Краткое наименование"
-            />
+            <yo-input v-model="organization.shortName" label="Краткое наименование"/>
           </div>
           <div class="col-8 mt-4">
-            <yo-input
-              v-model="organization.address"
-              label="Адрес"
-            />
+            <yo-input v-model="organization.address" label="Адрес"/>
           </div>
           <div class="col-2 mt-4">
-            <yo-input
-              v-model="organization.contactEmail"
-              label="Email"
-            />
+            <yo-input v-model="organization.contactEmail" label="Email"/>
           </div>
           <div class="col-2 mt-4">
-            <yo-input
-              v-model="organization.contactPhone"
-              label="Телефон"
-            />
+            <yo-input v-model="organization.contactPhone" label="Телефон"/>
           </div>
           <div class="col-3 mt-4">
-            <yo-input
-              v-model="organization.bankBik"
-              label="БИК"
-              @change="loadBankByBik"
-            />
+            <yo-input v-model="organization.bankBik" label="БИК" @change="loadBankByBik"/>
           </div>
           <div class="col-3 mt-4">
-            <yo-input
-              v-model="organization.bankAccountNumber"
-              label="Расчетный счет"
-            />
+            <yo-input v-model="organization.bankAccountNumber" label="Расчетный счет"/>
           </div>
           <div class="col-3 mt-4">
-            <yo-input
-              v-model="organization.bankName"
-              :disabled="true"
-              label="Банк"
-            />
+            <yo-input v-model="organization.bankName" :disabled="true" label="Банк"/>
           </div>
           <div class="col-3 mt-4">
-            <yo-input
-              v-model="organization.bankCorrespondentAccount"
-              :disabled="true"
-              label="Корреспондентский счет"
-            />
+            <yo-input v-model="organization.bankCorrespondentAccount" :disabled="true" label="Корреспондентский счет"/>
           </div>
           <div class="col-12 mt-4">
             <h2 class="mt-4 font-bold">Данные подписанта</h2>
           </div>
+          <template v-if="organization.director.type === FounderType.PERSON.id">
+            <div class="col-4 mt-4">
+              <yo-input v-model="organization.director.person.lastName" label="Фамилия"/>
+            </div>
+            <div class="col-4 mt-4">
+              <yo-input v-model="organization.director.person.firstName" label="Имя"/>
+            </div>
+            <div class="col-4 mt-4">
+              <yo-input v-model="organization.director.person.middleName" label="Отчество"/>
+            </div>
+            <div class="col-4 mt-4">
+              <yo-input v-model="organization.director.person.inn" label="ИНН"/>
+            </div>
+          </template>
           <div class="col-4 mt-4">
-            <yo-input
-              v-model="organization.directorLastName"
-              label="Фамилия"
-            />
+            <yo-input v-model="organization.director.position" label="Должность"/>
           </div>
           <div class="col-4 mt-4">
             <yo-input
-              v-model="organization.directorFirstName"
-              label="Имя"
-            />
-          </div>
-          <div class="col-4 mt-4">
-            <yo-input
-              v-model="organization.directorMiddleName"
-              label="Отчество"
-            />
-          </div>
-          <div class="col-4 mt-4">
-            <yo-input
-              v-model="organization.directorInn"
-              label="ИНН"
-            />
-          </div>
-          <div class="col-4 mt-4">
-            <yo-input
-              v-model="organization.directorPosition"
-              label="Должность"
-            />
-          </div>
-          <div class="col-4 mt-4">
-            <yo-input
-              v-model="organization.directorPowerDocument"
+              v-model="organization.director.powerDocument"
               label="Документ, подтверждающий полномочия"
             />
           </div>
@@ -147,28 +80,16 @@
             <h2 class="mt-4 font-bold">Данные главного бухгалтера</h2>
           </div>
           <div class="col-3 mt-4">
-            <yo-input
-              v-model="organization.accountantLastName"
-              label="Фамилия"
-            />
+            <yo-input v-model="organization.accountant.lastName" label="Фамилия"/>
           </div>
           <div class="col-3 mt-4">
-            <yo-input
-              v-model="organization.accountantFirstName"
-              label="Имя"
-            />
+            <yo-input v-model="organization.accountant.firstName" label="Имя"/>
           </div>
           <div class="col-3 mt-4">
-            <yo-input
-              v-model="organization.accountantMiddleName"
-              label="Отчество"
-            />
+            <yo-input v-model="organization.accountant.middleName" label="Отчество"/>
           </div>
           <div class="col-3 mt-4">
-            <yo-input
-              v-model="organization.accountantPosition"
-              label="Должность"
-            />
+            <yo-input v-model="organization.accountant.position" label="Должность"/>
           </div>
           <div class="col-12 mt-4">
             <h2 class="mt-4 font-bold">ЛК выдачи</h2>
@@ -189,7 +110,7 @@
               <label :for="`type-${type.id}`">{{ type.title }}</label>
             </div>
           </div>
-        </template>
+        </div>
       </div>
     </template>
     <template v-slot:footer>
@@ -204,10 +125,11 @@
 
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
-import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import {isIp} from "@app/util/helper";
 import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
 import {DealProfileType} from "@app/modules/CRM/Enum/EnumList";
+import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
+import {FounderType} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "SingleOrganization",
@@ -219,7 +141,17 @@ export default {
   },
   data() {
     return {
-      organization: {id: null},
+      FounderType,
+      organization: {
+        id: null,
+        inn: null,
+        accountant: {
+          firstName: null,
+          lastName: null,
+          middleName: null,
+          position: null,
+        }
+      },
       companies: [],
       vatList: [
         {value: 0, title: 'Без НДС'},
@@ -232,6 +164,9 @@ export default {
     }
   },
   mounted() {
+    if (!this.value.id) {
+      return;
+    }
     this.organization = {...this.value};
   },
   computed: {
@@ -245,7 +180,7 @@ export default {
       });
     },
   },
-  components: {YoSelect, Modal},
+  components: {CompanySearch, YoSelect, Modal},
   methods: {
     show() {
       this.$refs.singleOrganization.show();
@@ -260,49 +195,13 @@ export default {
       }
       ApiOrganizationService.create(this.organization).then(() => this.$emit('update')).finally(() => this.hide())
     },
-    async searchCompany(inn) {
-      this.companies = [];
-      this.clearCompany();
-      if (!inn) {
-        return
-      }
-
-      this.$loader.show()
-      this.companies = await BrokerCompanyService.find(inn);
-      this.$loader.hide()
-
-      if (this.companies.length === 0) {
-        return
-      }
-      this.setOrganization(this.companies[0]);
-    },
-    setOrganization(company) {
+    companyOnChange(value) {
       this.organization = {
         ...this.organization,
-        brokerId: company.id,
-        title: company.short_name ?? company.full_name,
-        ogrn: company.ogrn,
-        kpp: company.kpp,
-        fullName: company.full_name ?? company.short_name,
-        shortName: company.short_name ?? company.full_name,
-        address: company.address?.str ?? null,
-      }
-      this.searchDirector();
-    },
-    async searchDirector() {
-      if (!this.organization.brokerId) return
-      this.$loader.show()
-      const directors = await BrokerCompanyService.directors(this.organization.brokerId);
-      this.organization = {
-        ...this.organization,
-        directorFirstName: directors[0]?.person?.first_name ?? null,
-        directorLastName: directors[0]?.person?.last_name ?? null,
-        directorMiddleName: directors[0]?.person?.middle_name ?? null,
-        directorInn: directors[0]?.person?.inn ?? null,
-        directorPosition: directors[0]?.position ?? null,
-        directorPowerDocument: 'Устав',
-      }
-      this.$loader.hide()
+        ...value,
+        id: this.organization.id,
+        title: value.shortName
+      };
     },
     loadBankByBik() {
       this.organization = {
@@ -318,12 +217,6 @@ export default {
           bankCorrespondentAccount: response.data.data.ks,
         }
       }).finally(() => this.$loader.hide());
-    },
-    clearCompany() {
-      this.organization = {
-        id: this.value.id,
-        inn: this.organization.inn,
-      };
     },
     selectCompanyChange() {
       const company = this.companies.find(c => c.id === this.organization.brokerId);

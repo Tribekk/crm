@@ -47,7 +47,7 @@
 
 <script>
 
-import InnSearch from "@app/components/InnSearch.vue";
+import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
 import {isIp} from "@app/util/helper";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import {mapGetters} from "vuex";

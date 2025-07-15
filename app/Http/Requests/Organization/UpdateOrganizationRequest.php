@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Organization;
 
+use App\Enums\FounderTypeEnum;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
+use Illuminate\Validation\Rule;
 
 /**
  * Class UpdateOrganizationRequest
@@ -22,16 +24,8 @@ use App\Http\Rules\OgrnRule;
  * @property-read   string|null  $bankBik
  * @property-read   string|null  $bankAccountNumber
  * @property-read   string|null  $bankCorrespondentAccount
- * @property-read   string|null  $directorFirstName
- * @property-read   string|null  $directorLastName
- * @property-read   string|null  $directorMiddleName
- * @property-read   string|null  $directorInn
- * @property-read   string|null  $directorPosition
- * @property-read   string|null  $directorPowerDocument
- * @property-read   string|null  $accountantFirstName
- * @property-read   string|null  $accountantLastName
- * @property-read   string|null  $accountantMiddleName
- * @property-read   string|null  $accountantPosition
+ * @property-read   array|null   $director
+ * @property-read   array|null   $accountant
  *
  * @package App\Http\Requests\Organization
  *
@@ -56,16 +50,19 @@ class UpdateOrganizationRequest extends CreateOrganizationRequest
             'bankBik' => ['nullable', 'string'],
             'bankAccountNumber' => ['nullable', 'string'],
             'bankCorrespondentAccount' => ['nullable', 'string'],
-            'directorFirstName' => ['nullable', 'string'],
-            'directorLastName' => ['nullable', 'string'],
-            'directorMiddleName' => ['nullable', 'string'],
-            'directorInn' => ['nullable', 'string'],
-            'directorPosition' => ['nullable', 'string'],
-            'directorPowerDocument' => ['nullable', 'string'],
-            'accountantFirstName' => ['nullable', 'string'],
-            'accountantLastName' => ['nullable', 'string'],
-            'accountantMiddleName' => ['nullable', 'string'],
-            'accountantPosition' => ['nullable', 'string'],
+            'director' => ['nullable', 'array'],
+            'director.position' => ['nullable', 'string'],
+            'director.powerDocument' => ['nullable', 'string'],
+            'director.type' => ['nullable', 'string', Rule::in(FounderTypeEnum::plain())],
+            'director.person' => ['nullable', 'array'],
+            'director.person.firstName' => ['nullable', 'string'],
+            'director.person.lastName' => ['nullable', 'string'],
+            'director.person.middleName' => ['nullable', 'string'],
+            'director.person.inn' => ['nullable', 'string'],
+            'accountant.firstName' => ['nullable', 'string'],
+            'accountant.lastName' => ['nullable', 'string'],
+            'accountant.middleName' => ['nullable', 'string'],
+            'accountant.position' => ['nullable', 'string'],
             'profileTypes' => ['nullable', 'array'],
         ];
     }

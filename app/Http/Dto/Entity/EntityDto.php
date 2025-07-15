@@ -19,7 +19,6 @@ class EntityDto
     public ?string $registrationDate = null;
     public ?string $contactEmail = null;
     public ?string $contactPhone = null;
-    public ?string $contactSite = null;
     public ?string $bankName = null;
     public ?string $bankBik = null;
     public ?string $bankAccountNumber = null;

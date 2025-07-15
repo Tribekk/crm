@@ -42,7 +42,6 @@ class AgentResources extends JsonResource
             'name' => $this->agent->name,
             'contact_email' => $this->agent->contact_email,
             'contact_phone' => $this->agent->contact_phone,
-            'contact_site' => $this->agent->contact_site,
             'last_name' => $this->agent->last_name,
             'middle_name' => $this->agent->middle_name,
             'first_name' => $this->agent->first_name,

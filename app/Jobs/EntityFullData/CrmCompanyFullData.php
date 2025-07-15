@@ -2,6 +2,7 @@
 
 namespace App\Jobs\EntityFullData;
 
+use App\Enums\FounderTypeEnum;
 use App\Helper\Helper;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityFounderDto;
@@ -110,7 +111,7 @@ class CrmCompanyFullData implements ShouldQueue
         }
 
         $data = $response->data[0];
-        if ($data->type !== 'PERSON' || empty($data->person ?? null)) {
+        if ($data->type !== FounderTypeEnum::PERSON->value || empty($data->person ?? null)) {
             return;
         }
 
@@ -142,7 +143,7 @@ class CrmCompanyFullData implements ShouldQueue
             return;
         }
         foreach ($response->data as $data) {
-            if ($data->type !== 'PERSON' || !($data->person ?? null) || !($data->person->inn ?? null)) {
+            if ($data->type !== FounderTypeEnum::PERSON->value || !($data->person ?? null) || !($data->person->inn ?? null)) {
                 continue;
             }
             if ($data->status !== 'ACTUAL') {

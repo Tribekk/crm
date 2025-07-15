@@ -56,7 +56,6 @@ class UpdateCompanyRequest extends FormRequest
             'entity.registrationDate' => ['nullable', 'string'],
             'entity.contactPhone' => ['nullable', 'string'],
             'entity.contactEmail' => ['nullable', 'string'],
-            'entity.contactSite' => ['nullable', 'string'],
             'entity.contacts' => ['nullable', 'array'],
             'entity.contacts.*.id' => ['nullable', 'string'],
             'entity.contacts.*.fio' => ['nullable', 'string'],
@@ -91,8 +90,7 @@ class UpdateCompanyRequest extends FormRequest
         $dto->address = $this->entity['address'] ?? null;
         $dto->registrationDate = $this->entity['registrationDate'] ?? null;
         $dto->contactEmail = $this->entity['contactEmail'] ?? null;
-        $dto->contactPhone = $this->entity['contactPhone'] ?? null;
-        $dto->contactSite = $this->entity['contactSite'] ?? null;
+        $dto->contactPhone = Helper::preparePhone($this->entity['contactPhone'] ?? null);
         $dto->bankBik = $this->entity['bankBik'] ?? null;
         $dto->bankCorrespondentAccount = $this->entity['bankCorrespondentAccount'] ?? null;
         $dto->bankAccountNumber = $this->entity['bankAccountNumber'] ?? null;

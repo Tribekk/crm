@@ -1,59 +1,42 @@
 <template>
   <div>
+    <company-search
+      v-model="deal.company.entity.inn"
+      @input="companyOnChange"
+      :disabled="!isEditable"
+      :auto-load="isNewDeal"
+    />
     <div class="p-4 mt-2 grid grid-cols-3 gap-2 items-start">
-      <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
-      <div class="col-span-2 text-right">
-        <inn-search
-          ref="innSearch"
-          v-model="deal.company.entity.inn"
-          @update="innUpdate"
-          :disabled="!isEditable"
-        />
-        <button v-if="!!deal.company.entity.id" @click="refresh" class="btn btn-sm btn-link">
-          обновить из базы
-        </button>
-      </div>
       <div class="col-span-1 text-gray-400 flex items-center">Наименование компании *</div>
       <div class="col-span-2">
-        <yo-select
-          v-if="companies.length > 1"
-          v-model="sourceCompanyId"
-          :list="companies"
-          class="col-span-2"
-          option-key="shortName"
-          value-key="id"
-          @change="selectCompany"
-        />
-        <template v-else>
-          <div class="flex items-center">
-            <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
-            <i
-              v-if="deal.company.entity.shortName"
-              v-clipboard="() => deal.company.entity.shortName"
-              v-clipboard:success="()=>{$toast.success('Наименование скопировано')}"
-              v-tooltip="{content:'Скопировать наименование'}"
-              class="pi pi-copy cursor-pointer ml-1"
-              @click.prevent
-            />
-          </div>
-          <div class="text-right">
-            <router-link
-              v-if="deal.company.id && $store.getters['user/hasPermission']('company.read')"
-              class="mr-2 btn btn-sm btn-link"
-              :to="{name:'crm-company', params: {id: deal.company.id}}"
-            >
-              карточка
-            </router-link>
-            <router-link
-              v-if="deal.company.entity.brokerId"
-              class="btn btn-sm btn-link"
-              :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}"
-              target='_blank'
-            >
-              подсказка
-            </router-link>
-          </div>
-        </template>
+        <div class="flex items-center">
+          <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
+          <i
+            v-if="deal.company.entity.shortName"
+            v-clipboard="() => deal.company.entity.shortName"
+            v-clipboard:success="()=>{$toast.success('Наименование скопировано')}"
+            v-tooltip="{content:'Скопировать наименование'}"
+            class="pi pi-copy cursor-pointer ml-1"
+            @click.prevent
+          />
+        </div>
+        <div class="text-right">
+          <router-link
+            v-if="deal.company.id && $store.getters['user/hasPermission']('company.read')"
+            class="mr-2 btn btn-sm btn-link"
+            :to="{name:'crm-company', params: {id: deal.company.id}}"
+          >
+            карточка
+          </router-link>
+          <router-link
+            v-if="deal.company.entity.brokerId"
+            class="btn btn-sm btn-link"
+            :to="{name: 'broker-company', params: { id: deal.company.entity.brokerId }}"
+            target='_blank'
+          >
+            подсказка
+          </router-link>
+        </div>
       </div>
       <div class="col-span-1 text-gray-400 flex items-center">
         Сумма БГ
@@ -148,7 +131,7 @@ import {CompanySourceType, DealClientType, DealSourceChannel, DealSourceType} fr
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
-import InnSearch from "@app/components/InnSearch.vue";
+import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
 import moment from "moment/moment";
 import AgentContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/AgentContactsSection.vue";
 import CompanyContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/CompanyContactsSection.vue";
@@ -162,7 +145,7 @@ export default {
     CompanyContactsSection,
     DealContactsSection,
     AgentContactsSection,
-    InnSearch,
+    CompanySearch,
     YoDatePicker,
     YoInputDropDownV2,
     YoGroupedSelect,
@@ -194,8 +177,6 @@ export default {
       DealSourceType,
       DealSourceChannel,
       IssuedPortal,
-      companies: [],
-      sourceCompanyId: null,
       dealAgentId: null,
     }
   },
@@ -204,6 +185,7 @@ export default {
       fillDeal: 'deal/fillDeal',
       setCompanyInn: 'deal/setCompanyInn',
     }),
+    // TODO: INN UPDATE
     async refresh() {
       this.$loader.show()
       await this.$server.get(`/company/${this.deal.company.entity.id}/broker/`).then(response => {
@@ -219,7 +201,7 @@ export default {
             kpp: company.kpp,
             shortName: company.shortName,
             fullName: company.fullName,
-            address: company.address?.str ?? null,
+            address: company.address ?? null,
             registrationDate: company.registrationDate,
             director: {
               ...this.deal.company.entity.director,
@@ -242,49 +224,16 @@ export default {
       }).finally(() => this.$loader.hide());
       this.$loader.hide()
     },
-    innUpdate(companies) {
-      if (companies.length === 0) return;
-      this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
-      if (this.companies.length === 0) {
-        this.companies = companies;
-      }
-      const company = this.companies.find(item => item.source === 'CRM_COMPANY');
-      this.sourceCompanyId = !!company ? company.id : this.companies[0].id;
-      this.selectCompany();
-    },
-    selectCompany() {
-      const company = this.companies.find(c => c.id === this.sourceCompanyId);
-      const dealCompany = {
-        ...this.deal.company,
-        inn: company.inn,
-        ogrn: company.ogrn,
-        entity: {
-          ...this.deal.company.entity,
-          inn: company.inn,
-          ogrn: company.ogrn,
-          kpp: company.kpp,
-          shortName: company.shortName,
-          fullName: company.fullName,
-          address: company.address?.str ?? null,
-          registrationDate: company.registrationDate,
-          director: {
-            ...this.deal.company.entity.director,
-            firstName: company.director.firstName ?? null,
-            lastName: company.director.lastName ?? null,
-            middleName: company.director.middleName ?? null,
-            position: company.director.position ?? null,
-            powerDocument: company.director.powerDocument ?? 'Устав',
-          },
-          founders: company.founders
-        },
-      }
-      this.fillDeal({
-        ...this.deal,
-        company: dealCompany,
-        clientType: company.source === CompanySourceType.BROKER.id
-          ? DealClientType.NEW_CLIENT.id
-          : (company.hasPaidDeal ? DealClientType.PAYMENT_PERFORMED.id : DealClientType.RETURNED_CLIENT.id)
-      })
+    companyOnChange(value) {
+      const company = {
+        inn: value.inn,
+        ogrn: value.ogrn,
+        entity: { ...value, id: (this.deal.company?.entity?.id ?? null) }
+      };
+      const clientType = value.source !== CompanySourceType.CRM_COMPANY.id
+        ? DealClientType.NEW_CLIENT.id
+        : (value.hasPaidDeal ? DealClientType.PAYMENT_PERFORMED.id : DealClientType.RETURNED_CLIENT.id)
+      this.fillDeal({...this.deal, company, clientType})
     },
     dealSourceTypeChange() {
       this.deal.sourceChannel = this.deal.sourceType === DealSourceType.ENTRY.id

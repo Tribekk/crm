@@ -20,12 +20,14 @@ enum CompanySourceEnum: string implements PlainValuesInterface
 
     case BROKER = 'BROKER';
     case CRM_COMPANY = 'CRM_COMPANY';
+    case EGRUL = 'EGRUL';
 
     public function getTitle(): string
     {
         return match ($this) {
             CompanySourceEnum::BROKER => 'Брокер',
             CompanySourceEnum::CRM_COMPANY => 'Компании CRM',
+            CompanySourceEnum::EGRUL => 'ЕГРЮЛ',
         };
     }
 }

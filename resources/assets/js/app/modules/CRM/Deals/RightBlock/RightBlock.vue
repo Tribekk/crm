@@ -8,6 +8,7 @@
     <right-block-task v-else-if="currentSection === 'tasks'" />
     <right-block-mail v-else-if="currentSection === 'mails'" />
     <right-block-call v-else-if="currentSection === 'calls'" />
+    <right-block-calculator v-else-if="currentSection === 'calculator'" />
   </div>
 </template>
 <script>
@@ -19,6 +20,7 @@ import RightBlockCall from "@app/modules/CRM/Deals/RightBlock/Call/RightBlockCal
 import RightBlockTask from "@app/modules/CRM/Deals/RightBlock/Task/RightBlockTask.vue";
 import RightBlockHistory from "@app/modules/CRM/Deals/RightBlock/History/RightBlockHistory.vue";
 import RightBlockActions from "@app/modules/CRM/Deals/RightBlock/History/RightBlockActions.vue";
+import RightBlockCalculator from "@app/modules/CRM/Deals/RightBlock/Calculator/RightBlockCalculator.vue";
 
 export default {
   name: "RightBlock",
@@ -29,6 +31,8 @@ export default {
     RightBlockCall,
     RightBlockMail,
     RightBlockMenu,
+    Comment,
+    RightBlockCalculator,
   },
   filters: {
     dateTimeSeconds(value) {

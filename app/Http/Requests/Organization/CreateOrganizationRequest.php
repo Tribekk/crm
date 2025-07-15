@@ -2,13 +2,17 @@
 
 namespace App\Http\Requests\Organization;
 
+use App\Enums\FounderTypeEnum;
+use App\Helper\Helper;
 use App\Http\Dto\Entity\EntityAccountantDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
 use App\Repository\Organization\Dto\OrganizationDto;
+use ClassTransformer\Hydrator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /**
  * Class CreateOrganizationRequest
@@ -27,16 +31,8 @@ use Illuminate\Foundation\Http\FormRequest;
  * @property-read   string|null  $bankBik
  * @property-read   string|null  $bankAccountNumber
  * @property-read   string|null  $bankCorrespondentAccount
- * @property-read   string|null  $directorFirstName
- * @property-read   string|null  $directorLastName
- * @property-read   string|null  $directorMiddleName
- * @property-read   string|null  $directorInn
- * @property-read   string|null  $directorPosition
- * @property-read   string|null  $directorPowerDocument
- * @property-read   string|null  $accountantFirstName
- * @property-read   string|null  $accountantLastName
- * @property-read   string|null  $accountantMiddleName
- * @property-read   string|null  $accountantPosition
+ * @property-read   array|null   $director
+ * @property-read   array|null   $accountant
  *
  * @package App\Http\Requests\Organization
  *
@@ -61,16 +57,19 @@ class CreateOrganizationRequest extends FormRequest
             'bankBik' => ['nullable', 'string'],
             'bankAccountNumber' => ['nullable', 'string'],
             'bankCorrespondentAccount' => ['nullable', 'string'],
-            'directorFirstName' => ['nullable', 'string'],
-            'directorLastName' => ['nullable', 'string'],
-            'directorMiddleName' => ['nullable', 'string'],
-            'directorInn' => ['nullable', 'string'],
-            'directorPosition' => ['nullable', 'string'],
-            'directorPowerDocument' => ['nullable', 'string'],
-            'accountantFirstName' => ['nullable', 'string'],
-            'accountantLastName' => ['nullable', 'string'],
-            'accountantMiddleName' => ['nullable', 'string'],
-            'accountantPosition' => ['nullable', 'string'],
+            'director' => ['nullable', 'array'],
+            'director.position' => ['nullable', 'string'],
+            'director.powerDocument' => ['nullable', 'string'],
+            'director.type' => ['nullable', 'string', Rule::in(FounderTypeEnum::plain())],
+            'director.person' => ['nullable', 'array'],
+            'director.person.firstName' => ['nullable', 'string'],
+            'director.person.lastName' => ['nullable', 'string'],
+            'director.person.middleName' => ['nullable', 'string'],
+            'director.person.inn' => ['nullable', 'string'],
+            'accountant.firstName' => ['nullable', 'string'],
+            'accountant.lastName' => ['nullable', 'string'],
+            'accountant.middleName' => ['nullable', 'string'],
+            'accountant.position' => ['nullable', 'string'],
             'profileTypes' => ['nullable', 'array'],
         ];
     }
@@ -96,23 +95,19 @@ class CreateOrganizationRequest extends FormRequest
         $dto->shortName = $this->shortName;
         $dto->address = $this->address;
         $dto->contactEmail = $this->contactEmail;
-        $dto->contactPhone = $this->contactPhone;
+        $dto->contactPhone = Helper::preparePhone($this->contactPhone);
         $dto->bankName = $this->bankName;
         $dto->bankBik = $this->bankBik;
         $dto->bankAccountNumber = $this->bankAccountNumber;
         $dto->bankCorrespondentAccount = $this->bankCorrespondentAccount;
-        $dto->director = new EntityDirectorDto();
-        $dto->director->firstName = $this->directorFirstName;
-        $dto->director->lastName = $this->directorLastName;
-        $dto->director->middleName = $this->directorMiddleName;
-        $dto->director->inn = $this->directorInn;
-        $dto->director->position = $this->directorPosition;
-        $dto->director->powerDocument = $this->directorPowerDocument;
+        $dto->director = $this->director
+            ? (new Hydrator())->create(EntityDirectorDto::class, $this->director)
+            : null;
         $dto->accountant = new EntityAccountantDto();
-        $dto->accountant->firstName = $this->accountantFirstName;
-        $dto->accountant->lastName = $this->accountantLastName;
-        $dto->accountant->middleName = $this->accountantMiddleName;
-        $dto->accountant->position = $this->accountantPosition;
+        $dto->accountant->firstName = $this->accountant['firstName'] ?? null;
+        $dto->accountant->lastName = $this->accountant['lastName'] ?? null;
+        $dto->accountant->middleName = $this->accountant['middleName'] ?? null;
+        $dto->accountant->position = $this->accountant['position'] ?? null;
         return $dto;
     }
 }

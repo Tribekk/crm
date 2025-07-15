@@ -2,6 +2,7 @@
 
 namespace App\Jobs\EntityFullData;
 
+use App\Enums\FounderTypeEnum;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Models\Entity\Entity;
 use App\Repository\Entity\EntityDirectorRepository;
@@ -64,7 +65,7 @@ class OrganizationFullData implements ShouldQueue
             }
 
             $data = $response->data[0];
-            if ($data->type === 'PERSON' && !empty($data->person ?? null)) {
+            if ($data->type === FounderTypeEnum::PERSON->value && !empty($data->person ?? null)) {
                 $this->directorPersonUpdate($this->entity, $data);
             }
         } catch (Throwable $e) {

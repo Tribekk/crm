@@ -177,4 +177,18 @@ export default {
     }
   }
 }
+
+::v-deep.multiselect {
+  .multiselect__input {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    outline: none !important;
+  }
+}
+
 </style>

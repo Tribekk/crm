@@ -49,10 +49,9 @@ class EntityRepository extends BaseAbstract
         $entity->address = $dto->address ?? $entity->address;
         $entity->contact_email = $dto->contactEmail ?? $entity->contact_email;
         $entity->contact_phone = $dto->contactPhone ?? $entity->contact_phone;
-        $entity->contact_site = $dto->contactSite ?? $entity->contact_site;
         $entity->save();
 
-        if ($dto->director) {
+        if ($entity->isUL() && $dto->director) {
             (new EntityDirectorRepository())
                 ->updateOrCreate($entity, $dto->director);
         }

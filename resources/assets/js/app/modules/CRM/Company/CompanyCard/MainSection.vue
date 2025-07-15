@@ -3,10 +3,10 @@
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400 flex items-center">ИНН</div>
       <div class="col-span-2">
-        <inn-input
+        <inn-search
+          ref="innSearch"
           v-model="company.entity.inn"
-          placeholder="Введите ИНН"
-          @input="searchCompany(company.entity.inn)"
+          @update="innUpdate"
         />
       </div>
       <div class="col-span-1 text-gray-400 flex items-center">ОГРН</div>
@@ -218,23 +218,22 @@
 <script>
 
 import {mapGetters, mapMutations} from "vuex";
-import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
-import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import {isIp} from "@app/util/helper";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import UserSelect from "@/js/api/components/UserSelect.vue";
-import ApiUserService from "@/js/api/UserService";
 import {DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import ApiAgentService from "@/js/api/AgentService";
-import {whatsapp, mailto} from "@/js/api/filters/filters";
+import {mailto, whatsapp} from "@/js/api/filters/filters";
+import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
 
 export default {
   name: "MainSection",
-  components: {UserSelect, YoGroupedSelect, YoSelect},
+  components: {InnSearch, UserSelect, YoGroupedSelect, YoSelect},
   data() {
     return {
       companies: [],
+      sourceCompanyId: null,
       newCompanyData: {
         id: null,
         title: null,
@@ -304,47 +303,38 @@ export default {
       const response = await ApiAgentService.find(this.company.sourceAgentId)
       this.selectedAgent = {...response}
     },
-    async searchCompany(query) {
-      if (!query) return
-      this.$loader.show()
-      const result = await CrmCompanyService.searchCompanies(query);
-      this.setDuplicate((result && result.length > 0)
-        ? result.find(item => item.id !== this.company.id)
-        : null
-      )
-      this.$loader.hide()
-      if (!this.duplicate) {
-        await this.brokerSearch(query);
+    // TODO: INN UPDATE
+    async innUpdate(companies) {
+      if (companies.length === 0) return;
+      this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
+      if (this.companies.length === 0) {
+        this.companies = companies;
       }
+      const company = this.companies.find(item => item.source === 'CRM_COMPANY');
+      this.sourceCompanyId = !!company ? company.id : this.companies[0].id;
+      this.selectCompany();
     },
-    async brokerSearch(inn) {
-      this.$loader.hide()
-      this.companies = [];
-      this.newCompanyData = {id: null, title: null};
-      const result = await BrokerCompanyService.find(inn);
-      if (Object.values(result).length === 0) {
-        return;
-      }
-      this.companies = Object.values(result).map(company => {
-        const ogrnLabel = isIp(inn) ? 'ОГРНИП' : 'ОГРН';
-        return {
-          id: company.id,
-          title: company.short_name
-            + (company.ogrn ? ` (${ogrnLabel} ${company.ogrn})` : ''),
-          full_name: company.full_name,
-          ogrn: company.ogrn,
-        }
-      });
-      this.newCompanyData = {...this.companies[0]}
-      this.selectCompany(this.newCompanyData.id)
-      this.$loader.hide()
-    },
-    selectCompany(id) {
-      const brokerCompany = this.companies.find(c => c.id === id);
+    selectCompany() {
+      const company = this.companies.find(c => c.id === this.sourceCompanyId);
+      console.log(company)
       this.company.entity = {
         ...this.company.entity,
-        fullName: brokerCompany.full_name,
-        ogrn: brokerCompany.ogrn,
+        inn: company.inn,
+        ogrn: company.ogrn,
+        kpp: company.kpp,
+        shortName: company.shortName,
+        fullName: company.fullName,
+        address: company.address ?? null,
+        registrationDate: company.registrationDate,
+        director: {
+          ...this.company.entity.director,
+          firstName: company.director.firstName ?? null,
+          lastName: company.director.lastName ?? null,
+          middleName: company.director.middleName ?? null,
+          position: company.director.position ?? null,
+          powerDocument: company.director.powerDocument ?? 'Устав',
+        },
+        founders: company.founders
       }
     },
     sourceTypeChange() {

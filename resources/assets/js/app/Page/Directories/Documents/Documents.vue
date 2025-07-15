@@ -48,7 +48,7 @@
           <td class="text-right">
             <router-link
               :to="{name:'directory-single-document', params:{id:document.id}}"
-              class="btn btn-outline-primary"
+              class="btn btn-outline-primary btn-sm"
             >
               Редактировать
             </router-link>

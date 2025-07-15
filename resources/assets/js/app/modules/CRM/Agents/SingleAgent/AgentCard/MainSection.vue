@@ -195,7 +195,7 @@
 
 <script>
 
-import InnSearch from "@app/components/InnSearch.vue";
+import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
 import {fioSplit} from "@app/util/helper";
 import {AgentCategory, PartnerType, PlatformType} from "@/js/api/Enums/EnumList";
 import YoSelect from "@/js/api/components/YoSelect.vue";
@@ -294,6 +294,7 @@ export default {
         inn: null,
       })
       this.currentEntityIndex = this.agent.entities.length - 1
+      console.log(this.agent.entities)
     },
     entityChange(entity) {
       this.agent.entities.splice(this.currentEntityIndex, 1, entity)

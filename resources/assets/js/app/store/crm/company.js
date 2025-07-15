@@ -35,7 +35,6 @@ const getDefaultState = () => {
       inn: null,
       lastName: null,
       middleName: null,
-      share: 0
     },
   }
   data.originalCompany = _.cloneDeep(data.company)
@@ -131,7 +130,9 @@ export default {
     async createCompany({commit, getters}) {
       commit('fillOriginalCompany', _.cloneDeep(getters.company))
       return CrmCompanyService.createCompany({
-        ...getters.company.entity,
+        ...getters.company,
+        inn: getters.company.entity.inn,
+        ogrn: getters.company.entity.ogrn,
         responsibleUserId: getters.company.responsibleUserId
       })
     },

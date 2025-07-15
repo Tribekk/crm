@@ -60,7 +60,7 @@
 
 <script>
 
-import InnSearch from "@app/components/InnSearch.vue";
+import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
 import {isIp} from "@app/util/helper";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import {mapGetters} from "vuex";
@@ -95,6 +95,7 @@ export default {
     },
   },
   methods: {
+    // TODO: INN UPDATE
     innUpdate(companies) {
       if (companies.length === 0) return;
       this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
@@ -112,7 +113,7 @@ export default {
         inn: company.inn,
         kpp: company.kpp,
         ogrn: company.ogrn,
-        address: company.address?.str ?? null,
+        address: company.address ?? null,
         short_name: company.shortName,
       }
       this.$emit('change', {...this.contact, entity})

@@ -2,6 +2,13 @@ import AbstractEnum from './AbstractEnum';
 import moment from "moment";
 
 
+class FounderType extends AbstractEnum {
+  static PERSON = new FounderType('PERSON', 'Физическое лицо');
+  static COMPANY = new FounderType('COMPANY', 'ЮЛ/ИП');
+  static FOREIGNER = new FounderType('FOREIGNER', 'Иностранная компания');
+  static STATE = new FounderType('STATE', 'Муниципальное образование');
+}
+
 class PartnerType extends AbstractEnum {
   static FL = new PartnerType('FL', 'Физическое лицо');
   static ORG = new PartnerType('ORG', 'ЮЛ/ИП');
@@ -154,6 +161,7 @@ class TimeSheetType extends AbstractEnum {
 }
 
 export {
+  FounderType,
   PartnerType,
   PlatformType,
   AgentCategory,

@@ -33,18 +33,17 @@ class AgentEntityResources extends JsonResource
     {
         return [
             'id' => $this->entity->id,
-            'short_name' => $this->entity->short_name,
+            'shortName' => $this->entity->short_name,
             'inn' => $this->entity->inn,
             'ogrn' => $this->entity->ogrn,
             'kpp' => $this->entity->kpp,
-            'contact_email' => $this->entity->contact_email,
-            'contact_phone' => $this->entity->contact_phone,
-            'contact_site' => $this->entity->contact_site,
+            'contactEmail' => $this->entity->contact_email,
+            'contactPhone' => $this->entity->contact_phone,
             'address' => $this->entity->address,
-            'bank_bik' => $this->entity->bank_bik,
-            'bank_name' => $this->entity->bank_name,
-            'bank_correspondent_account' => $this->entity->bank_correspondent_account,
-            'bank_account_number' => $this->entity->bank_account_number,
+            'bankBik' => $this->entity->bank_bik,
+            'bankName' => $this->entity->bank_name,
+            'bankCorrespondentAccount' => $this->entity->bank_correspondent_account,
+            'bankAccountNumber' => $this->entity->bank_account_number,
         ];
     }
 

@@ -112,7 +112,8 @@ abstract class AbstractTasksRepository
         }
         return $curators->map(function ($curator) {
             $curator['persons'] = $curator['persons']->filter(function ($person) {
-                return in_array($person['id'], $this->filter->getManagers());
+                $id = is_array($person) ? $person['id'] : $person->id;
+                return in_array($id, $this->filter->getManagers());
             });
             return $curator;
         })->filter(function ($curator) {

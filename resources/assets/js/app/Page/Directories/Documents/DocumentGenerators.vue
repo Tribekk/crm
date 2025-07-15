@@ -117,7 +117,7 @@
                     <i class="pi pi-download"/>
                   </button>
                   <yo-file
-                    classList="btn mr-1 mb-3"
+                    classList="mr-1"
                     v-tooltip="'Загрузить шаблон'"
                     @input="(file) => uploadTemplate(i, file)"
                     :disabled="!isEditable || generator.removable"
@@ -159,18 +159,6 @@
                 <yo-select
                   v-model="generator.rule_package"
                   :list="documentPackages"
-                  :disabled="!isEditable || generator.removable"
-                  option-key="title"
-                  value-key="value"
-                />
-              </div>
-            </div>
-            <div class="col-12 col-md-4">
-              <div class="form-group">
-                <label>Метод генерации</label>
-                <yo-select
-                  v-model="generator.method"
-                  :list="documentGeneratorMethods"
                   :disabled="!isEditable || generator.removable"
                   option-key="title"
                   value-key="value"
@@ -230,7 +218,6 @@ export default {
       generators: [],
       documentGenerators: [],
       opfList: [],
-      documentGeneratorMethods: [],
       documentPackages: [],
       organizations: [],
       currentOrganizationId: null,
@@ -250,7 +237,6 @@ export default {
     async loadLists() {
       ApiListService.documentGenerators().then(list => this.documentGenerators = list)
       ApiListService.opfList().then(list => this.opfList = list)
-      ApiListService.documentGeneratorMethods().then(list => this.documentGeneratorMethods = list)
       ApiListService.documentPackages().then(list => this.documentPackages = list)
     },
     async loadOrganizations() {

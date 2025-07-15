@@ -5,7 +5,6 @@ namespace App\Modules\Tasks\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Modules\Tasks\Http\Requests\AddCommentRequest;
 use App\Modules\Tasks\Http\Requests\ChangeEstimateRequest;
 use App\Modules\Tasks\Http\Requests\ChangeHasErrorRequest;
 use App\Modules\Tasks\Http\Requests\ChangeIsUrgencyRequest;
@@ -14,7 +13,6 @@ use App\Modules\Tasks\Http\Requests\ChangeResponsibleUserRequest;
 use App\Modules\Tasks\Http\Requests\ChangeTaskTypeRequest;
 use App\Modules\Tasks\Http\Requests\CreateTaskRequest;
 use App\Modules\Tasks\Http\Requests\GetTaskListRequest;
-use App\Modules\Tasks\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Tasks\Http\Resources\TaskListCollection;
 use App\Modules\Tasks\Http\Resources\TaskResource;
 use App\Modules\Tasks\Http\Resources\TasksListCursorResource;
@@ -39,45 +37,6 @@ class TaskController extends Controller
     {
         $list = $repository->allByCriteriaPaginator($request->transform());
         return ApiResponse::success(new TaskListCollection($list));
-    }
-
-    /**
-     * @param TaskListRepository $repository
-     *
-     * @return JsonResponse
-     */
-    public function getCheckTaskCount(TaskListRepository $repository): JsonResponse
-    {
-        /** @var User $user */
-        $user = Auth::user();
-        return ApiResponse::success($repository->getCheckTaskCount($user));
-    }
-
-    /**
-     * @param GetTaskListRequest $request
-     * @param TasksService       $service
-     *
-     * @return JsonResponse
-     */
-    public function listGroupByStatuses(GetTaskListRequest $request, TasksService $service): JsonResponse
-    {
-        $result = $service->getTasksGroupByStatuses($request->transform(), $request->status);
-        return ApiResponse::success(
-            TasksListCursorResource::collection($result)
-        );
-    }
-
-    /**
-     * @param GetTaskListRequest $request
-     * @param TasksService       $service
-     *
-     * @return JsonResponse
-     */
-    public function statsGroupByStatuses(GetTaskListRequest $request, TasksService $service): JsonResponse
-    {
-        return ApiResponse::success(
-            $service->getStatsGroupByStatuses($request->transform())
-        );
     }
 
     /**
@@ -124,20 +83,48 @@ class TaskController extends Controller
      *
      * @return JsonResponse
      */
-    public function getNonViewedTasks(TaskListRepository $repository): JsonResponse
+    public function getCheckTaskCount(TaskListRepository $repository): JsonResponse
     {
-        return ApiResponse::success($repository->nonViewedTaskIdsForUser(Auth::user()->id));
+        /** @var User $user */
+        $user = Auth::user();
+        return ApiResponse::success($repository->getCheckTaskCount($user));
     }
 
     /**
-     * @param Task           $task
-     * @param TaskRepository $repository
+     * @param GetTaskListRequest $request
+     * @param TasksService       $service
      *
      * @return JsonResponse
      */
-    public function getHistory(Task $task, TaskRepository $repository): JsonResponse
+    public function listGroupByStatuses(GetTaskListRequest $request, TasksService $service): JsonResponse
     {
-        return ApiResponse::success(HistoryRecordResource::collection($repository->getHistory($task)));
+        $result = $service->getTasksGroupByStatuses($request->transform(), $request->status);
+        return ApiResponse::success(
+            TasksListCursorResource::collection($result)
+        );
+    }
+
+    /**
+     * @param GetTaskListRequest $request
+     * @param TasksService       $service
+     *
+     * @return JsonResponse
+     */
+    public function statsGroupByStatuses(GetTaskListRequest $request, TasksService $service): JsonResponse
+    {
+        return ApiResponse::success(
+            $service->getStatsGroupByStatuses($request->transform())
+        );
+    }
+
+    /**
+     * @param TaskListRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getNonViewedTasks(TaskListRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->nonViewedTaskIdsForUser(Auth::user()->id));
     }
 
     /**
@@ -171,7 +158,7 @@ class TaskController extends Controller
         ChangeResponsibleUserRequest $request,
     ): JsonResponse
     {
-        $service->changeResponsibleUser($task, $request->transform());
+        $service->changeResponsibleUser($task, $request->responsibleUserId, $request->getUserId());
         return ApiResponse::success();
     }
 
@@ -189,8 +176,7 @@ class TaskController extends Controller
         ChangeEstimateRequest $request,
     ): JsonResponse
     {
-        $service->changeEstimate($task, $request->transform());
-
+        $service->changeEstimate($task, $request->estimateString, $request->getUserId());
         return ApiResponse::success();
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Deal\Events;
 
+use App\Enums\CrmEventEnum;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\SerializesModels;
 
@@ -11,6 +12,6 @@ class DealCreated extends AbstractEvent
 
     public function getSlug(): string
     {
-        return 'deal-created';
+        return CrmEventEnum::DEAL_CREATED->value;
     }
 }

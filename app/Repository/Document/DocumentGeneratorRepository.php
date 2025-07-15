@@ -56,9 +56,6 @@ class DocumentGeneratorRepository extends BaseAbstract
         if (array_key_exists('priority', $data)) {
             $generator->priority = $data['priority'];
         }
-        if (array_key_exists('method', $data)) {
-            $generator->method = $data['method'];
-        }
         $generator->save();
         return $generator;
     }

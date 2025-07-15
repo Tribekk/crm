@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2 items-start">
       <div class="col-span-1 text-gray-400 flex items-center">ИНН *</div>
       <div class="col-span-2 text-right">
         <inn-search
@@ -25,7 +25,17 @@
           @change="selectCompany"
         />
         <template v-else>
-          <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
+          <div class="flex items-center">
+            <yo-input v-model="deal.company.entity.shortName" :disabled="true"/>
+            <i
+              v-if="deal.company.entity.shortName"
+              v-clipboard="() => deal.company.entity.shortName"
+              v-clipboard:success="()=>{$toast.success('Наименование скопировано')}"
+              v-tooltip="{content:'Скопировать наименование'}"
+              class="pi pi-copy cursor-pointer ml-1"
+              @click.prevent
+            />
+          </div>
           <div class="text-right">
             <router-link
               v-if="deal.company.id && $store.getters['user/hasPermission']('company.read')"
@@ -134,17 +144,15 @@ import {mapGetters, mapMutations} from "vuex";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {priceFilter} from "@/js/api/filters/filters";
 import {IssuedPortal} from "@/js/api/Enums/EnumList";
-import {DealSourceChannel, DealSourceType, CompanySourceType, DealClientType} from "@app/modules/CRM/Enum/EnumList";
+import {CompanySourceType, DealClientType, DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoInputDropDownV2 from "@app/components/_ui/YoInputDropDownV2.vue";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import InnSearch from "@app/components/InnSearch.vue";
 import moment from "moment/moment";
-import ApiAgentService from "@/js/api/AgentService";
 import AgentContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/AgentContactsSection.vue";
 import CompanyContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/CompanyContactsSection.vue";
 import DealContactsSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/DealContactsSection.vue";
-import PromptModal from "@app/components/_ui/Modals/PromptModal";
 import AgentSection from "@app/modules/CRM/Deals/InfoBlock/MainSection/AgentSection.vue";
 
 export default {
@@ -180,20 +188,6 @@ export default {
     companyInn() {
       return this.$route.query.companyInn
     },
-  },
-  async created() {
-    if (this.isNewDeal) {
-      if (this.$route.params.company) {
-        this.deal.company = {...this.$route.params.company};
-      }
-      this.deal.title = this.$route.params.title ?? this.deal.title;
-      this.deal.productType = this.$route.params.productType ?? this.deal.productType;
-      this.deal.execSum = this.$route.params.execSum ?? this.deal.execSum;
-      this.deal.purchaseLink = this.$route.params.purchaseLink ?? this.deal.purchaseLink;
-      this.deal.purchaseNumber = this.$route.params.purchaseNumber ?? this.deal.purchaseNumber;
-      this.deal.procurementObject = this.$route.params.procurementObject ?? this.deal.procurementObject;
-      this.deal.responsibleUser.id = this.userId;
-    }
   },
   data() {
     return {

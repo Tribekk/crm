@@ -51,6 +51,7 @@ readonly class DealAgentService
         ], [
             'deal_id' => $this->deal->id,
             'agent_id' => $data['agent_id'],
+            'entity_id' => $data['entity_id'] ?? null,
             'commission' => $data['commission'],
             'payment_status' => $data['payment_status'],
         ]);

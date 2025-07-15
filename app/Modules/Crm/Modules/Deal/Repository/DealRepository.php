@@ -7,6 +7,7 @@ use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use App\Modules\Crm\Models\CrmDealCommission;
 use App\Modules\Crm\Modules\Deal\Dto\ChangeStateDto;
 use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Models\TaskLog;
 use App\Modules\Tasks\Service\EstimateParser;
 use App\Repository\BaseAbstract;
 use Carbon\Carbon;
@@ -100,33 +101,6 @@ class DealRepository extends BaseAbstract
     public function changeState(ChangeStateDto $dto): void
     {
         $this->performUpdate($dto, $dto->getId());
-    }
-
-    public function getHistory(CrmDeal $deal): Collection
-    {
-        $events = $deal->events
-            ->merge($deal->commission->events ?? new Collection())
-            ->merge($deal->company->events ?? new Collection())
-            ->merge($deal->company->entity->events ?? new Collection());
-
-        $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
-
-        $tasksComments = new Collection();
-        /** @var Task $task */
-        foreach ($tasks as $task) {
-            $tasksComments = $tasksComments->merge($task->logs()->with(['task', 'user'])->get());
-        }
-        $events = $events->merge($tasksComments);
-
-        // Заявки и статусы заявок
-        foreach ($deal->bids as $bid) {
-            $events = $events->merge($bid->events);
-            foreach ($bid->statuses as $status) {
-                $events = $events->merge($status->events);
-            }
-        }
-
-        return $events->sortBy('created_at');
     }
 
     /**

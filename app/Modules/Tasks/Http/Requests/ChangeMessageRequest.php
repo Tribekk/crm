@@ -4,7 +4,6 @@ namespace App\Modules\Tasks\Http\Requests;
 
 use App\Core\Http\Requests\TransformableRequest;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeMessage\ChangeMessageDto;
-use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use Illuminate\Support\Facades\Auth;
 
 class ChangeMessageRequest extends TransformableRequest

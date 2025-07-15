@@ -280,7 +280,7 @@
           </div>
           <div class="mt-4 text-right">
             <button
-              class="button-shaking btn btn-success text-2xl font-medium"
+              class="btn btn-primary text-2xl font-medium"
               @click="createDeal"
             >
               Создать сделку
@@ -317,7 +317,6 @@
 import {format, parseISO} from "date-fns";
 import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import ReturnRoute from "@app/components/ReturnRoute.vue";
-import {mapGetters} from "vuex";
 
 export default {
   name: 'Company',
@@ -661,7 +660,18 @@ export default {
     createDeal() {
       this.$loader.show()
       this.$server.get('/company/broker/' + this.companyId).then(response => {
-        const entity = response.data.data;
+        const entity = {
+            address: response.data?.data?.address?.str ?? null,
+            brokerId: response.data?.data?.brokerId ?? null,
+            director: response.data?.data?.director ?? {},
+            founders: response.data?.data?.founders ?? [],
+            fullName: response.data?.data?.fullName ?? null,
+            shortName: response.data?.data?.shortName ?? null,
+            inn: response.data?.data?.inn ?? null,
+            kpp: response.data?.data?.kpp ?? null,
+            ogrn: response.data?.data?.ogrn ?? null,
+            registrationDate: response.data?.data?.registrationDate ?? null,
+        };
         this.$router.push({
           name: 'crm-deal-create',
           params: {company: {entity}}

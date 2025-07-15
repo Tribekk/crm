@@ -128,6 +128,18 @@
               :disabled="!isEditable"
             />
           </div>
+          <template v-if="agentEntities(agent.agent_id).length > 1">
+            <div class="col-span-1 text-gray-400 flex items-center">Компания агента</div>
+            <div class="col-span-2">
+              <yo-select
+                v-model="agent.entity_id"
+                :list="agentEntities(agent.agent_id)"
+                class="flex-1"
+                option-key="short_name"
+                value-key="id"
+              />
+            </div>
+          </template>
           <div class="col-span-1 text-gray-400 flex items-center">Комиссия</div>
           <div class="col-span-2">
             <yo-currency-input
@@ -150,18 +162,17 @@
         <div class="col-span-2 text-right">
           <template v-if="isEditable">
             <span v-if="!agent.removable" v-tooltip="{content:'Удалить агента из сделки'}">
-              <yo-button
-                class-list="btn btn-sm btn-outline-danger"
-                label="Удалить"
-                @click="toggleRemovableAgent(agent)"
-              />
+              <button class="btn btn-sm" @click="toggleRemovableAgent(agent)">
+                Удалить
+              </button>
             </span>
             <span v-else v-tooltip="{content:'Восстановить агента'}">
-              <yo-button
-                class-list="btn btn-sm btn-outline-danger"
-                label="Восстановить"
+              <button
+                class="btn btn-sm"
                 @click="toggleRemovableAgent(agent)"
-              />
+              >
+                Восстановить
+              </button>
             </span>
           </template>
         </div>
@@ -244,10 +255,10 @@ import {priceFilter} from "@/js/api/filters/filters";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import {
+  DealAgentPaymentStatus,
   DealClientType,
   DealIssuedChannel,
   DealProfileType,
-  DealAgentPaymentStatus,
 } from "@app/modules/CRM/Enum/EnumList";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import ApiAgentService from "@/js/api/AgentService";
@@ -329,18 +340,24 @@ export default {
     },
     issuedChannelOnChange() {
       if (!!this.deal.issuedBank) return
-      this.fillDeal({ ...this.deal, issuedBank: (DealIssuedChannel.from(this.deal.issuedChannel)).title})
+      this.fillDeal({...this.deal, issuedBank: (DealIssuedChannel.from(this.deal.issuedChannel)).title})
     },
     availableAgents(agentId) {
       const selectedAgents = this.deal.agents.filter(a => !!a.agent_id && a.agent_id !== agentId).map(a => a.agent_id);
       return this.agents.filter(a => !selectedAgents.includes(a.id));
     },
+    agentEntities(agentId) {
+      if (!agentId) return []
+      return this.agents.find(agent => agent.id === agentId).entities;
+    },
     addAgent() {
       this.addAgentFromBlueprint()
     },
     changeAgent(i, agentId) {
+      const entities = this.agentEntities(agentId);
       this.deal.agents.splice(i, 1, {
         agent_id: agentId,
+        entity_id: entities.length > 0 ? entities[0].id : null,
         commission: 0,
         payment_status: DealAgentPaymentStatus.NOT.id,
         contacts: [],
@@ -351,7 +368,7 @@ export default {
       if (!user) return
       this.fillDeal({
         ...this.deal,
-        department: { ...user.department }
+        department: {...user.department}
       })
     },
     async recalculate() {

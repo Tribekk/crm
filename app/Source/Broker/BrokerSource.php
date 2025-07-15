@@ -237,6 +237,10 @@ class BrokerSource
             if ($exception->getCode() === 401) {
                 throw new Exception('Недействительный ключ интеграции с сервисом');
             }
+            Log::error('[BROKER] ' . $exception->getMessage(), [
+                'url' => "{$this->url}/{$point}",
+                'data' => $data
+            ]);
             throw new Exception('Не удалось получить ответ от сервиса');
         } catch (Throwable $exception) {
             throw new Exception('Не удалось получить ответ от сервиса');

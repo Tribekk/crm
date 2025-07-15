@@ -3,14 +3,10 @@
 namespace App\Modules\Tasks\Repository;
 
 use App\Models\User;
-use App\Modules\Crm\Models\CrmDealAccountingDocument;
-use App\Modules\Crm\Models\CrmDealCommission;
 use App\Modules\Tasks\Dto\Request\Create\CreateTaskDto;
-use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeHasError\ChangeHasErrorDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeIsUrgency\ChangeIsUrgencyDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeMessage\ChangeMessageDto;
-use App\Modules\Tasks\Dto\Request\Patch\ChangeResponsibleUser\ChangeResponsibleDto;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeTaskType\ChangeTypeDto;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
@@ -67,15 +63,15 @@ class TaskRepository extends BaseAbstract
 
     /**
      */
-    public function changeResponsible(Task $task, ChangeResponsibleDto $dto): void
+    public function changeResponsible(Task $task, string $responsibleUserId): void
     {
         $chain = $task->user_chain;
-        $chain[] = $dto->responsibleUser->id;
+        $chain[] = $responsibleUserId;
 
         if ($task->responsibleUser->isCurator()) {
             $task->responsible_curator_id = $task->responsible_id;
         }
-        $task->responsible_id = $dto->responsibleUser->id;
+        $task->responsible_id = $responsibleUserId;
         $task->user_chain = $chain;
 
         if ($task->estimate_in_minutes) {
@@ -87,9 +83,9 @@ class TaskRepository extends BaseAbstract
 
     /**
      */
-    public function changeEstimate(Task $task, ChangeEstimateDto $dto): void
+    public function changeEstimate(Task $task, int $estimateInMinutes): void
     {
-        $task->estimate_in_minutes = $dto->estimateInMinutes;
+        $task->estimate_in_minutes = $estimateInMinutes;
         if (!$task->responsible_date) {
             $task->responsible_date = now();
         }
@@ -121,13 +117,6 @@ class TaskRepository extends BaseAbstract
             $task->responsible_date = now();
         }
         $task->save();
-    }
-
-    public function getHistory(Task $task): Collection
-    {
-        return $task->comments()->with(['user', 'files'])->get()
-            ->merge($task->logs()->with('user')->get())
-            ->sortBy('created_at');
     }
 
     /**

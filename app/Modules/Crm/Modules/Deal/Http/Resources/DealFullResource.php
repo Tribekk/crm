@@ -6,6 +6,7 @@ use App\Models\Department;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmDeal;
+use App\Modules\Crm\Models\CrmDealCommission;
 use App\Modules\Crm\Models\CrmEntity;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -53,7 +54,7 @@ class DealFullResource extends JsonResource
             'issuedChannel' => $this->deal->issued_channel,
             'issuedBank' => $this->deal->issued_bank,
             'profileType' => $this->deal->profile_type,
-            'commission' => new CommissionResource($this->deal->commission),
+            'commission' => new CommissionResource($this->deal->commission ?? new CrmDealCommission()),
             'agents' => DealAgentResource::collection($this->deal->dealAgents),
             'note' => $this->deal->note,
             'organizationId' => $this->deal->organization_id,

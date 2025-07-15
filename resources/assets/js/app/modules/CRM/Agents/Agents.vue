@@ -5,10 +5,12 @@
         <h1 class="inline-block vertical-align-middle">Мои агенты</h1>
       </div>
       <div v-if="$store.getters['user/hasPermission']('agent.write')" class="text-right">
-        <yo-button
-          label="Добавить агента"
+        <button
+          class="btn btn-sm btn-primary"
           @click="create"
-        />
+        >
+          Добавить агента
+        </button>
       </div>
     </div>
     <div class="row form-group items-center my-4">
@@ -22,12 +24,13 @@
             type="text"
             @input="debounced"
           >
-          <yo-button
+          <button
             :disabled="!filter.search"
             class="btn btn-sm mr-4"
-            label="Очистить"
             @click="searchFilterClear"
-          />
+          >
+            Очистить
+          </button>
         </div>
       </div>
     </div>
@@ -39,29 +42,22 @@
             <th-sort :sort="sort" @sort="onSort" name="name" label="Наименование" />
             <th-sort :sort="sort" @sort="onSort" name="fio" label="Контакт" />
             <th-sort :sort="sort" @sort="onSort" name="contact_phone" label="Телефон" />
+            <th-sort :sort="sort" @sort="onSort" name="type" label="Тип" />
           </tr>
           </thead>
           <tbody>
           <tr v-for="(agent) in agents" class="cursor-pointer" @click="show(agent)">
             <td>
               {{ agent.name }}
-              <div v-if="agent.entity.inn" class="text-sm text-gray-400 mt-2">
-                ИНН {{ agent.entity.inn }}
-                <i
-                  v-if="agent.entity.inn"
-                  v-clipboard="() => agent.entity.inn"
-                  v-clipboard:success="()=>{$toast.success('ИНН скопирован')}"
-                  v-tooltip="{content:'Скопировать ИНН'}"
-                  class="pi pi-copy text-gray-400 cursor-pointer"
-                  @click.prevent
-                />
-              </div>
             </td>
             <td>
               {{ agent.last_name }} {{ agent.first_name }} {{ agent.middlename }}
             </td>
             <td>
               {{ agent.contact_phone }}
+            </td>
+            <td>
+              {{ PartnerType.from(agent.type).getTitle() }}
             </td>
           </tr>
           </tbody>
@@ -90,6 +86,7 @@ import {integerStorage, objectStorage, remember} from "@/js/api/utils/storage";
 import ApiAgentService from "@/js/api/AgentService";
 import ThSort from "@/js/api/components/Table/ThSort.vue";
 import {dateFormat} from "@/js/api/filters/filters";
+import {PartnerType} from "@/js/api/Enums/EnumList";
 
 export default {
   name: "Agents",
@@ -111,6 +108,7 @@ export default {
         lastPage: 0
       },
       debounced: _.debounce(this.loadAgents, 150, {trailing: true}),
+      PartnerType,
     };
   },
   filters: {

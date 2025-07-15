@@ -1,11 +1,17 @@
 import CrmService from "../../../api/CRM/CrmService";
-import ApiUserService from "@/js/api/UserService";
 import _ from 'lodash';
 import {DealAgentPaymentStatus} from "@app/modules/CRM/Enum/EnumList";
+import ApiHistoryService from "@/js/api/CRM/HistoryService";
 
 const getDefaultState = () => {
   return {
-    deal: {},
+    deal: {
+      company: {
+        entity: {
+          inn: '',
+        },
+      },
+    },
     originalDeal: {},
     dealHistory: [],
     dealRelated: [],
@@ -58,9 +64,11 @@ const getDefaultState = () => {
       fio: null,
       phone: null,
       email: null,
+      isOwner: true,
     },
     agentBlueprint: {
       agent_id: null,
+      entity_id: null,
       commission: 0,
       payment_status: DealAgentPaymentStatus.NOT.id,
       contacts: [],
@@ -202,7 +210,7 @@ export default {
         commit('fillDealHistory', [])
         return
       }
-      return CrmService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));
+      return ApiHistoryService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));
     },
     loadDealRelated({getters, commit}) {
       if (!getters.deal.id) return
@@ -244,17 +252,17 @@ export default {
       })
     },
     uploadDealAttachments({commit, dispatch}, data) {
-      return CrmService.addDealAttachments(data.dealId, data.files).then(attachments => {
+      return CrmService.addDealAttachments(data.dealId, data.files).then(() => {
         dispatch('loadDealAttachments', data.dealId);
       })
     },
     addDealAttachmentsFromCloud({commit, dispatch}, data) {
-      return CrmService.addDealAttachmentFromCloud(data.dealId, data.sourceLocations).then(attachments => {
+      return CrmService.addDealAttachmentFromCloud(data.dealId, data.sourceLocations).then(() => {
         dispatch('loadDealAttachments', data.dealId);
       })
     },
     deleteDealAttachments({commit, dispatch}, data) {
-      return CrmService.deleteDealAttachment(data.dealId, data.attachmentIds).then(attachments => {
+      return CrmService.deleteDealAttachment(data.dealId, data.attachmentIds).then(() => {
         dispatch('loadDealAttachments', data.dealId);
       })
     },

@@ -4,12 +4,17 @@ namespace App\Modules\Tasks\Service;
 
 use App\Modules\Crm\Models\CrmComment;
 use App\Modules\Crm\Models\CrmCommentFile;
+use App\Modules\Tasks\Enums\EventType;
+use App\Modules\Tasks\Events\Dto\TaskChangedDto;
+use App\Modules\Tasks\Events\TaskChanged;
+use App\Modules\Tasks\Events\TaskCommentCreated;
 use App\Modules\Tasks\Http\Requests\TaskComment\CreateCommentRequest;
 use App\Modules\Tasks\Http\Requests\TaskComment\UpdateCommentRequest;
 use App\Modules\Tasks\Http\Requests\TaskComment\UploadCommentRequest;
 use App\Modules\Tasks\Models\Task;
 use App\Service\Comment\CommentFileService;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 readonly class TasksCommentService
@@ -30,14 +35,17 @@ readonly class TasksCommentService
      *
      * @return CrmComment
      */
-    public function create(Task $task, CreateCommentRequest $request): CrmComment
+    public function create(Task $task, CreateCommentRequest $request, string $initiatorId): CrmComment
     {
+        DB::beginTransaction();
+        event(new TaskCommentCreated($task, $initiatorId, $request->message));
         /** @var CrmComment $comment */
         $comment = $task->comments()->create([
             'message' => $request->message,
             'user_id' => $request->userId
         ]);
         (new CommentFileService())->upload($comment, $request->prepareAttachments);
+        DB::commit();
         return $comment;
     }
 

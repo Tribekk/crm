@@ -97,7 +97,10 @@ class TaskStatusController extends Controller
      */
     public function return(TaskActionRequest $request): JsonResponse
     {
-        $this->service->return($request->getTask(), $request->getUserId());
+        $this->service->return(
+            $request->getTask(),
+            $request->getUserId()
+        );
         return ApiResponse::success();
     }
 

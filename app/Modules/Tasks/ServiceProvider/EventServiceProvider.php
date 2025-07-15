@@ -2,10 +2,12 @@
 
 namespace App\Modules\Tasks\ServiceProvider;
 
-use App\Modules\Tasks\Events\TaskCommentAdded;
+use App\Modules\Tasks\Events\TaskCommentCreated;
 use App\Modules\Tasks\Events\TaskCreated;
-use App\Modules\Tasks\Events\TaskResponsibleChanged;
+use App\Modules\Tasks\Events\TaskChanged;
 use App\Modules\Tasks\Events\TaskStatusChanged;
+use App\Modules\Tasks\Listeners\LogTaskCommentCreated;
+use App\Modules\Tasks\Listeners\LogTaskCreated;
 use App\Modules\Tasks\Listeners\LogStatusChangeEvent;
 use App\Modules\Tasks\Listeners\LogTaskUpdated;
 use App\Modules\Tasks\Listeners\NotifyOnComment;
@@ -19,16 +21,17 @@ class EventServiceProvider extends ServiceProvider
 {
     protected $listen = [
         TaskCreated::class => [
-            LogStatusChangeEvent::class,
+            LogTaskCreated::class,
             NotifyOnCreate::class,
         ],
         TaskStatusChanged::class => [
             LogStatusChangeEvent::class,
         ],
-        TaskCommentAdded::class => [
+        TaskCommentCreated::class => [
+            LogTaskCommentCreated::class,
             NotifyOnComment::class,
         ],
-        TaskResponsibleChanged::class => [
+        TaskChanged::class => [
             LogTaskUpdated::class,
             NotifyOnResponsible::class,
         ],

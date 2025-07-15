@@ -25,6 +25,30 @@ readonly class TaskStatusService
     }
 
     /**
+     * Новая
+     *
+     * @param Task   $task
+     * @param string $userId
+     *
+     * @return void
+     * @throws UnacceptableStatusException
+     */
+    public function new(Task $task, string $userId): void
+    {
+        DB::beginTransaction();
+        Log::channel('task-actions')->debug('Смена статуса на "Новая": ' . $task->id);
+        $task->stackEvent(new TaskStatusChanged($task, $userId));
+        $this->stateManager->new($task, $userId);
+        TasksDateService::ready($task);
+        PlannedDateManager::recalculate($task->responsible_id);
+        (new TaskTimeSpentService($task))->calculate();
+        DB::commit();
+        Log::channel('task-actions')
+            ->debug('Успешная смена статуса на "Новая": ' . $task->id);
+        NotificationManager::send($task);
+    }
+
+    /**
      * Готова к работе
      *
      * @param Task   $task

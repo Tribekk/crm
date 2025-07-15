@@ -8,7 +8,7 @@
         v-for="item in items"
         v-if="(item.isShow ?? true) === true"
         @click.prevent="go(item.name)"
-        :class="['yo-button-tab', { 'is-active': isCurrent(item.name) }]"
+        :class="['button-tab', 'mr-1', { 'is-active': isCurrent(item.name) }]"
       >
         {{ item.title }}
       </button>
@@ -42,7 +42,7 @@ export default {
 
 <style scoped lang="scss">
 @import "@/scss/redesign/theme";
-.yo-button-tab {
+.button-tab {
   padding: 0.45rem 1rem;
   font-size: 0.875rem;
   font-weight: 500;

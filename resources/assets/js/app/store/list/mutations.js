@@ -23,4 +23,10 @@ export default {
   fillUserGroupByDepartment(state, payload) {
     state.userGroupByDepartment = payload
   },
+  fillRoles(state, payload) {
+    state.roles = payload
+  },
+  fillPositions(state, payload) {
+    state.positions = payload
+  },
 }

@@ -1,6 +1,14 @@
 <?php
+declare(strict_types=1);
+
 require __DIR__ . '/vendor/autoload.php';
-$map = require __DIR__ . '/bootstrap/cache/classes.php';
-foreach ($map as $class => $path) {
-    opcache_preload($path);
+
+if (!function_exists('opcache_preload')) {
+    return;
+}
+
+$classMap = require __DIR__ . '/vendor/composer/autoload_classmap.php';
+
+foreach ($classMap as $file) {
+    opcache_preload($file);
 }

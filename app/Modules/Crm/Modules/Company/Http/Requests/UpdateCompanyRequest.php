@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Company\Http\Requests;
 
+use App\Helper\Helper;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityDto;
@@ -127,7 +128,7 @@ class UpdateCompanyRequest extends FormRequest
             $founderDto->documentNumber = $founder['documentNumber'];
             $founderDto->documentCode = $founder['documentCode'];
             $founderDto->documentIssued = $founder['documentIssued'];
-            $founderDto->documentDate = $founder['documentDate'];
+            $founderDto->documentDate = Helper::prepareDate($founder['documentDate'] ?? null);
             $founderDto->share = $founder['share'];
             $founderDto->removable = $founder['removable'] ?? false;
             $founders->push($founderDto);

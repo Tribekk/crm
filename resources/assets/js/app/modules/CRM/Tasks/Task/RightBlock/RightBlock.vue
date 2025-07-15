@@ -1,5 +1,6 @@
 <template>
   <div class="p-4 pt-12 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
+    <message />
     <history :history="history"/>
     <controls :task="task" @change="reload"/>
   </div>
@@ -9,14 +10,14 @@ import {mapActions, mapGetters} from "vuex";
 import {format} from "date-fns";
 import YoText from "@app/components/_ui/YoText.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
-import LogRecord from "@app/modules/CRM/Tasks/Task/_components/History/LogRecord/LogRecord.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
 import Controls from "@app/modules/CRM/Tasks/Task/_components/Controls/Controls.vue";
 import History from "@app/modules/CRM/Tasks/Task/_components/History/History.vue";
+import Message from "@app/modules/CRM/Tasks/Task/_components/Message.vue";
 
 export default {
   name: "RightBlock",
-  components: {History, Controls, YoGroupedSelect, LogRecord, YoText, YoSelect},
+  components: {History, Controls, YoGroupedSelect, YoText, YoSelect, Message},
   filters: {
     dateTimeSeconds(value) {
       return format(new Date(value), 'dd.MM.yyyy HH:mm:ss')

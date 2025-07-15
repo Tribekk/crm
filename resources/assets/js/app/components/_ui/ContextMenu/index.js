@@ -21,7 +21,6 @@ export default {
     if (!this.component) {
       return false;
     }
-    this.component.hide();
     if (document.getElementById('yo-context-menu')) {
       let domElement = document.getElementById("yo-context-menu");
       domElement.parentNode.removeChild(domElement);

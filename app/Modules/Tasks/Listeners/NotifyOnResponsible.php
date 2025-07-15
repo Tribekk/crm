@@ -3,15 +3,15 @@
 namespace App\Modules\Tasks\Listeners;
 
 use App\Models\User;
-use App\Modules\Tasks\Events\TaskResponsibleChanged;
+use App\Modules\Tasks\Events\TaskChanged;
 use App\Modules\Tasks\Notifications\TaskResponsibleChangedNotification;
 
 class NotifyOnResponsible
 {
-    public function handle(TaskResponsibleChanged $event): void
+    public function handle(TaskChanged $event): void
     {
         /** @var User $targetUser */
-        $targetUser = User::query()->find($event->dto->responsibleUser->id);
+        $targetUser = User::query()->find($event->getCausedById());
         $targetUser->notify(new TaskResponsibleChangedNotification($event->task));
     }
 }

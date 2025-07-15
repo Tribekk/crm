@@ -89,9 +89,21 @@ export default {
       this.$refs.createAgent.show()
     },
     change(agentId) {
+      const entities = this.agents.find(a => a.id === agentId).entities
+      const agent = {
+        ...this.agentBlueprint,
+        agent_id: agentId,
+        entity_id: entities.length > 0 ? entities[0].id : null
+      }
+      this.deal.agents.unshift(agent)
+      if (!!this.dealAgentId) {
+        const i = this.deal.agents.findIndex(agent => agent.agent_id === this.dealAgentId)
+        this.deal.agents.splice(i, 1, {
+          ...this.deal.agents[i],
+          removable: true
+        })
+      }
       this.dealAgentId = agentId
-      const selectedAgent = {...this.agentBlueprint, agent_id: this.dealAgentId}
-      this.fillDeal({...this.deal, agents: [selectedAgent]})
     },
   },
 }

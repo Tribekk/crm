@@ -1,6 +1,7 @@
 import AbstractEnum from './AbstractEnum';
 import moment from "moment";
 
+
 class PartnerType extends AbstractEnum {
   static FL = new PartnerType('FL', 'Физическое лицо');
   static ORG = new PartnerType('ORG', 'ЮЛ/ИП');
@@ -9,6 +10,12 @@ class PartnerType extends AbstractEnum {
 class PlatformType extends AbstractEnum {
   static YOFIN = new PlatformType('YOFIN', 'YoFin');
   static TENDERTECH = new PlatformType('TENDERTECH', 'Тендертех');
+}
+
+class AgentCategory extends AbstractEnum {
+  static AGENT = new PlatformType('AGENT', 'Агент');
+  static BANKER = new PlatformType('BANKER', 'Банкир');
+  static CLIENT = new PlatformType('CLIENT', 'Клиент');
 }
 
 class MonthsEnum extends AbstractEnum {
@@ -149,6 +156,7 @@ class TimeSheetType extends AbstractEnum {
 export {
   PartnerType,
   PlatformType,
+  AgentCategory,
   MonthsEnum,
   WeekEnum,
   PeriodsEnum,

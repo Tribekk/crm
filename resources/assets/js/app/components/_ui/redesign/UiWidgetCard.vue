@@ -58,6 +58,7 @@ export default {
   box-shadow: $shadow-soft;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
   overflow: hidden;
+  overflow-y: auto;
 
   &:hover {
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);

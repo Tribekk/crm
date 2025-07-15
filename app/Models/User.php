@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Helper\Helper;
 use App\Models\User\UserMailSetting;
 use App\Models\User\UserProductionRate;
 use App\Models\User\UserWidget;
@@ -128,7 +129,15 @@ class User extends Authenticatable
      */
     public function getFio(): string
     {
-        return $this->last_name . ' ' . $this->first_name . ' ' . $this->middle_name;
+        return Helper::uniteFio($this->first_name, $this->last_name, $this->middle_name);
+    }
+
+    /**
+     * @return string
+     */
+    public function getShortFio(): string
+    {
+        return Helper::shortFio($this->first_name, $this->last_name, $this->middle_name);
     }
 
     /**

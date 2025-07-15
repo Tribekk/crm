@@ -13,10 +13,10 @@ use App\Modules\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsFromCloudRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\ChangeStateRequest;
-use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\CreateDealRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealsCursorRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DealsPaginatorRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\DeleteAttachmentsRequest;
+use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\CreateDealRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\UpdateDealRequest;
 use App\Modules\Crm\Modules\Deal\Http\Resources\AttachmentResource;
 use App\Modules\Crm\Modules\Deal\Http\Resources\DealCallCollectionResource;
@@ -150,12 +150,6 @@ class DealController extends Controller
     {
         $repository->deleteById($deal->id);
         return ApiResponse::success();
-    }
-
-    public function getHistory(CrmDeal $deal, DealRepository $repository): JsonResponse
-    {
-        $history = $repository->getHistory($deal);
-        return ApiResponse::success(HistoryRecordResource::collection($history));
     }
 
     public function createTask(

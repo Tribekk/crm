@@ -73,7 +73,7 @@
             </div>
           </div>
           <div class="text-right mt-4">
-            <button class="btn btn-success" @click="createDeal">
+            <button class="btn btn-primary" @click="createDeal">
               Создать сделку <i class="pi pi-plus-circle ml-2"></i>
             </button>
           </div>
@@ -184,7 +184,6 @@ import {format, parseISO} from "date-fns";
 import {priceFilter} from "@/js/api/filters/filters";
 import BrokerWinnerService from "@/js/api/Broker/WinnerService";
 import ReturnRoute from "@app/components/ReturnRoute.vue";
-import {mapGetters} from "vuex";
 import {DealProductType} from "@app/modules/CRM/Enum/EnumList";
 
 export default {
@@ -222,7 +221,18 @@ export default {
     createDeal() {
       this.$loader.show()
       this.$server.get('/company/broker/' + this.winner.company_id).then(response => {
-        const entity = response.data.data;
+          const entity = {
+            address: response.data?.data?.address?.str ?? null,
+            brokerId: response.data?.data?.brokerId ?? null,
+            director: response.data?.data?.director ?? {},
+            founders: response.data?.data?.founders ?? [],
+            fullName: response.data?.data?.fullName ?? null,
+            shortName: response.data?.data?.shortName ?? null,
+            inn: response.data?.data?.inn ?? null,
+            kpp: response.data?.data?.kpp ?? null,
+            ogrn: response.data?.data?.ogrn ?? null,
+            registrationDate: response.data?.data?.registrationDate ?? null,
+        };
         this.$router.push({
           name: 'crm-deal-create',
           params: {

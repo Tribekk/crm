@@ -3,7 +3,7 @@
     <div class="col-12 mt-2">
       <label>Роли пользователя</label>
       <div class="row">
-        <div v-for="role in roles" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
+        <div v-for="role in roles.items" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
           <input
             :id="'role-' + role.name"
             v-model="user.roles"
@@ -20,8 +20,8 @@
 </template>
 
 <script>
-import ApiPermissionService from "@/js/api/PermissionService";
 import YoSelect from "@/js/api/components/YoSelect.vue";
+import {mapGetters} from "vuex";
 
 export default {
   name: 'AdminInfo',
@@ -31,21 +31,17 @@ export default {
       required: true
     },
   },
-  data() {
-    return {
-      roles: [],
-    }
-  },
   created() {
-    this.loadRoleList();
+    this.$store.dispatch('list/loadRoles')
+  },
+  computed: {
+    ...mapGetters({
+      roles: 'list/roles',
+    }),
   },
   methods: {
     getRoleTitle(role) {
       return Object.values(this.roles).find(item => item.name === role).title || 'Не определена';
-    },
-    async loadRoleList() {
-      const data = await ApiPermissionService.getRoleList();
-      this.roles = data.items ?? [];
     },
   },
 };

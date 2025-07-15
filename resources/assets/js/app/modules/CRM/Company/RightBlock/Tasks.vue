@@ -1,0 +1,28 @@
+<template>
+  <div class="flex-grow-1 gap-3 flex flex-col">
+    <div v-for="record in tasks" class="flex gap-3 flex-col">
+      <task-log :record="record"/>
+    </div>
+  </div>
+</template>
+<script>
+
+import {mapGetters} from "vuex";
+import {CrmEventEnum} from "@app/modules/CRM/Enum/EnumList";
+import TaskLog from "@app/modules/CRM/_components/HistoryRecord/Task/TaskLog.vue";
+import BidStatusChangeEvent from "@app/modules/CRM/_components/HistoryRecord/Bid/BidStatusChangeEvent.vue";
+import BidCreatedEvent from "@app/modules/CRM/_components/HistoryRecord/Bid/BidCreatedEvent.vue";
+
+export default {
+  name: "Tasks",
+  components: {TaskLog, BidStatusChangeEvent, BidCreatedEvent},
+  computed: {
+    ...mapGetters({
+      history: 'company/companyHistory',
+    }),
+    tasks() {
+      return this.history.filter(item => item.event === CrmEventEnum.TASK_LOG_RECORD.id)
+    },
+  }
+}
+</script>

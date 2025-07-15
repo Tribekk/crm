@@ -53,13 +53,15 @@
               Редактировать
             </router-link>
             <span v-tooltip="document.object_count > 0 ? 'Есть загруженные/сгенерированные документы' : 'Удалить'">
-              <yo-button
+              <button
                 v-if="$store.getters['user/hasPermission']('directory.write')"
-                class="ml-1"
+                class="btn btn-sm ml-1"
                 label="Удалить"
                 @click="showConfirmRemoval(document)"
                 :disabled="document.object_count > 0"
-              />
+              >
+                Удалить
+              </button>
             </span>
           </td>
         </tr>

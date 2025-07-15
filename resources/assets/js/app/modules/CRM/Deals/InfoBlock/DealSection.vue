@@ -176,11 +176,8 @@ export default {
       return this.$store.getters['user/hasPermission']('deal.write');
     },
   },
-  async created() {
-    await this.loadLists()
-    if (this.isNewDeal && this.$route.params.company) {
-      this.deal.company = {...this.$route.params.company};
-    }
+  created() {
+    this.loadLists()
   },
   data() {
     return {

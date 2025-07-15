@@ -29,6 +29,7 @@ class CompanyFullResource extends JsonResource
             'sourceAgentId' => $this->company->source_agent_id,
             'sourceAgentContactId' => $this->company->source_agent_contact_id,
             'entity' => new EntityFullResource($this->company->entity),
+            'taskCount' => $this->company->tasks->count() + $this->company->dealTasks->count()
         ];
     }
 }

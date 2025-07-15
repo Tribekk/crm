@@ -137,7 +137,6 @@ export default {
   watch: {
     value() {
       this.inn = this.value;
-      debugger
       if (this.autoLoad) {
         this.onInput()
       }

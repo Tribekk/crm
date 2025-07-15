@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Company\Http\Requests;
 
+use App\Enums\FounderTypeEnum;
 use App\Helper\Helper;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
@@ -13,6 +14,7 @@ use App\Models\User;
 use App\Modules\Crm\Enums\DealSourceChannel;
 use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
+use ClassTransformer\Hydrator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -47,20 +49,55 @@ class UpdateCompanyRequest extends FormRequest
             'sourceChannel' => ['nullable', 'string', Rule::in(DealSourceChannel::plain())],
             'sourceType' => ['nullable', 'string', Rule::in(DealSourceType::plain())],
             'entity' => ['nullable', 'array'],
-            'entity.fullName' => ['nullable', 'string'],
-            'entity.shortName' => ['nullable', 'string'],
             'entity.inn' => ['nullable', 'string', new InnRule()],
-            'entity.kpp' => ['nullable', 'string'],
             'entity.ogrn' => ['nullable', 'string', new OgrnRule()],
+            'entity.fullName' => ['nullable', 'string'],
             'entity.address' => ['nullable', 'string'],
             'entity.registrationDate' => ['nullable', 'string'],
             'entity.contactPhone' => ['nullable', 'string'],
             'entity.contactEmail' => ['nullable', 'string'],
+            'entity.bankBik' => ['nullable', 'string'],
+            'entity.bankAccountNumber' => ['nullable', 'string'],
+            'entity.bankName' => ['nullable', 'string'],
+            'entity.bankCorrespondentAccount' => ['nullable', 'string'],
+            'entity.director' => ['nullable', 'array'],
+            'entity.director.position' => ['nullable', 'string'],
+            'entity.director.powerDocument' => ['nullable', 'string'],
+            'entity.director.type' => ['nullable', 'string', Rule::in(FounderTypeEnum::plain())],
+            'entity.director.person' => ['nullable', 'array'],
+            'entity.director.person.firstName' => ['nullable', 'string'],
+            'entity.director.person.lastName' => ['nullable', 'string'],
+            'entity.director.person.middleName' => ['nullable', 'string'],
+            'entity.director.company' => ['nullable', 'array'],
+            'entity.director.company.fullName' => ['nullable', 'string'],
+            'entity.director.company.inn' => ['nullable', 'string'],
             'entity.contacts' => ['nullable', 'array'],
             'entity.contacts.*.id' => ['nullable', 'string'],
             'entity.contacts.*.fio' => ['nullable', 'string'],
             'entity.contacts.*.phone' => ['nullable', 'string'],
             'entity.contacts.*.email' => ['nullable', 'string'],
+            'entity.founders' => ['nullable', 'array'],
+            'entity.founders.*.share' => ['nullable', 'numeric'],
+            'entity.founders.*.removable' => ['nullable', 'boolean'],
+            'entity.founders.*.type' => ['nullable', 'string', Rule::in(FounderTypeEnum::plain())],
+            'entity.founders.*.person' => ['nullable', 'array'],
+            'entity.founders.*.person.lastName' => ['nullable', 'string'],
+            'entity.founders.*.person.firstName' => ['nullable', 'string'],
+            'entity.founders.*.person.middleName' => ['nullable', 'string'],
+            'entity.founders.*.person.inn' => ['nullable', 'string'],
+            'entity.founders.*.person.documentSeries' => ['nullable', 'string'],
+            'entity.founders.*.person.documentNumber' => ['nullable', 'string'],
+            'entity.founders.*.person.documentCode' => ['nullable', 'string'],
+            'entity.founders.*.person.documentIssued' => ['nullable', 'string'],
+            'entity.founders.*.person.documentDate' => ['nullable', 'string'],
+            'entity.founders.*.company' => ['nullable', 'array'],
+            'entity.founders.*.company.fullName' => ['nullable', 'string'],
+            'entity.founders.*.company.inn' => ['nullable', 'string'],
+            'entity.founders.*.company.country' => ['nullable', 'string'],
+            'entity.founders.*.company.oksm' => ['nullable', 'string'],
+            'entity.founders.*.company.registrationCode' => ['nullable', 'string'],
+            'entity.founders.*.company.registrationAgency' => ['nullable', 'string'],
+            'entity.founders.*.company.address' => ['nullable', 'string'],
         ];
     }
 
@@ -95,43 +132,15 @@ class UpdateCompanyRequest extends FormRequest
         $dto->bankCorrespondentAccount = $this->entity['bankCorrespondentAccount'] ?? null;
         $dto->bankAccountNumber = $this->entity['bankAccountNumber'] ?? null;
         $dto->bankName = $this->entity['bankName'] ?? null;
-        $dto->director = $this->toEntityDirectorDto();
-        $dto->founders = $this->toFounderDtoCollection();
+        $dto->director = $this->entity['director']
+            ? (new Hydrator())->create(EntityDirectorDto::class, $this->entity['director'])
+            : null;
+        $dto->founders = collect($this->entity['founders'] ?? [])->map(function ($founder) {
+            return (new Hydrator())->create(EntityFounderDto::class, $founder);
+        });
         $dto->contacts = $this->toContactDtoCollection();
 
         return $dto;
-    }
-
-    private function toEntityDirectorDto(): EntityDirectorDto
-    {
-        $director = new EntityDirectorDto();
-        $director->firstName = $this->entity['director']['firstName'];
-        $director->lastName = $this->entity['director']['lastName'];
-        $director->middleName = $this->entity['director']['middleName'];
-        $director->position = $this->entity['director']['position'];
-        $director->powerDocument = $this->entity['director']['powerDocument'];
-        return $director;
-    }
-
-    private function toFounderDtoCollection(): Collection
-    {
-        $founders = new Collection();
-        foreach (($this->entity['founders'] ?? []) as $founder) {
-            $founderDto = new EntityFounderDto();
-            $founderDto->lastName = $founder['lastName'];
-            $founderDto->firstName = $founder['firstName'];
-            $founderDto->middleName = $founder['middleName'];
-            $founderDto->inn = $founder['inn'];
-            $founderDto->documentSeries = $founder['documentSeries'];
-            $founderDto->documentNumber = $founder['documentNumber'];
-            $founderDto->documentCode = $founder['documentCode'];
-            $founderDto->documentIssued = $founder['documentIssued'];
-            $founderDto->documentDate = Helper::prepareDate($founder['documentDate'] ?? null);
-            $founderDto->share = $founder['share'];
-            $founderDto->removable = $founder['removable'] ?? false;
-            $founders->push($founderDto);
-        }
-        return $founders;
     }
 
     private function toContactDtoCollection(): Collection

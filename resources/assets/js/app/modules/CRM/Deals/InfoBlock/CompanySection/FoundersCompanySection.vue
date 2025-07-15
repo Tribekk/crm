@@ -39,9 +39,9 @@
           </button>
         </template>
         <template v-else>
-            <span :class="{'text-danger':isEmptyFounderName(founder)}">
-              {{ getFounderName(founder) }}
-            </span>
+          <span :class="{'text-danger':isEmptyFounderName(founder)}">
+            {{ getFounderName(founder) }}
+          </span>
         </template>
       </div>
       <div class="col-span-1 text-gray-400 text-right items-center flex justify-end">

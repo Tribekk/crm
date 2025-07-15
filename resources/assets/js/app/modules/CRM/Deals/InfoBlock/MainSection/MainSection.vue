@@ -185,45 +185,6 @@ export default {
       fillDeal: 'deal/fillDeal',
       setCompanyInn: 'deal/setCompanyInn',
     }),
-    // TODO: INN UPDATE
-    async refresh() {
-      this.$loader.show()
-      await this.$server.get(`/company/${this.deal.company.entity.id}/broker/`).then(response => {
-        const company = response.data.data
-        const dealCompany = {
-          ...this.deal.company,
-          inn: company.inn,
-          ogrn: company.ogrn,
-          entity: {
-            ...this.deal.company.entity,
-            inn: company.inn,
-            ogrn: company.ogrn,
-            kpp: company.kpp,
-            shortName: company.shortName,
-            fullName: company.fullName,
-            address: company.address ?? null,
-            registrationDate: company.registrationDate,
-            director: {
-              ...this.deal.company.entity.director,
-              firstName: company.director.firstName ?? null,
-              lastName: company.director.lastName ?? null,
-              middleName: company.director.middleName ?? null,
-              position: company.director.position ?? null,
-              powerDocument: company.director.powerDocument ?? 'Устав',
-            },
-            founders: company.founders
-          },
-        }
-        this.fillDeal({
-          ...this.deal,
-          company: dealCompany,
-          clientType: company.source === CompanySourceType.BROKER.id
-            ? DealClientType.NEW_CLIENT.id
-            : (company.hasPaidDeal ? DealClientType.PAYMENT_PERFORMED.id : DealClientType.RETURNED_CLIENT.id)
-        })
-      }).finally(() => this.$loader.hide());
-      this.$loader.hide()
-    },
     companyOnChange(value) {
       const company = {
         inn: value.inn,

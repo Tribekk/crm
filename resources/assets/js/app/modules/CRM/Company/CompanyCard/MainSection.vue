@@ -1,14 +1,7 @@
 <template>
   <div>
+    <company-search v-model="company.entity.inn" @input="companyOnChange" />
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400 flex items-center">ИНН</div>
-      <div class="col-span-2">
-        <inn-search
-          ref="innSearch"
-          v-model="company.entity.inn"
-          @update="innUpdate"
-        />
-      </div>
       <div class="col-span-1 text-gray-400 flex items-center">ОГРН</div>
       <div class="col-span-2">
         <ogrn-input
@@ -16,54 +9,23 @@
           disabled
         />
       </div>
-      <template v-if="!isNewCompany">
-        <div class="col-span-1 text-gray-400 flex items-center">Наименование</div>
-        <div class="col-span-2 relative">
-          <yo-input
-            v-model="company.entity.shortName"
-            :disabled="true"
-            placeholder="Введите наименование"
-          />
-          <div class="text-right">
-            <router-link
-              v-if="company.entity.brokerId"
-              :to="{name: 'broker-company', params: { id: company.entity.brokerId }}"
-              target='_blank'
-            >
-              подсказка
-            </router-link>
-          </div>
+      <div class="col-span-1 text-gray-400 flex items-center">Наименование</div>
+      <div class="col-span-2 relative">
+        <yo-input
+          v-model="company.entity.shortName"
+          :disabled="true"
+          placeholder="Введите наименование"
+        />
+        <div class="text-right">
+          <router-link
+            v-if="company.entity.brokerId"
+            :to="{name: 'broker-company', params: { id: company.entity.brokerId }}"
+            target='_blank'
+          >
+            подсказка
+          </router-link>
         </div>
-      </template>
-      <template v-else>
-        <div class="col-span-1 text-gray-400 flex items-center">Наименование</div>
-        <div class="col-span-2 relative">
-          <yo-select
-            v-if="companies.length > 1"
-            v-model="newCompanyData.title"
-            :disabled="companies.length === 0"
-            :list="companies"
-            class="col-span-2"
-            option-key="title"
-            value-key="id"
-          />
-          <template v-else>
-            <yo-input
-              v-model="newCompanyData.title"
-              :disabled="true"
-            />
-            <div class="text-right">
-              <router-link
-                v-if="company.entity.brokerId && $store.getters['user/hasPermission']('broker.read')"
-                :to="{name: 'broker-company', params: { id: company.entity.brokerId }}"
-                target='_blank'
-              >
-                подсказка
-              </router-link>
-            </div>
-          </template>
-        </div>
-      </template>
+      </div>
       <div class="col-span-1 text-gray-400 flex items-center">Ответственный</div>
       <div class="col-span-2">
         <user-select
@@ -226,10 +188,11 @@ import {DealSourceChannel, DealSourceType} from "@app/modules/CRM/Enum/EnumList"
 import ApiAgentService from "@/js/api/AgentService";
 import {mailto, whatsapp} from "@/js/api/filters/filters";
 import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
+import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
 
 export default {
   name: "MainSection",
-  components: {InnSearch, UserSelect, YoGroupedSelect, YoSelect},
+  components: {CompanySearch, InnSearch, UserSelect, YoGroupedSelect, YoSelect},
   data() {
     return {
       companies: [],
@@ -303,38 +266,11 @@ export default {
       const response = await ApiAgentService.find(this.company.sourceAgentId)
       this.selectedAgent = {...response}
     },
-    // TODO: INN UPDATE
-    async innUpdate(companies) {
-      if (companies.length === 0) return;
-      this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
-      if (this.companies.length === 0) {
-        this.companies = companies;
-      }
-      const company = this.companies.find(item => item.source === 'CRM_COMPANY');
-      this.sourceCompanyId = !!company ? company.id : this.companies[0].id;
-      this.selectCompany();
-    },
-    selectCompany() {
-      const company = this.companies.find(c => c.id === this.sourceCompanyId);
-      console.log(company)
+    async companyOnChange(value) {
       this.company.entity = {
         ...this.company.entity,
-        inn: company.inn,
-        ogrn: company.ogrn,
-        kpp: company.kpp,
-        shortName: company.shortName,
-        fullName: company.fullName,
-        address: company.address ?? null,
-        registrationDate: company.registrationDate,
-        director: {
-          ...this.company.entity.director,
-          firstName: company.director.firstName ?? null,
-          lastName: company.director.lastName ?? null,
-          middleName: company.director.middleName ?? null,
-          position: company.director.position ?? null,
-          powerDocument: company.director.powerDocument ?? 'Устав',
-        },
-        founders: company.founders
+        ...value,
+        id: this.company.entity.id
       }
     },
     sourceTypeChange() {

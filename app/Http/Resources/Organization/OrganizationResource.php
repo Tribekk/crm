@@ -2,9 +2,9 @@
 
 namespace App\Http\Resources\Organization;
 
+use App\Http\Resources\Entity\Director\DirectorResource;
 use App\Models\Entity\EntityDirector;
 use App\Models\Organization;
-use App\Modules\Crm\Modules\Deal\Http\Resources\DirectorResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

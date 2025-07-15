@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Deal\Http\Resources;
+namespace App\Http\Resources\Entity\Director;
 
 use App\Models\Person;
 use Illuminate\Http\Request;

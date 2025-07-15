@@ -50,7 +50,7 @@ final readonly class ContactController
      *
      * @return JsonResponse
      */
-    public function get(Contact $contact): JsonResponse
+    public function show(Contact $contact): JsonResponse
     {
         return ApiResponse::success(new ContactResources($contact));
     }

@@ -1,15 +1,11 @@
 <template>
   <div>
+    <company-search
+      v-model="contact.entity.inn"
+      @update="companyOnChange"
+      :disabled="!isNewContact || readonly"
+    />
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-1 text-gray-400 flex items-center">ИНН</div>
-      <div class="col-span-2">
-        <inn-search
-          ref="innSearch"
-          v-model="contact.entity.inn"
-          @update="innUpdate"
-          :disabled="!isNewContact || readonly"
-        />
-      </div>
       <div class="col-span-1 text-gray-400 flex items-center">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
       <div class="col-span-2">
         <yo-input v-model="contact.entity.ogrn" />
@@ -20,7 +16,7 @@
       </div>
       <div class="col-span-1 text-gray-400 flex items-center">Наименование компании</div>
       <div class="col-span-2">
-        <yo-input v-model="contact.entity.short_name" />
+        <yo-input v-model="contact.entity.shortName" />
       </div>
       <div class="col-span-1 text-gray-400 flex items-center">ФИО</div>
       <div class="col-span-2">
@@ -37,7 +33,6 @@
         <phone-input
           v-model="contact.phone"
           placeholder="Введите номер телефона"
-          class="form-control"
           :disabled="readonly"
         />
       </div>
@@ -90,10 +85,11 @@ import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
 import {isIp} from "@app/util/helper";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import {mapGetters} from "vuex";
+import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
 
 export default {
   name: "MainSection",
-  components: {YoDatePicker, InnSearch},
+  components: {CompanySearch, YoDatePicker, InnSearch},
   props: {
     contact: {
       type: Object,
@@ -127,28 +123,16 @@ export default {
     },
   },
   methods: {
-    // TODO: INN UPDATE
-    innUpdate(companies) {
-      if (companies.length === 0) return;
-      this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
-      if (this.companies.length === 0) {
-        this.companies = companies;
-      }
-      const company = this.companies.find(item => item.source === 'CRM_COMPANY');
-      this.sourceCompanyId = !!company ? company.id : this.companies[0].id;
-      this.selectCompany();
-    },
-    selectCompany() {
-      const company = this.companies.find(c => c.id === this.sourceCompanyId);
-      const entity = {
-        ...this.contact.entity,
-        inn: company.inn,
-        kpp: company.kpp,
-        ogrn: company.ogrn,
-        address: company.address ?? null,
-        short_name: company.shortName,
-      }
-      this.$emit('change', {...this.contact, entity})
+    companyOnChange(value) {
+      this.$emit('change', {
+        ...this.contact,
+        entity:  {
+          ...this.contact.entity,
+          ...value,
+          id: this.contact.entity.id,
+        }
+      })
+      console.log(this.contact.entity)
     },
     // loadBankByBik() {
     //   this.$emit('change', {

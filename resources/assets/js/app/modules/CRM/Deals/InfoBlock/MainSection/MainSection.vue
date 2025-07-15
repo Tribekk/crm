@@ -2,7 +2,7 @@
   <div>
     <company-search
       v-model="deal.company.entity.inn"
-      @input="companyOnChange"
+      @update="companyOnChange"
       :disabled="!isEditable"
       :auto-load="isNewDeal"
     />

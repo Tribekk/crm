@@ -205,7 +205,6 @@ export default {
       fillDeal: 'deal/fillDeal',
     }),
     ...mapActions({
-      loadDealHistory: 'deal/loadDealHistory',
       loadDealMails: 'deal/loadDealMails',
       loadDealCalls: 'deal/loadDealCalls',
       saveDeal: 'deal/saveDeal',
@@ -287,14 +286,12 @@ export default {
         if (!this.isNewDeal) return
         this.section = 'MainSection';
         this.fillDealFromBlueprint()
-        await this.loadDealHistory()
       }
     },
     'deal.id': {
       immediate: true,
       async handler() {
         this.section = 'MainSection';
-        await this.loadDealHistory()
       }
     },
     'deal.state': {

@@ -54,8 +54,7 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('list/loadDepartments')
-    this.loadDealHistory().then(() => this.scrollToBottom())
+    this.$store.dispatch('list/loadDepartments');
   },
   async mounted() {
     this.fillDealFromBlueprint()
@@ -76,7 +75,8 @@ export default {
     }),
     scrollToBottom() {
       const section = document.getElementById("dealRightSection")
-      section.scrollTop = section.scrollHeight
+      const content = section.querySelector('.ui-widget-card')
+      content.scrollTop = content.scrollHeight
     },
     centrifuge() {
       const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`;
@@ -163,10 +163,11 @@ export default {
       immediate: true,
       async handler(dealId) {
         if (!this.isNewDeal && dealId) {
-          await this.loadDeal(dealId)
-          await this.loadDealMails(dealId)
-          await this.loadDealCalls(dealId)
-          await this.loadBoard(this.deal.board.id)
+          await this.loadDeal(dealId);
+          await this.loadDealMails(dealId);
+          await this.loadDealCalls(dealId);
+          await this.loadBoard(this.deal.board.id);
+          this.loadDealHistory().then(() => this.scrollToBottom());
           this.centrifuge();
         }
       }

@@ -207,6 +207,7 @@ export default {
     loadDealHistory({getters, commit}) {
       if (!getters.deal.id) {
         commit('fillDealHistory', [])
+        debugger
         return
       }
       return ApiHistoryService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));

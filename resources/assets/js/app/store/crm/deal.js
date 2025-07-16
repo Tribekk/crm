@@ -82,6 +82,7 @@ const getDefaultState = () => {
       documentIssued: null,
       documentNumber: null,
       documentSeries: null,
+      birthDate: null,
       firstName: null,
       inn: null,
       lastName: null,

@@ -128,6 +128,7 @@ class CreateDealRequest extends FormRequest
             'company.entity.founders.*.person.documentCode' => ['nullable', 'string'],
             'company.entity.founders.*.person.documentIssued' => ['nullable', 'string'],
             'company.entity.founders.*.person.documentDate' => ['nullable', 'string'],
+            'company.entity.founders.*.person.birthDate' => ['nullable', 'string'],
             'company.entity.founders.*.company' => ['nullable', 'array'],
             'company.entity.founders.*.company.fullName' => ['nullable', 'string'],
             'company.entity.founders.*.company.inn' => ['nullable', 'string'],

@@ -28,6 +28,7 @@ class FounderPersonResource extends JsonResource
             'documentDate' => $this->person->document_date,
             'documentCode' => $this->person->document_code,
             'documentIssued' => $this->person->document_issued,
+            'birthDate' => $this->person->birth_date,
         ];
     }
 }

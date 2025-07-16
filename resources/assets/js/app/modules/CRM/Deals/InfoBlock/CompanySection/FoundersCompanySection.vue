@@ -145,6 +145,16 @@
                   :disabled="founder.removable"
                 />
               </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Дата рождения</div>
+              <div class="col-span-2">
+                <yo-date-picker
+                  v-model="founder.person.birthDate"
+                  format="DD.MM.YYYY"
+                  placeholder="дд.мм.гггг"
+                  position="right"
+                  :disabled="founder.removable"
+                />
+              </div>
             </div>
           </template>
           <template v-else-if="founder.type === FounderType.FOREIGNER.id">

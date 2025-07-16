@@ -2,15 +2,7 @@
 
 namespace App\Jobs\EntityFullData;
 
-use App\Enums\FounderTypeEnum;
-use App\Helper\Helper;
-use App\Http\Dto\Entity\EntityDirectorDto;
-use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Entity\Entity;
-use App\Models\Entity\EntityDirector;
-use App\Models\Entity\EntityFounder;
-use App\Repository\Entity\EntityDirectorRepository;
-use App\Repository\Entity\EntityFounderRepository;
 use App\Source\Broker\BrokerSource;
 use Exception;
 use Illuminate\Bus\Queueable;
@@ -51,8 +43,6 @@ class CrmCompanyFullData implements ShouldQueue
                 Log::debug("Поиск компании ИНН {$this->entity->inn} ОГРН {$this->entity->ogrn}: компания найдена");
             }
             $this->update();
-            $this->director();
-            $this->founders();
         } catch (Throwable $e) {
             Log::error($e->getMessage() . PHP_EOL, [
                 'e' => $e
@@ -95,86 +85,6 @@ class CrmCompanyFullData implements ShouldQueue
         $this->entity->okved_description = $data->okved->description ?? null;
         $this->entity->region_code = $data->region_code ?? null;
         $this->entity->save();
-    }
-
-    /**
-     * @return void
-     * @throws Exception
-     */
-    private function director(): void
-    {
-        $source = new BrokerSource();
-
-        $response = $source->getCompanyDirectors($this->entity->broker_id);
-        if (empty($response) || empty($response->data ?? null)) {
-            return;
-        }
-
-        $data = $response->data[0];
-        if ($data->type !== FounderTypeEnum::PERSON->value || empty($data->person ?? null)) {
-            return;
-        }
-
-        $director = $this->entity->director ?? new EntityDirector();
-
-        $dto = new EntityDirectorDto();
-        $dto->firstName = $director->person->first_name ?? $data->person->first_name ?? null;
-        $dto->lastName = $director->person->last_name ?? $data->person->last_name ?? null;
-        $dto->middleName = $director->person->middle_name ?? $data->person->middle_name ?? null;
-        $dto->inn = $director->person->inn ?? $data->person->inn ?? null;
-        $dto->position = $director->position ?? $data->position ?? null;
-        $dto->powerDocument = $director->power_document ?? null;
-        (new EntityDirectorRepository())->updateOrCreate($this->entity, $dto);
-    }
-
-    /**
-     * @return void
-     */
-    private function founders(): void
-    {
-        $source = new BrokerSource();
-
-        try {
-            $response = $source->getCompanyFounders($this->entity->broker_id);
-        } catch (Exception $exception) {
-            return;
-        }
-        if (empty($response) || empty($response->data ?? null)) {
-            return;
-        }
-        foreach ($response->data as $data) {
-            if ($data->type !== FounderTypeEnum::PERSON->value || !($data->person ?? null) || !($data->person->inn ?? null)) {
-                continue;
-            }
-            if ($data->status !== 'ACTUAL') {
-                continue;
-            }
-
-            /** @var EntityFounder $founder */
-            $founder = $this->entity->founders->first(function (EntityFounder $entityFounder) use ($data) {
-                return $entityFounder->person->inn === $data->person->inn;
-            });
-
-            /** Учредитель был удален */
-            if ($founder->is_deleted ?? false) {
-                continue;
-            }
-
-            $dto = new EntityFounderDto();
-            $dto->country = $founder->person->citizenship ?? $data->person->country ?? null;
-            $dto->firstName = $founder->person->first_name ?? $data->person->first_name ?? null;
-            $dto->lastName = $founder->person->last_name ?? $data->person->last_name ?? null;
-            $dto->middleName = $founder->person->middle_name ?? $data->person->middle_name ?? null;
-            $dto->inn = $founder->person->inn ?? $data->person->inn;
-            $dto->share = $founder->share ?? $data->share_percent ?? null;
-            $dto->documentSeries = $founder->person->document_series ?? null;
-            $dto->documentCode = $founder->person->document_code ?? null;
-            $dto->documentNumber = $founder->person->document_number ?? null;
-            $dto->documentIssued = $founder->person->document_issued ?? null;
-            $dto->documentDate = Helper::prepareDate($founder->person->document_date ?? null);
-
-            (new EntityFounderRepository())->updateOrCreate($this->entity, $dto);
-        }
     }
 
     public function failed(Exception $e = null)

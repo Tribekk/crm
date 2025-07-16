@@ -90,6 +90,7 @@ class UpdateCompanyRequest extends FormRequest
             'entity.founders.*.person.documentCode' => ['nullable', 'string'],
             'entity.founders.*.person.documentIssued' => ['nullable', 'string'],
             'entity.founders.*.person.documentDate' => ['nullable', 'string'],
+            'entity.founders.*.person.birthDate' => ['nullable', 'string'],
             'entity.founders.*.company' => ['nullable', 'array'],
             'entity.founders.*.company.fullName' => ['nullable', 'string'],
             'entity.founders.*.company.inn' => ['nullable', 'string'],

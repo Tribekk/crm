@@ -46,6 +46,7 @@ class EntityFounderRepository
             $person->document_date = $dto->person->documentDate;
             $person->document_code = $dto->person->documentCode;
             $person->document_issued = $dto->person->documentIssued;
+            $person->birth_date = $dto->person->birthDate;
             $person->save();
             $entityFounder->founderable_type = Person::class;
             $entityFounder->founderable_id = $person->id;
@@ -90,6 +91,7 @@ class EntityFounderRepository
             $person->document_date = $dto->person->documentDate;
             $person->document_code = $dto->person->documentCode;
             $person->document_issued = $dto->person->documentIssued;
+            $person->birth_date = $dto->person->birthDate;
             $person->save();
         } else {
             $company = $entityFounder->company();

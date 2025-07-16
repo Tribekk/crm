@@ -33,6 +33,7 @@ class FounderDtoMapper
             $dto->person->documentCode = $founder->person()->document_code;
             $dto->person->documentDate = Helper::prepareDate($founder->person()->document_date);
             $dto->person->documentIssued = $founder->person()->document_issued;
+            $dto->person->birthDate = $founder->person()->birth_date;
         } else {
             $dto->type = FounderTypeEnum::COMPANY;
             $dto->company = new FounderCompanyDto();

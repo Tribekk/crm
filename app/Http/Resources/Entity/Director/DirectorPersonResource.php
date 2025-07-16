@@ -21,6 +21,7 @@ class DirectorPersonResource extends JsonResource
             'lastName' => $this->person->last_name,
             'firstName' => $this->person->first_name,
             'middleName' => $this->person->middle_name,
+            'birthDate' => $this->person->birth_date,
         ];
     }
 }

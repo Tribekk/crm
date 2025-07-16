@@ -19,7 +19,7 @@
       <!-- Правая часть -->
       <div id="dealRightSection" class="right-modal-section">
         <ui-widget-card bg="bg-gray-soft" class="w-full">
-          <right-block/>
+          <right-block @select="selectSection"/>
         </ui-widget-card>
       </div>
     </div>
@@ -153,6 +153,12 @@ export default {
       deal.manager =  { id: this.userId };
       deal.department =  { id: this.departmentId };
       this.fillDeal(deal)
+    },
+    selectSection(section) {
+      if (section !== 'tasks' && section !== 'history') {
+        return
+      }
+      this.scrollToBottom()
     },
   },
   beforeDestroy() {

@@ -5,9 +5,6 @@
       <deal-updated v-else-if="record.event === CrmEventEnum.DEAL_UPDATED.id" :record="record"/>
       <deal-comment v-else-if="record.event === CrmEventEnum.DEAL_COMMENT.id" :record="record"/>
       <deal-commission-updated v-else-if="record.event === CrmEventEnum.DEAL_COMMISSION_UPDATED.id" :record="record"/>
-      <template v-else>
-        {{ record }}
-      </template>
     </div>
   </div>
 </template>

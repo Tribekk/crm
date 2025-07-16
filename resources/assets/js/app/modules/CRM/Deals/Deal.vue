@@ -11,14 +11,14 @@
 
       <!-- Левая часть -->
       <div class="left-modal-section">
-        <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
+        <ui-widget-card bg="bg-gray-soft" class="w-full">
           <info-block/>
         </ui-widget-card>
       </div>
 
       <!-- Правая часть -->
-      <div class="right-modal-section">
-        <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
+      <div id="dealRightSection" class="right-modal-section">
+        <ui-widget-card bg="bg-gray-soft" class="w-full">
           <right-block/>
         </ui-widget-card>
       </div>
@@ -55,6 +55,7 @@ export default {
   },
   created() {
     this.$store.dispatch('list/loadDepartments')
+    this.loadDealHistory().then(() => this.scrollToBottom())
   },
   async mounted() {
     this.fillDealFromBlueprint()
@@ -66,12 +67,17 @@ export default {
       loadDeal: 'deal/loadDeal',
       loadDealMails: 'deal/loadDealMails',
       loadDealCalls: 'deal/loadDealCalls',
+      loadDealHistory: 'deal/loadDealHistory',
     }),
     ...mapMutations({
       fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
       resetStore: 'deal/reset',
       fillDeal: 'deal/fillDeal',
     }),
+    scrollToBottom() {
+      const section = document.getElementById("dealRightSection")
+      section.scrollTop = section.scrollHeight
+    },
     centrifuge() {
       const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`;
 

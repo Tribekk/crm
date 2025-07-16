@@ -267,7 +267,6 @@ export default {
         return handleRequestException(e, this.$toast, true)
       }
       this.$toast.success('Успешно')
-      await this.loadDealHistory()
       await this.loadDealMails(this.deal.id)
       await this.loadDealCalls(this.deal.id)
       if (!!this.$refs.accountingDocumentsSection) {

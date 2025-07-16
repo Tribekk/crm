@@ -32,17 +32,5 @@ export default {
       return this.history.filter(item => item.event !== CrmEventEnum.TASK_LOG_RECORD.id)
     },
   },
-  async created() {
-    this.loadDealHistory().then(() => this.scrollToBottom())
-  },
-  methods: {
-    ...mapActions({
-      loadDealHistory: 'deal/loadDealHistory',
-    }),
-    scrollToBottom() {
-      const section = document.getElementById("dealRightSection")
-      section.scrollTop = section.scrollHeight
-    },
-  }
 }
 </script>

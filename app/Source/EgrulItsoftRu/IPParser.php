@@ -2,8 +2,12 @@
 
 namespace App\Source\EgrulItsoftRu;
 
+use App\Helper\Helper;
 use App\Source\EgrulItsoftRu\Dto\CompanyDto;
+use App\Source\EgrulItsoftRu\Dto\DirectorDto\DirectorDto;
+use App\Source\EgrulItsoftRu\Dto\DirectorDto\PersonDto;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
 class IPParser extends AbstractParser
 {
@@ -23,6 +27,16 @@ class IPParser extends AbstractParser
         $dto->okved = ($this->content->{'СвОКВЭД'}->{'СвОКВЭДОсн'}->{'@attributes'}->{'КодОКВЭД'} ?? null);
         $dto->okvedDescription = ($this->content->{'СвОКВЭД'}->{'СвОКВЭДОсн'}->{'@attributes'}->{'НаимОКВЭД'} ?? null);
         $dto->contactEmail = mb_strtolower($this->content->{'СвАдрЭлПочты'}->{'@attributes'}->{'E-mail'} ?? null);
+
+        $dto->directors = new Collection();
+        $director = new DirectorDto();
+        $director->dateStart = $dto->registrationDate;
+        $director->person = new PersonDto();
+        $director->person->firstName = $this->firstNameParse();
+        $director->person->lastName = $this->lastNameParse();
+        $director->person->middleName = $this->middleNameParse();
+        $dto->directors->push($director);
+
         return $dto;
     }
 
@@ -61,12 +75,36 @@ class IPParser extends AbstractParser
     /**
      * @return ?string
      */
+    private function firstNameParse(): ?string
+    {
+        return Helper::capitalLetter($this->content->{'СвФЛ'}->{'ФИОРус'}->{'@attributes'}->{'Имя'} ?? null);
+    }
+
+    /**
+     * @return ?string
+     */
+    private function lastNameParse(): ?string
+    {
+        return Helper::capitalLetter($this->content->{'СвФЛ'}->{'ФИОРус'}->{'@attributes'}->{'Фамилия'} ?? null);
+    }
+
+    /**
+     * @return ?string
+     */
+    private function middleNameParse(): ?string
+    {
+        return Helper::capitalLetter($this->content->{'СвФЛ'}->{'ФИОРус'}->{'@attributes'}->{'Отчество'} ?? null);
+    }
+
+    /**
+     * @return ?string
+     */
     private function nameParse(): ?string
     {
         $fio = array_filter([
-            ($this->content->{'СвФЛ'}->{'ФИОРус'}->{'@attributes'}->{'Фамилия'} ?? null),
-            ($this->content->{'СвФЛ'}->{'ФИОРус'}->{'@attributes'}->{'Имя'} ?? null),
-            ($this->content->{'СвФЛ'}->{'ФИОРус'}->{'@attributes'}->{'Отчество'} ?? null)
+            $this->lastNameParse(),
+            $this->firstNameParse(),
+            $this->middleNameParse(),
         ]);
         return implode(' ', $fio);
     }

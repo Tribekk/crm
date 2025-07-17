@@ -130,7 +130,7 @@
       </div>
 
       <!-- Список МОП -->
-      <template v-if="editableUsers && !isNewAgent">
+      <template v-if="editableUsers">
         <div class="col-span-1 text-gray-400 flex items-center">Список МОП</div>
         <div class="col-span-2">
           <user-multi-select

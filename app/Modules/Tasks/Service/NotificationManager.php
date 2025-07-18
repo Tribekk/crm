@@ -2,19 +2,20 @@
 
 namespace App\Modules\Tasks\Service;
 
-use App\Modules\Tasks\Models\Task;
 use App\Service\Broadcast\BroadcastCentrifugoService;
 
 readonly class NotificationManager
 {
     /**
-     * Отправить сокеты
+     * Отправить сокет
      *
-     * @param Task $task
+     * @param string $userId
      *
      * @return void
      */
-    public static function send(Task $task): void
+    public static function send(string $userId): void
     {
+        $service = new BroadcastCentrifugoService();
+        $service->sendPrivateToFront($userId, ['action' => 'common/loadNonViewedTasks']);
     }
 }

@@ -22,7 +22,6 @@ use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskListRepository;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
-use App\Service\Broadcast\BroadcastCentrifugoService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -32,8 +31,7 @@ readonly class TasksService
     public function __construct(
         private TaskStatusService          $taskStatusService,
         private TaskRepository             $taskRepository,
-        private TaskListRepository         $taskListRepository,
-        private BroadcastCentrifugoService $centrifugoService
+        private TaskListRepository $taskListRepository
     )
     {
     }
@@ -81,8 +79,7 @@ readonly class TasksService
             $this->taskStatusService->ready($task, $dto->authorId);
         }
         event(new TaskCreated($task, $dto->authorId, $dto->message));
-        NotificationManager::send($task);
-        $this->centrifugoService->sendPrivateToFront($task->responsible_id, ['action' => 'common/loadNonViewedTasks']);
+        NotificationManager::send($task->responsible_id);
         return $task;
     }
 
@@ -99,7 +96,7 @@ readonly class TasksService
     {
         $task->stackEvent(new TaskMessageChanged($task, $dto));
         $this->taskRepository->changeMessage($task, $dto);
-        NotificationManager::send($task);
+        NotificationManager::send($task->responsible_id);
     }
 
     /**
@@ -139,14 +136,14 @@ readonly class TasksService
             PlannedDateManager::recalculate($task->responsible_id);
         }
         DB::commit();
-        NotificationManager::send($task);
+        NotificationManager::send($task->responsible_id);
     }
 
     public function changeHasError(Task $task, ChangeHasErrorDto $dto): void
     {
         $task->stackEvent(new TaskHasErrorChanged($task, $dto));
         $this->taskRepository->changeHasError($task, $dto);
-        NotificationManager::send($task);
+        NotificationManager::send($task->responsible_id);
     }
 
     public function changeIsUrgency(Task $task, ChangeIsUrgencyDto $dto): void
@@ -154,7 +151,7 @@ readonly class TasksService
         $task->stackEvent(new TaskIsUrgencyChanged($task, $dto));
         $this->taskRepository->changeIsUrgency($task, $dto);
         PlannedDateManager::recalculate($task->responsible_id);
-        NotificationManager::send($task);
+        NotificationManager::send($task->responsible_id);
     }
 
     public function changeTaskType(Task $task, ChangeTypeDto $dto): void
@@ -162,30 +159,26 @@ readonly class TasksService
         $task->stackEvent(new TaskTypeChanged($task, $dto));
 
         $this->taskRepository->changeType($task, $dto);
-        NotificationManager::send($task);
+        NotificationManager::send($task->responsible_id);
     }
 
     public function markAsViewed(Task $task, User $user): void
     {
         $task->markViewedBy($user);
-
         if ($task->isDirty()) {
             $task->save();
-
-            $this->centrifugoService->sendPrivateToFront($user->id, ['action' => 'common/loadNonViewedTasks']);
+            NotificationManager::send($user->id);
         }
-        NotificationManager::send($task);
+        NotificationManager::send($task->responsible_id);
     }
 
     public function markAsNonViewed(Task $task, User $user): void
     {
         $task->markNonViewedBy($user);
-
         if ($task->isDirty()) {
             $task->save();
-
-            $this->centrifugoService->sendPrivateToFront($user->id, ['action' => 'common/loadNonViewedTasks']);
+            NotificationManager::send($user->id);
         }
-        NotificationManager::send($task);
+        NotificationManager::send($task->responsible_id);
     }
 }

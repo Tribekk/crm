@@ -24,17 +24,6 @@ class NewTaskNotification extends Notification implements ShouldQueue
         return ['database', 'mail'];
     }
 
-    public function toArray(): array
-    {
-        return [
-            'title' => 'Новая задача',
-            'message' => "Вы были назначены ответственным по задаче: <br/><b>{$this->task->message}</b>",
-            'action' => '/tasks/' . $this->task->id,
-            'object' => 'task',
-            'type' => 'message',
-        ];
-    }
-
     /**
      * Build the mail representation of the notification.
      *
@@ -48,7 +37,7 @@ class NewTaskNotification extends Notification implements ShouldQueue
             ->subject('Новая задача')
             ->view('emails.notification', [
                 'subject' => 'Новая задача',
-                'actionUrl' => config('app.url') . "app/tasks/{$this->task->id}",
+                'actionUrl' => config('app.url') . "/app/tasks/{$this->task->id}",
                 'actionText' => 'Перейти в задачу',
                 'text' => new HtmlString("Вы были назначены ответственным по задаче: <br/><br/><b>{$this->task->message}</b>")
             ]);

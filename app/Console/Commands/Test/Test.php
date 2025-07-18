@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Test;
 
+use App\Modules\Tasks\Models\Task;
+use App\Modules\Tasks\Service\TasksService;
 use App\Source\EgrulItsoftRu\EgrulItsoftRuSource;
 use Illuminate\Console\Command;
 
@@ -19,9 +21,7 @@ class Test extends Command
      */
     public function handle(): void
     {
-        $source = new EgrulItsoftRuSource();
-        // $company = $source->search("9731094770");
-        $company = $source->search("7840379186");
-        dd($company);
+        $task = Task::first();
+
     }
 }

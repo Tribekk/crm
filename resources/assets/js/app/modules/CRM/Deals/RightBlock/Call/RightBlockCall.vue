@@ -53,9 +53,9 @@
               </div>
             </div>
             <div class="text-gray-400 text-sm mt-2 flex items-center gap-2">
-              <span v-tooltip="'Откуда'">{{ call.from }}</span>
+              <span v-tooltip="'Откуда'">{{ call.fromUser ?? call.from }}</span>
               <i class="pi pi-arrow-right"></i>
-              <span v-tooltip="'Куда'">{{ call.to }}</span>
+              <span v-tooltip="'Куда'">{{ call.toUser ?? call.to }}</span>
               <div v-if="!!call.to_answer" class="badge badge-info flex items-center gap-1" v-tooltip="'Ответил'">
                 <i class="pi pi-arrow-circle-right text-sm"/>
                 {{ call.to_answer }}

@@ -120,7 +120,7 @@
         Заказчик
       </div>
     </div>
-    <company-search v-model="deal.beneficiary.inn" @input="companyOnChange" />
+    <company-search v-model="deal.beneficiary.inn" @update="companyOnChange" />
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400 flex items-center">ОГРН *</div>
       <div class="col-span-2">

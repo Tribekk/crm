@@ -7,7 +7,7 @@
       <div>
         <div class="row form-group">
           <div class="col-12 mt-4">
-            <company-search v-model="organization.inn" @input="companyOnChange" :label="null" placeholder="Укажите ИНН"/>
+            <company-search v-model="organization.inn" @update="companyOnChange" :label="null" placeholder="Укажите ИНН"/>
           </div>
         </div>
         <div v-if="!!organization.inn" class="row form-group">

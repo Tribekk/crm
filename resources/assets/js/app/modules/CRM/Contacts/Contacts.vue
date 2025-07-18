@@ -9,6 +9,7 @@
           class="btn btn-sm btn-primary"
           @click="create"
         >
+          Добавить контакт
         </button>
       </div>
     </div>

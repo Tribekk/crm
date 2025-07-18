@@ -107,7 +107,7 @@ export default {
           ...response.data.data,
           source: this.company?.source ?? response.data.data.source
         }
-        this.$emit('input', this.company)
+        this.$emit('update', this.company)
         this.loaded = true;
         this.$toast.success('Данные обновлены');
       }).finally(() => this.$loader.hide());
@@ -126,18 +126,17 @@ export default {
         this.company = this.companies.length > 0 ? this.companies[0] : null;
         this.selectedOgrn = this.company ? this.company.ogrn : null;
         this.loaded = true;
-        this.$emit('input', this.company)
+        this.$emit('update', this.company)
       }).finally(() => this.$loader.hide());
     },
     onSelect(ogrn) {
       this.company = this.companies.find(item => item.ogrn === ogrn)
-      this.$emit('input', this.company)
+      this.$emit('update', this.company)
     },
   },
   watch: {
     value() {
       this.inn = this.value;
-      debugger
       if (this.autoLoad) {
         this.onInput()
       }

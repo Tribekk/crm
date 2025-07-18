@@ -37,7 +37,7 @@
       </template>
     </div>
       <template v-if="deal.customerType === crmDealCustomerTypeEnum.ENTITY.id">
-        <company-search v-model="deal.customer.inn" @input="companyOnChange" />
+        <company-search v-model="deal.customer.inn" @update="companyOnChange" />
         <div v-if="!!deal.customer.inn" class="p-4 mt-2 grid grid-cols-3 gap-2">
           <div class="col-span-1 text-gray-400 flex items-center">Наименование</div>
           <div class="col-span-2 relative">
@@ -265,7 +265,6 @@ import ConfirmModal from "@app/components/_ui/Modals/ConfirmModal";
 import YoFile from "@app/components/_ui/YoFile.vue";
 import {isIp} from "@app/util/helper";
 import {CrmDealCustomerTypeEnum} from "@/js/api/Enums/EnumList";
-import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import KppInput from "@app/components/KppInput.vue";
 import ApiAgentService from "@/js/api/AgentService";
 import ApiListService from "@/js/api/List/ListService";

@@ -48,11 +48,10 @@ class AccessToContact
     private function getContact(Request $request): Contact
     {
         $contact = $request->route('contact');
-        if (is_string($contact)) {
-            /** @var CrmCompany $company */
-            return Contact::find($contact);
+        if ($contact instanceof Contact) {
+            return $contact;
         }
-        return $contact;
+        return Contact::find($contact);
     }
 
     /**

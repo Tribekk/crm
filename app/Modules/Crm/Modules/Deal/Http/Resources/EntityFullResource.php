@@ -2,6 +2,8 @@
 
 namespace App\Modules\Crm\Modules\Deal\Http\Resources;
 
+use App\Http\Resources\Entity\Director\DirectorResource;
+use App\Http\Resources\Entity\Founder\FounderResource;
 use App\Models\Entity\EntityDirector;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmEntity;

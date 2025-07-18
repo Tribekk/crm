@@ -52,52 +52,5 @@ export default {
       return !this.contactId
     },
   },
-  methods: {
-    // TODO: INN UPDATE
-    innUpdate(companies) {
-      if (companies.length === 0) return;
-      this.companies = companies.filter(item => item.source === 'CRM_COMPANY')
-      if (this.companies.length === 0) {
-        this.companies = companies;
-      }
-      const company = this.companies.find(item => item.source === 'CRM_COMPANY');
-      this.sourceCompanyId = !!company ? company.id : this.companies[0].id;
-      this.selectCompany();
-    },
-    selectCompany() {
-      const company = this.companies.find(c => c.id === this.sourceCompanyId);
-      const entity = {
-        ...this.contact.entity,
-        inn: company.inn,
-        kpp: company.kpp,
-        ogrn: company.ogrn,
-        address: company.address ?? null,
-        short_name: company.shortName,
-      }
-      this.$emit('change', {...this.contact, entity})
-    },
-    // loadBankByBik() {
-    //   this.$emit('change', {
-    //     ...this.agent,
-    //     entity: {
-    //       ...this.agent.entity,
-    //       bank_name: null,
-    //       bank_correspondent_account: null,
-    //     }
-    //   })
-    //   this.$loader.show()
-    //   this.$server.get('/bank/search/' + this.agent.entity.bank_bik).then(response => {
-    //     this.$emit('change', {
-    //       ...this.agent,
-    //       entity: {
-    //         ...this.agent.entity,
-    //         bank_name: response.data.data.name,
-    //         bank_correspondent_account: response.data.data.ks,
-    //       }
-    //     })
-    //   }).finally(() => this.$loader.hide());
-    // },
-  },
-  watch: {},
 }
 </script>

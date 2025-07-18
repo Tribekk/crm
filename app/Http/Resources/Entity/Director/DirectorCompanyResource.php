@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Deal\Http\Resources;
+namespace App\Http\Resources\Entity\Director;
 
 use App\Models\Entity\Entity;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class FounderCompanyResource extends JsonResource
+class DirectorCompanyResource extends JsonResource
 {
     public function __construct(
         private readonly Entity $company
@@ -21,12 +21,6 @@ class FounderCompanyResource extends JsonResource
             'inn' => $this->company->inn,
             'fullName' => $this->company->full_name,
             'shortName' => $this->company->short_name,
-            'regionCode' => $this->company->region_code,
-            'oksm' => $this->company->oksm,
-            'country' => $this->company->country,
-            'address' => $this->company->address,
-            'registrationAgency' => $this->company->registration_agency,
-            'registrationCode' => $this->company->region_code,
         ];
     }
 }

@@ -11,14 +11,14 @@
 
         <!-- Левая часть -->
         <div class="left-modal-section">
-          <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
+          <ui-widget-card bg="bg-gray-soft" class="w-full">
             <company-card />
             </ui-widget-card>
          </div>
 
          <!-- Правая часть -->
          <div class="right-modal-section">
-           <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
+           <ui-widget-card bg="bg-gray-soft" class="w-full">
              <right-block />
            </ui-widget-card>
          </div>

@@ -55,6 +55,7 @@ class CrmCompanyResource extends JsonResource
                 'documentNumber' => null,
                 'documentSeries' => null,
                 'documentType' => null,
+                'birthDate' => null,
                 'fio' => $resource->person->fio ?? null,
                 'firstName' => $resource->person->first_name ?? null,
                 'inn' => $resource->person->inn ?? null,

@@ -39,9 +39,9 @@
           </button>
         </template>
         <template v-else>
-            <span :class="{'text-danger':isEmptyFounderName(founder)}">
-              {{ getFounderName(founder) }}
-            </span>
+          <span :class="{'text-danger':isEmptyFounderName(founder)}">
+            {{ getFounderName(founder) }}
+          </span>
         </template>
       </div>
       <div class="col-span-1 text-gray-400 text-right items-center flex justify-end">
@@ -139,6 +139,16 @@
               <div class="col-span-2">
                 <yo-date-picker
                   v-model="founder.person.documentDate"
+                  format="DD.MM.YYYY"
+                  placeholder="дд.мм.гггг"
+                  position="right"
+                  :disabled="founder.removable"
+                />
+              </div>
+              <div class="col-span-1 text-gray-400 flex items-center">Дата рождения</div>
+              <div class="col-span-2">
+                <yo-date-picker
+                  v-model="founder.person.birthDate"
                   format="DD.MM.YYYY"
                   placeholder="дд.мм.гггг"
                   position="right"

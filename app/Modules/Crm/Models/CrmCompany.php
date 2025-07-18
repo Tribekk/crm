@@ -13,6 +13,7 @@ use App\Modules\Crm\Enums\DealSourceType;
 use App\Modules\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Modules\Crm\Modules\Base\Traits\Commentable;
 use App\Modules\Crm\Modules\Base\Traits\Eventable;
+use App\Modules\Tasks\Enums\TaskStatus;
 use App\Modules\Tasks\Models\Task;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -46,6 +47,8 @@ use Illuminate\Support\Collection;
  * @property-read Collection<Task>       $tasks
  * @property-read Collection<CrmDeal>    $deals
  * @property-read Collection<Task>       $dealTasks
+ * @property-read Collection<Task>       $activeTasks
+ * @property-read Collection<Task>       $dealActiveTasks
  * @property-read User                   $responsibleUser
  * @property-read User                   $creatorUser
  * @property-read Agent|null             $sourceAgent
@@ -87,6 +90,16 @@ class CrmCompany extends Model implements EventableInterface
     public function dealTasks(): BelongsToMany
     {
         return $this->belongsToMany(Task::class, 'crm_deals', 'company_id', 'id', 'id', 'taskable_id');
+    }
+
+    public function activeTasks(): Collection
+    {
+        return $this->tasks()->whereNot('status', TaskStatus::FINISHED)->get();
+    }
+
+    public function dealActiveTasks(): Collection
+    {
+        return $this->dealTasks()->whereNot('status', TaskStatus::FINISHED)->get();
     }
 
     public function responsibleUser(): BelongsTo

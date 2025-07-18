@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Contact;
 
+use App\Http\Resources\Entity\EntityFullResource;
 use App\Models\Contact;
 use App\Modules\Crm\Models\CrmEntity;
 use Illuminate\Http\Request;
@@ -41,7 +42,7 @@ class ContactResources extends JsonResource
             'email' => $this->contact->email,
             'phone' => $this->contact->phone,
             'owner_id' => $this->contact->owner_id,
-            'entity' => new ContactEntityResources($entity),
+            'entity' => new EntityFullResource($entity),
             'person' => $this->contact->person ? new ContactPersonResources($this->contact->person) : [
                 'id' => null
             ],

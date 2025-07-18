@@ -10,6 +10,7 @@
           option-key="title"
           value-key="id"
           :disabled="readonly"
+          @change="agentTypeChange"
         />
       </div>
 
@@ -129,7 +130,7 @@
       </div>
 
       <!-- Список МОП -->
-      <template v-if="editableUsers && !isNewAgent">
+      <template v-if="editableUsers">
         <div class="col-span-1 text-gray-400 flex items-center">Список МОП</div>
         <div class="col-span-2">
           <user-multi-select
@@ -288,6 +289,11 @@ export default {
       }))
       this.agent.managers = managers
     },
+    agentTypeChange() {
+      if (this.isOrg && this.agent.entities.length === 0) {
+        this.addEntity();
+      }
+    },
     addEntity() {
       this.agent.entities.push({
         id: null,
@@ -297,7 +303,18 @@ export default {
       console.log(this.agent.entities)
     },
     entityChange(entity) {
-      this.agent.entities.splice(this.currentEntityIndex, 1, entity)
+      let agent = {...this.agent};
+      agent.entities.splice(this.currentEntityIndex, 1, entity);
+      if (agent.entities.length > 0) {
+        agent = {
+          ...agent,
+          first_name: agent.entities[0].director?.person?.firstName ?? null,
+          last_name: agent.entities[0].director?.person?.lastName ?? null,
+          middle_name: agent.entities[0].director?.person?.middleName ?? null,
+          name: agent.entities[0].shortName ?? null
+        };
+      }
+      this.$emit('change', agent);
     },
     entityRemove() {
       this.agent.entities.splice(this.currentEntityIndex, 1, {

@@ -36,6 +36,7 @@ export default {
       agent: {
         entities: [],
         contacts: [],
+        managers: [],
         type: PartnerType.FL.id,
       },
       loading: false,

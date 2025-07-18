@@ -8,7 +8,7 @@
       <div class="col-span-1 text-gray-400 flex items-center">БИК *</div>
       <div class="col-span-2">
         <yo-input
-          v-model="contact.entity.bank_bik"
+          v-model="contact.entity.bankBik"
           placeholder="БИК банка"
           @change="loadBankByBik"
           :disabled="readonly"
@@ -18,7 +18,7 @@
       <div class="col-span-1 text-gray-400 flex items-center">Расчетный счет *</div>
       <div class="col-span-2">
         <yo-input
-          v-model="contact.entity.bank_account_number"
+          v-model="contact.entity.bankAccountNumber"
           placeholder="Расчетный счет"
           :disabled="readonly"
         />
@@ -27,7 +27,7 @@
       <div class="col-span-1 text-gray-400 flex items-center">Банк *</div>
       <div class="col-span-2">
         <yo-input
-          v-model="contact.entity.bank_name"
+          v-model="contact.entity.bankName"
           :disabled="true"
           placeholder="Банк"
         />
@@ -36,7 +36,7 @@
       <div class="col-span-1 text-gray-400 flex items-center">Корр счет *</div>
       <div class="col-span-2">
         <yo-input
-          v-model="contact.entity.bank_correspondent_account"
+          v-model="contact.entity.bankCorrespondentAccount"
           :disabled="true"
           placeholder="Корреспондентский счет"
         />
@@ -48,7 +48,6 @@
 <script>
 
 import InnSearch from "@app/components/InnSearch/CompanySearch.vue";
-import {isIp} from "@app/util/helper";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import {mapGetters} from "vuex";
 
@@ -74,15 +73,15 @@ export default {
     loadBankByBik() {
       this.contact.entity = {
         ...this.contact.entity,
-        bank_name: null,
-        bank_correspondent_account: null,
+        bankName: null,
+        bankCorrespondentAccount: null,
       }
       this.$loader.show()
       this.$server.get('/bank/search/' + this.contact.entity.bank_bik).then(response => {
         this.contact.entity = {
           ...this.contact.entity,
-          bank_name: response.data.data.name,
-          bank_correspondent_account: response.data.data.ks,
+          bankName: response.data.data.name,
+          bankCorrespondentAccount: response.data.data.ks,
         }
       }).finally(() => this.$loader.hide());
     },

@@ -59,11 +59,11 @@ class TaskListRepository extends RawAbstract
      * @param EloquentBuilder     $query
      * @param CriteriaDto $criteria
      *
-     * @return EloquentBuilder
+     * @return void
      */
-    private function filter(EloquentBuilder $query, CriteriaDto $criteria): EloquentBuilder
+    private function filter(EloquentBuilder $query, CriteriaDto $criteria): void
     {
-        return $query
+        $query
             ->when(($criteria->filter->createdAt->from ?? false), function (EloquentBuilder $builder) use ($criteria) {
                 $builder->whereDate('tasks.created_at', '>=', $criteria->filter->createdAt->from);
             })
@@ -175,7 +175,7 @@ class TaskListRepository extends RawAbstract
         if ($criteria->filter->isClosed) {
             $builder->orderByRaw("CASE WHEN finish_date IS NULL THEN 0 ELSE 1 END DESC")->orderByDesc('finish_date');
         } else {
-            $builder->orderBy('planned_start_date')->orderBy('tasks.created_at');
+            $builder->orderBy('tasks.created_at');
         }
         return $builder->paginate($criteria->limit ?: PHP_INT_MAX, $criteria->page);
     }

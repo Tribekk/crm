@@ -234,6 +234,8 @@ readonly class ExternalSipuniService
         foreach ($deals as $item) {
             /** @var CrmDeal $deal */
             $deal = CrmDeal::find($item->id);
+            $fromUser = User::where('sipuni_short_number', $call->from)->first();
+            $toUser = User::where('sipuni_short_number', $call->to)->first();
             $data = [
                 'sipuni_id' => $call->sipuniId,
                 'crm_deal_id' => $deal->id,
@@ -242,7 +244,9 @@ readonly class ExternalSipuniService
                 'date' => $call->date,
                 'scheme' => $call->scheme,
                 'from' => $call->from,
+                'from_id' => $fromUser ? $fromUser->id : null,
                 'to' => $call->to,
+                'to_id' => $toUser ? $toUser->id : null,
                 'to_answer' => $call->toAnswer,
                 'call_duration' => $call->callDuration,
                 'conversation_duration' => $call->conversationDuration,

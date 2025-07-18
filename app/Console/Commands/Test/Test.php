@@ -2,9 +2,8 @@
 
 namespace App\Console\Commands\Test;
 
-use App\Modules\Tasks\Models\Task;
-use App\Modules\Tasks\Service\TasksService;
-use App\Source\EgrulItsoftRu\EgrulItsoftRuSource;
+use App\Models\User;
+use App\Modules\Crm\Models\CrmDealSipuni;
 use Illuminate\Console\Command;
 
 class Test extends Command
@@ -21,7 +20,15 @@ class Test extends Command
      */
     public function handle(): void
     {
-        $task = Task::first();
-
+        $calls = CrmDealSipuni::all();
+        $count = count($calls);
+        foreach ($calls as $i => $call) {
+            $fromUser = User::where('sipuni_short_number', $call->from)->first();
+            $toUser = User::where('sipuni_short_number', $call->to)->first();
+            $call->from_id = $fromUser ? $fromUser->id : null;
+            $call->to_id = $toUser ? $toUser->id : null;
+            $call->save();
+            $this->line(($i + 1) . ' из ' . $count);
+        }
     }
 }

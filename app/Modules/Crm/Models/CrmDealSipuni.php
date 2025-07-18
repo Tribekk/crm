@@ -18,6 +18,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $from                           Откуда
  * @property string $to                             Куда
  * @property string $to_answer                      Кто ответил
+ * @property string $from_id                        Кто звонил
+ * @property string $to_id                          Кому звонили
  * @property int    $call_duration                  Длительность звонка, сек.
  * @property int    $conversation_duration          Длительность разговора
  * @property int    $response_time                  Время ответа, сек.

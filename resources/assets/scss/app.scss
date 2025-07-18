@@ -93,7 +93,8 @@ h1 {
   }
 
   &.badge-danger {
-    background-color: rgb(var(--color-danger) / var(--yo-bg-opacity));
+    background-color: rgb(var(--color-danger));
+    color: rgb(var(--text-primary));
   }
 
   &.badge-info {

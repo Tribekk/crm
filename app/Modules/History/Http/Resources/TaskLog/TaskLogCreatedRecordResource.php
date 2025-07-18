@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 
 class TaskLogCreatedRecordResource extends TaskLogBaseRecordResource
 {
+    private const SPESIAL = ['Заведение заявок'];
     public function __construct(
         private readonly TaskLog $record,
     )
@@ -25,12 +26,17 @@ class TaskLogCreatedRecordResource extends TaskLogBaseRecordResource
 
         /** @var User|null $user */
         $user = User::find($this->record->content['new']['responsible_id'] ?? null);
+        $isSpecial = in_array($user->fio, self::SPESIAL);
+
         $after = TaskStatus::tryFrom($this->record->content['new']['status'] ?? null);
 
         $response['task'] = [
             'message' => FormatterHelper::prepareHtmlText($this->record->task->message),
             'type' => TaskType::find($this->record->content['new']['type_id'] ?? null)->title ?? null,
-            'responsible' => FormatterHelper::inflect($user?->getShortFio()),
+            'responsible' => $isSpecial
+                ? FormatterHelper::inflect($user?->getFio())
+                : FormatterHelper::inflect($user?->getShortFio()),
+            'is_special' => $isSpecial,
             'planned_date' => $this->record->content['new']['planned_date'] ?? null,
             'status' => [
                 'title' => $after->getTitle(),

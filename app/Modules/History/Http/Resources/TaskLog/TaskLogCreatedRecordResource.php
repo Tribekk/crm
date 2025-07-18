@@ -6,6 +6,7 @@ use App\Helper\FormatterHelper;
 use App\Models\TaskType;
 use App\Models\User;
 use App\Modules\Tasks\Enums\TaskStatus;
+use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Models\TaskLog;
 use Illuminate\Http\Request;
 
@@ -27,7 +28,7 @@ class TaskLogCreatedRecordResource extends TaskLogBaseRecordResource
         $after = TaskStatus::tryFrom($this->record->content['new']['status'] ?? null);
 
         $response['task'] = [
-            'message' => FormatterHelper::prepareHtmlText($this->record->message),
+            'message' => FormatterHelper::prepareHtmlText($this->record->task->message),
             'type' => TaskType::find($this->record->content['new']['type_id'] ?? null)->title ?? null,
             'responsible' => FormatterHelper::inflect($user?->getShortFio()),
             'planned_date' => $this->record->content['new']['planned_date'] ?? null,

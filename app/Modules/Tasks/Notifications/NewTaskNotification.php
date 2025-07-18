@@ -19,7 +19,7 @@ class NewTaskNotification extends Notification implements ShouldQueue
 
     public function via(): array
     {
-        return ['database'];
+        return ['database', 'mail'];
     }
 
     public function toArray(): array

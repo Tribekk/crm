@@ -163,15 +163,6 @@
         </div>
       </div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-3">
-        <textarea
-          v-model="deal.accountingComment"
-          class="form-control w-full"
-          rows="2"
-          placeholder="Комментарий"
-        >
-        </textarea>
-      </div>
       <div class="col-span-1 text-gray-400 mt-2">Пакет документов</div>
       <div class="col-span-2 mt-2">
         <yo-select
@@ -252,6 +243,17 @@
         </div>
       </div>
     </template>
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+      <div class="col-span-3">
+        <textarea
+          v-model="deal.accountingComment"
+          class="form-control w-full"
+          rows="2"
+          placeholder="Комментарий"
+        >
+        </textarea>
+      </div>
+    </div>
   </div>
 </template>
 <script>

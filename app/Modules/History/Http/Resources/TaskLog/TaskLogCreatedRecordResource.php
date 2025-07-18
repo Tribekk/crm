@@ -26,7 +26,7 @@ class TaskLogCreatedRecordResource extends TaskLogBaseRecordResource
 
         /** @var User|null $user */
         $user = User::find($this->record->content['new']['responsible_id'] ?? null);
-        $isSpecial = in_array($user->fio, self::SPESIAL);
+        $isSpecial = $user && in_array($user->fio, self::SPESIAL);
 
         $after = TaskStatus::tryFrom($this->record->content['new']['status'] ?? null);
 

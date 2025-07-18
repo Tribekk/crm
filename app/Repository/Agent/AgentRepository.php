@@ -118,6 +118,15 @@ class AgentRepository extends BaseAbstract
                 $eloquentSubBuilder->orWhere('middle_name', 'ilike', "%{$criteria->filter->search}%");
                 $eloquentSubBuilder->orWhere('name', 'ilike', "%{$criteria->filter->search}%");
             });
+            $eloquentBuilder->orWhere(function (EloquentBuilder $eloquentSubBuilder) use ($criteria) {
+                $eloquentSubBuilder->whereHas('entities', function ($query) use ($criteria) {
+                    $query->where('inn', $criteria->filter->search);
+                    $query->orWhere('ogrn', $criteria->filter->search);
+                    $query->orWhere('kpp', $criteria->filter->search);
+                    $query->orWhere('short_name', 'ilike', "%{$criteria->filter->search}%");
+                    $query->orWhere('full_name', 'ilike', "%{$criteria->filter->search}%");
+                });
+            });
         });
     }
 

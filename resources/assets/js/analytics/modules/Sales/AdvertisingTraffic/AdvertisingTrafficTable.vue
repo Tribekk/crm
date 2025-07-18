@@ -159,10 +159,10 @@
         <tr
           v-for="(manager, j) in department.items"
           v-show="isShow(department)"
-          
+
             :class="{
-    'bg-orange-row-1': j % 2 === 0,  
-    'bg-blue-row-1': j % 2 !== 0      
+    'bg-orange-row-1': j % 2 === 0,
+    'bg-blue-row-1': j % 2 !== 0
   }"
           class="interactive"
         >
@@ -300,45 +300,3 @@ export default {
   },
 }
 </script>
-
-<style lang="scss" scoped>
-@media print {
-  @page {
-    size: landscape
-  }
-}
-.table-analytics td {
-  font-weight: 600;
-  text-align: center;     
-  padding: 8px; 
-}
-
-.table-analytics th {
-  font-weight: normal;    
-  text-align: center;     
-  padding: 8px; 
-  text-transform: none;
-}
-.table-analytics {
-  .table {
-    tr {
-      &.interactive {
-        cursor: pointer;
-        background-color: rgb(var(--color-blue-row) / 0.5);
-
-        &:hover {
-          background-color: rgb(var(--color-primary) / .5);
-        }
-
-        &.even {
-          background-color: rgb(var(--color-orange-row) / 0.5);
-
-          &:hover {
-            background-color: rgb(var(--color-primary) / .5);
-          }
-        }
-      }
-    }
-  }
-}
-</style>

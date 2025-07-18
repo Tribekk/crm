@@ -2,60 +2,60 @@
   <div id="tableAnalytics" class="table-analytics mt-4">
     <table class="table">
       <thead class="break-spaces">
-      <tr class="bg-second-0">
+      <tr>
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="fio"
           label="МОП"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="salary"
           label="З/п"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="advance"
           label="Аванс"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="advance"
           label="Дата выплаты"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="official_salary"
           label="Оф. з/п"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="balance"
           label="Остаток"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="paid"
           label="Выплачено"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="paid"
           label="Дата выплаты"
         />

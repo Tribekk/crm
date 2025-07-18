@@ -33,8 +33,8 @@
 
             </div>
           </div>
-          <div v-else class="result-not-found intro-y box bg-primary-2 p-5 mt-6 h-full">
-            <img class="result-not-found__image" src="@/images/icons/empty-box.png">
+          <div v-else class="result-not-found intro-y box p-5 mt-6 h-full">
+            <img alt="" class="result-not-found__image" src="@/images/icons/empty-box.png">
             <h3 class="result-not-found__title">Список уведомлений пуст</h3>
           </div>
         </div>

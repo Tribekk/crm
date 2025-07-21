@@ -20,6 +20,7 @@ use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskListRepository;
 use App\Modules\Tasks\Repository\TaskRepository;
 use App\Modules\Tasks\Service\Exceptions\UnacceptableStatusException;
+use App\Modules\Tasks\Service\TaskListService;
 use App\Modules\Tasks\Service\TasksService;
 use App\Modules\Tasks\Service\TimeSpent\TaskTimeSpentService;
 use Illuminate\Http\JsonResponse;
@@ -29,14 +30,13 @@ class TaskController extends Controller
 {
     /**
      * @param GetTaskListRequest $request
-     * @param TaskListRepository $repository
+     * @param TaskListService    $service
      *
      * @return JsonResponse
      */
-    public function list(GetTaskListRequest $request, TaskListRepository $repository): JsonResponse
+    public function list(GetTaskListRequest $request, TaskListService $service): JsonResponse
     {
-        $list = $repository->allByCriteriaPaginator($request->transform());
-        return ApiResponse::success(new TaskListCollection($list));
+        return ApiResponse::success(new TaskListCollection($service->getList($request)));
     }
 
     /**

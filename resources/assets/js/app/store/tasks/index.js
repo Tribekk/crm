@@ -11,6 +11,9 @@ const getDefaultState = () => {
       page: 1,
       itemsPerPage: 10,
     },
+    stat: {
+      estimateInMinutes: 0,
+    },
     sort: {
       direction: 'asc',
       column: 'responsible_date',
@@ -28,6 +31,7 @@ export default {
   state: state,
   getters: {
     tasks: state => state.tasks,
+    stat: state => state.stat,
     pagination: state => state.pagination,
     filter: state => state.filter,
     isTaskListLoading: state => state.isTaskListLoading,
@@ -36,6 +40,9 @@ export default {
   mutations: {
     fillTasks: (state, payload) => {
       state.tasks = payload
+    },
+    fillStat: (state, payload) => {
+      state.stat = payload
     },
     fillPagination: (state, {total, lastPage}) => {
       state.pagination.total = total
@@ -63,6 +70,7 @@ export default {
       return TaskService.getTasks(state.filter, state.pagination.page, state.pagination.itemsPerPage, state.sort).then(response => {
         commit('fillTasks', response.items)
         commit('fillPagination', response)
+        commit('fillStat', response.stat ?? {})
       }).finally(() => commit('fillIsTaskListLoading', false))
     },
   }

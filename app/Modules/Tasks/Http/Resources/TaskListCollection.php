@@ -10,20 +10,21 @@ use Illuminate\Support\Collection;
 class TaskListCollection extends JsonResource
 {
     public function __construct(
-        private readonly LengthAwarePaginator $paginator,
+        private readonly array $request,
     )
     {
-        parent::__construct($this->paginator);
+        parent::__construct($request);
     }
 
     public function toArray($request): array
     {
         return [
-            'items' => TaskRawItemResource::collection($this->sort(collect($this->paginator->items()))),
-            'perPage' => $this->paginator->perPage(),
-            'currentPage' => $this->paginator->currentPage(),
-            'total' => $this->paginator->total(),
-            'lastPage' => $this->paginator->lastPage(),
+            'items' => TaskRawItemResource::collection($this->sort(collect($this->request['items']))),
+            'perPage' => $this->request['perPage'],
+            'currentPage' => $this->request['currentPage'],
+            'total' => $this->request['total'],
+            'lastPage' => $this->request['lastPage'],
+            'stat' => $this->request['stat'],
         ];
     }
 

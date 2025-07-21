@@ -54,6 +54,22 @@ class TaskListRepository extends RawAbstract
         $this->filter($builder, $criteria);
         return $builder->groupBy('tasks.status')->get();
     }
+    /**
+     * Сумма по полю "планируемый бюджет"
+     *
+     * @param CriteriaDto $criteria
+     *
+     * @return int
+     */
+    public function estimateInMinutesSum(CriteriaDto $criteria): int
+    {
+        $builder = Task::query()
+            ->selectRaw('SUM(estimate_in_minutes) as estimate_in_minutes')
+            ->with(['deal', 'responsibleUser', 'author', 'deal.company.entity', 'type']);
+        $this->filter($builder, $criteria);
+        $result = $builder->get();
+        return $result[0]->estimate_in_minutes ?? 0;
+    }
 
     /**
      * @param EloquentBuilder     $query

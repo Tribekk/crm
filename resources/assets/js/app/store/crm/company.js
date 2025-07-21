@@ -1,6 +1,6 @@
 import _ from 'lodash';
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
-import ApiUserService from "@/js/api/UserService";
+import ApiHistoryService from "@/js/api/CRM/HistoryService";
 
 const getDefaultState = () => {
   const data = {
@@ -35,7 +35,6 @@ const getDefaultState = () => {
       inn: null,
       lastName: null,
       middleName: null,
-      share: 0
     },
   }
   data.originalCompany = _.cloneDeep(data.company)
@@ -123,7 +122,7 @@ export default {
       })
     },
     loadCompanyHistory({getters, commit}, companyId) {
-      return CrmCompanyService.getCompanyHistory(companyId).then(history => commit('fillCompanyHistory', history));
+      return ApiHistoryService.getCompanyHistory(companyId).then(history => commit('fillCompanyHistory', history));
     },
     loadCompanyDeals({getters, commit}, companyId) {
       return CrmCompanyService.getCompanyDeals(companyId).then(history => commit('fillCompanyDeals', history));
@@ -131,7 +130,9 @@ export default {
     async createCompany({commit, getters}) {
       commit('fillOriginalCompany', _.cloneDeep(getters.company))
       return CrmCompanyService.createCompany({
-        ...getters.company.entity,
+        ...getters.company,
+        inn: getters.company.entity.inn,
+        ogrn: getters.company.entity.ogrn,
         responsibleUserId: getters.company.responsibleUserId
       })
     },

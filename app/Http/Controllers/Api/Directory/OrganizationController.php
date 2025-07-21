@@ -24,7 +24,7 @@ class OrganizationController extends Controller
         return ApiResponse::success(OrganizationResource::collection($this->service->all()));
     }
 
-    public function create(CreateOrganizationRequest $request): JsonResponse
+    public function store(CreateOrganizationRequest $request): JsonResponse
     {
         return ApiResponse::success($this->service->create($request));
     }

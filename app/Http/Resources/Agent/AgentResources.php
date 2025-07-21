@@ -42,7 +42,6 @@ class AgentResources extends JsonResource
             'name' => $this->agent->name,
             'contact_email' => $this->agent->contact_email,
             'contact_phone' => $this->agent->contact_phone,
-            'contact_site' => $this->agent->contact_site,
             'last_name' => $this->agent->last_name,
             'middle_name' => $this->agent->middle_name,
             'first_name' => $this->agent->first_name,
@@ -50,7 +49,8 @@ class AgentResources extends JsonResource
             'birth_date' => $this->agent->birth_date,
             'type' => $this->agent->type,
             'platform' => $this->agent->platform,
-            'entity' => new AgentEntityResources($this->agent->entity ?? new Entity()),
+            'category' => $this->agent->category,
+            'entities' => AgentEntityResources::collection($this->agent->entities),
             'contacts' => AgentContactResources::collection(($this->agent->getAllowedContacts($user))),
             'managers' => UserShortResources::collection($this->agent->managers)
         ];

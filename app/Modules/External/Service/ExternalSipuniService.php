@@ -354,8 +354,8 @@ readonly class ExternalSipuniService
     private function log(string $debug): void
     {
         Log::channel('sipuni')->debug($debug);
-        if (!empty(env('ADMIN_TG_ID', null))) {
-            TelegramSource::send(env('ADMIN_TG_ID', null), $debug);
-        }
+//        if (!empty(env('ADMIN_TG_ID', null))) {
+//            TelegramSource::send(env('ADMIN_TG_ID', null), $debug);
+//        }
     }
 }

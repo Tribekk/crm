@@ -2,12 +2,13 @@
 
 namespace App\Modules\Tasks\Http\Requests;
 
-use App\Core\Http\Requests\TransformableRequest;
-use App\Modules\Tasks\Dto\Request\Patch\ChangeEstimate\ChangeEstimateDto;
-use App\Modules\Tasks\Service\EstimateParser;
+use App\Http\Requests\AuthFormRequest;
 use Illuminate\Support\Facades\Auth;
 
-class ChangeEstimateRequest extends TransformableRequest
+/**
+ * @property-read string $estimateString
+ */
+class ChangeEstimateRequest extends AuthFormRequest
 {
     public function authorize(): bool
     {
@@ -19,21 +20,5 @@ class ChangeEstimateRequest extends TransformableRequest
         return [
             'estimateString' => ['required', 'string'],
         ];
-    }
-
-    public function getTransformerClass(): string
-    {
-        return ChangeEstimateDto::class;
-    }
-
-    public function transform(): ChangeEstimateDto
-    {
-        /** @var ChangeEstimateDto $dto */
-        $dto = parent::transform();
-
-        $dto->estimateInMinutes = (new EstimateParser())->toMinutes($this->get('estimateString'));
-        $dto->userId = Auth::user()->id;
-
-        return $dto;
     }
 }

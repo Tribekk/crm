@@ -9,6 +9,7 @@ use Illuminate\Support\Collection;
 
 class EntityDto
 {
+    public ?string $id = null;
     public ?string $inn = null;
     public ?string $kpp = null;
     public ?string $ogrn = null;
@@ -18,7 +19,6 @@ class EntityDto
     public ?string $registrationDate = null;
     public ?string $contactEmail = null;
     public ?string $contactPhone = null;
-    public ?string $contactSite = null;
     public ?string $bankName = null;
     public ?string $bankBik = null;
     public ?string $bankAccountNumber = null;
@@ -29,6 +29,7 @@ class EntityDto
     public Collection $founders;
     /** @var Collection<ContactDto> */
     public Collection $contacts;
+    public bool $removable = false;
 
     public function __construct()
     {

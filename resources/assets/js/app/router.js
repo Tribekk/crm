@@ -327,9 +327,7 @@ const router = new Router({
     {
       name: 'task',
       path: '/tasks/:id',
-      components: {
-        task: Task,
-      },
+      component: Task,
       meta: {
         auth: true,
         title: 'Задача',

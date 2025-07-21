@@ -3,6 +3,7 @@
 use App\Modules\Crm\Modules\Base\Http\Controllers\SearchEngineController;
 use App\Modules\Crm\Modules\Bid\Http\Controllers\DealBidController;
 use App\Modules\Crm\Modules\Boards\Http\Controllers\BoardController;
+use App\Modules\Crm\Modules\Company\Http\Controllers\CompanyCommentController;
 use App\Modules\Crm\Modules\Company\Http\Controllers\CompanyController;
 use App\Modules\Crm\Modules\Deal\Http\Controllers\DealAccountingDocumentController;
 use App\Modules\Crm\Modules\Deal\Http\Controllers\DealCommentController;
@@ -27,11 +28,12 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('/', [CompanyController::class, 'show'])->name('show');
             Route::patch('/', [CompanyController::class, 'update'])->name('update')->middleware(['permissions:company.write']);
             Route::delete('/', [CompanyController::class, 'deleteCompany'])->name('destroy')->middleware(['permissions:company.write']);
-            Route::get('history', [CompanyController::class, 'getHistory'])->name('history');
             Route::get('deals', [CompanyController::class, 'getDeals'])->name('company-deals');
             Route::get('statistics', [CompanyController::class, 'statistics'])->name('company-statistics');
-            Route::post('comment', [CompanyController::class, 'addComment'])->name('add-comment')->middleware(['permissions:company.write']);
             Route::post('task', [CompanyController::class, 'createTask'])->name('create-task')->middleware(['permissions:task.write']);
+            Route::prefix('comments')->name('crm.company.comments.')->group(static function () {
+                Route::post('/', [CompanyCommentController::class, 'store'])->name('company-comment-create')->middleware(['permissions:company.write']);
+            });
         });
     });
 
@@ -59,7 +61,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::get('/', [DealController::class, 'show'])->name('show');
             Route::get('recalculate', [DealController::class, 'recalculate'])->name('recalculate')->middleware(['permissions:deal.write']);
             Route::get('related', [DealController::class, 'related'])->name('related');
-            Route::get('history', [DealController::class, 'getHistory'])->name('history');
             Route::get('statistics', [DealController::class, 'statistics'])->name('statistics');
             Route::get('mails', [DealController::class, 'mails'])->name('mails');
             Route::get('mails/attachment/{attachment}', [DealController::class, 'downloadMailAttachment'])->name('download-mail-attachment');

@@ -22,7 +22,7 @@ class CommissionResource extends JsonResource
             'commission' => round($this->commission->commission, 2),
             'budgetCompany' => round($this->commission->budget_company, 2),
             'budget' => round($this->commission->budget, 2),
-            'budgetPaidFor' => $this->commission->budget_paid_for,
+            'budgetPaidFor' => $this->commission->budget_paid_for ? $this->commission->budget_paid_for->format('Y-m-d') : null,
         ];
     }
 }

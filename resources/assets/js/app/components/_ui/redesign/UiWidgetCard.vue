@@ -52,16 +52,17 @@ export default {
 .bg-gray-soft      { background-color: $gray-soft; }
 
 .ui-widget-card {
-  backdrop-filter: blur(12px);
+  // backdrop-filter: blur(12px);
   border-radius: 1rem;
   padding: 1rem;
   box-shadow: $shadow-soft;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
   overflow: hidden;
+  overflow-y: auto;
 
   &:hover {
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
-    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    // transform: translateY(-2px);
   }
 
   @media (max-width: 640px) {

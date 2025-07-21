@@ -2,6 +2,8 @@
 
 namespace App\Jobs\EntityFullData;
 
+use App\Enums\FounderTypeEnum;
+use App\Helper\Helper;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Entity\Entity;
@@ -109,7 +111,7 @@ class CrmCompanyFullData implements ShouldQueue
         }
 
         $data = $response->data[0];
-        if ($data->type !== 'PERSON' || empty($data->person ?? null)) {
+        if ($data->type !== FounderTypeEnum::PERSON->value || empty($data->person ?? null)) {
             return;
         }
 
@@ -141,7 +143,7 @@ class CrmCompanyFullData implements ShouldQueue
             return;
         }
         foreach ($response->data as $data) {
-            if ($data->type !== 'PERSON' || !($data->person ?? null) || !($data->person->inn ?? null)) {
+            if ($data->type !== FounderTypeEnum::PERSON->value || !($data->person ?? null) || !($data->person->inn ?? null)) {
                 continue;
             }
             if ($data->status !== 'ACTUAL') {
@@ -169,7 +171,7 @@ class CrmCompanyFullData implements ShouldQueue
             $dto->documentCode = $founder->person->document_code ?? null;
             $dto->documentNumber = $founder->person->document_number ?? null;
             $dto->documentIssued = $founder->person->document_issued ?? null;
-            $dto->documentDate = $founder->person->document_date ?? null;
+            $dto->documentDate = Helper::prepareDate($founder->person->document_date ?? null);
 
             (new EntityFounderRepository())->updateOrCreate($this->entity, $dto);
         }

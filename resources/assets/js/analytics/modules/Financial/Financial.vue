@@ -29,6 +29,10 @@ export default {
           title: "Сводный отчет по банкам",
         },
         {
+          name: "agents-income",
+          title: "Доход агентов",
+        },
+        {
           name: "internship-effectiveness",
           title: "Год работы",
         },

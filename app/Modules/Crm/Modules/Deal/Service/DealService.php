@@ -17,9 +17,7 @@ use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
 use App\Modules\Crm\Modules\Deal\Events\DealCommissionUpdated;
 use App\Modules\Crm\Modules\Deal\Events\DealCreated;
 use App\Modules\Crm\Modules\Deal\Events\DealUpdated;
-use App\Modules\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Modules\Crm\Modules\Deal\Repository\DealRepository;
-use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateRuleService;
 use App\Modules\Crm\Modules\Deal\Service\Document\DealAccountingDocumentGenerateService;
 use App\Repository\Contact\ContactRepository;
 use Illuminate\Support\Facades\File as SupportFile;
@@ -34,6 +32,7 @@ readonly class DealService
         private BeneficiaryService $beneficiaryService,
         private CustomerService    $customerService,
         private DealStorage        $storage,
+        private DealAccountingDocumentGenerateService $documentGenerateService
     )
     {
     }
@@ -55,6 +54,10 @@ readonly class DealService
     public function update(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         $deal->stackEvent(new DealUpdated($deal, $dto->currentUser->id));
+        if (empty($deal->commission)) {
+            (new DealCommissionService($deal))->calculate($dto->commission);
+            $deal->refresh();
+        }
         $deal->commission->stackEvent(new DealCommissionUpdated($deal->commission, $dto->currentUser->id));
         $result = $this->performUpdate($deal, $dto);
         $this->generateAllDocuments($deal);
@@ -68,11 +71,7 @@ readonly class DealService
      */
     public function generateAllDocuments(CrmDeal $deal): void
     {
-        $generateService = new DealAccountingDocumentGenerateService(
-            new DealAccountingDocumentRepository(),
-            new DealAccountingDocumentGenerateRuleService(new DealAccountingDocumentRepository())
-        );
-        $generateService->generateAllByDealForcibly($deal);
+        $this->documentGenerateService->generateAllByDealForcibly($deal);
     }
 
     public function changeState(ChangeStateDto $dto): void
@@ -163,12 +162,10 @@ readonly class DealService
             $company = $this->companyService->updateOrCreate($dto->company, $user);
         }
 
-        $deal = DealStateService::stateUpdate($deal, $dto);
-
         $deal->title = $dto->title;
         $deal->preliminary_budget = $dto->preliminaryBudget;
         $deal->planned_date = $dto->plannedDate;
-        $deal->paid_for = $dto->paidFor;
+        $deal->paid_for = empty($dto->paidFor) ? null : $dto->paidFor;
         $deal->exec_sum = $dto->execSum;
         $deal->credit_sum = $dto->creditSum;
         $deal->client_type = $dto->clientType;
@@ -196,6 +193,7 @@ readonly class DealService
         $deal->accounting_package = $dto->accountingPackage;
         $deal = $this->customerUpdate($deal, $dto);
         $deal = $this->beneficiaryUpdate($deal, $dto);
+        $deal = DealStateService::stateUpdate($deal, $dto);
         $deal->save();
 
         (new DealAgentService($deal))->sync($dto->agents, $user);
@@ -224,7 +222,7 @@ readonly class DealService
             $deal->customer_id = $deal->company->entity_id ?? null;
             return $deal;
         }
-        $customer = $this->customerService->updateOrCreate($dto->toSaveCustomerDto());
+        $customer = $this->customerService->updateOrCreate($dto->customer);
         $deal->customer_id = $customer->id;
         return $deal;
     }
@@ -232,18 +230,17 @@ readonly class DealService
     private function beneficiaryUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         if (empty($deal->beneficiary_id)) {
-            if (!$dto->toSaveBeneficiaryDto()) {
+            if (!$dto->beneficiary) {
                 return $deal;
             }
-            $beneficiary = $this->beneficiaryService->create($dto->toSaveBeneficiaryDto());
+            $beneficiary = $this->beneficiaryService->create($dto->beneficiary);
             $deal->beneficiary_id = $beneficiary->id;
         } else {
-            $dto = $dto->toSaveBeneficiaryDto();
             $beneficiary = $deal->beneficiary;
-            $beneficiary->inn = $dto->inn;
-            $beneficiary->ogrn = $dto->ogrn;
-            $beneficiary->kpp = $dto->kpp;
-            $beneficiary->full_name = $dto->fullName;
+            $beneficiary->inn = $dto->beneficiary->inn;
+            $beneficiary->ogrn = $dto->beneficiary->ogrn;
+            $beneficiary->kpp = $dto->beneficiary->kpp;
+            $beneficiary->full_name = $dto->beneficiary->fullName;
             $beneficiary->save();
         }
         return $deal;

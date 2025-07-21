@@ -2,13 +2,9 @@
 
 namespace App\Models\Entity;
 
-use App\Enums\AccountingTypeEnum;
-use App\Enums\TaxationSystemEnum;
 use App\Helper\Helper;
-use App\Models\Base\Address;
-use App\Models\Casts\Common\CastAddress;
+use App\Models\Address;
 use App\Models\Casts\Person\CastAccountingType;
-use App\Models\Casts\Person\CastTaxationSystem;
 use App\Models\Contact;
 use App\Models\User;
 use Database\Factories\EntityFactory;
@@ -31,7 +27,7 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $ogrn
  * @property string|null                    $inn
  * @property string|null                    $kpp
- * @property string|null                    $address                                  TODO: Использовать legal_address
+ * @property string|null                    $address
  * @property string|null                    $egrul_status_name
  * @property string|null                    $status
  * @property string|null                    $date_end
@@ -44,24 +40,23 @@ use Ramsey\Uuid\Uuid;
  * @property string|null                    $oktmo                                    ОКТМО
  * @property string|null                    $okved                                    ОКВЭД
  * @property string|null                    $okved_description                        ОКВЭД. Расшифровка
- * @property Address                        $legal_address                            Юридический адрес
- * @property Address                        $post_address                             Почтовый адрес
- * @property Address                        $real_address                             Фактический адрес
  * @property integer|null                   $region_code                              Код региона
- * @property string|null                    $contact_name                             Контактная информация (ФИО)
  * @property string|null                    $contact_phone                            Контактная информация (Телефон)
  * @property string|null                    $contact_email                            Контактная информация (Email)
- * @property string|null                    $contact_site                             Контактная информация (Сайт)
  * @property string|null                    $bank_name                                Банк
  * @property string|null                    $bank_bik                                 БИК банка
  * @property string|null                    $bank_account_number                      Расчетный счет
  * @property string|null                    $bank_correspondent_account               Корреспондентский счет
- * @property TaxationSystemEnum             $taxation_system                          Система налогообложения
- * @property AccountingTypeEnum             $accounting_type                          Тип ведения бух. учета
+ * @property string|null                    $oksm                                     Для иностранных компаний: ОКСМ (код страны)
+ * @property string|null                    $country                                  Для иностранных компаний: страна
+ * @property string|null                    $registration_code                        Для иностранных компаний: регистрационный код
+ * @property string|null                    $registration_agency                      Для иностранных компаний: регистратор
  * @property string|null                    $broker_id                                ИД компании в брокере
+ * @property string|null                    $address_id                               ИД адреса
  *
  * @property-read null|EntityDirector       $director                                 Директор
  * @property-read null|EntityAccountant     $accountant                               Главный бухгалтер
+ * @property-read null|Address              $addressData                              Данные адреса
  * @property-read Collection<EntityFounder> $founders                                 Учредители (включая тех, что были удалены)
  * @property-read Collection<EntityFounder> $actualFounders                           Учредители
  */
@@ -76,11 +71,7 @@ class Entity extends Model
     protected $table = 'entities';
 
     protected $casts = [
-        'legal_address' => CastAddress::class,
-        'post_address' => CastAddress::class,
-        'real_address' => CastAddress::class,
         'accounting_type' => CastAccountingType::class,
-        'taxation_system' => CastTaxationSystem::class,
     ];
 
     protected static function newFactory(): Factory
@@ -109,6 +100,11 @@ class Entity extends Model
             ->where(function (Builder $query) {
                 $query->whereNull('is_deleted')->orWhere('is_deleted', false);
             });
+    }
+
+    public function addressData(): HasOne
+    {
+        return $this->hasOne(Address::class, 'id', 'address_id');
     }
 
     /**

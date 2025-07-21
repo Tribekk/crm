@@ -121,12 +121,6 @@ export default {
   }
 }
 
-.calendar-icon {
-  position: absolute;
-  left: 12px;
-  color: rgb(var(--color-gray-400));
-}
-
 .date-clear {
   position: absolute;
   right: 12px;

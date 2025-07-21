@@ -12,7 +12,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
     Route::get('organizations', [OrganizationController::class, 'index'])->name('organizations.index');
     Route::prefix('organizations')->name('organizations.')->group(function () {
-        Route::post('/', [OrganizationController::class, 'create'])->name('create')->middleware(['permissions:directory.write']);
+        Route::post('/', [OrganizationController::class, 'store'])->name('create')->middleware(['permissions:directory.write']);
         Route::prefix('{organization}')->group(function () {
             Route::patch('/', [OrganizationController::class, 'update'])->name('update')->middleware(['permissions:directory.write']);
             Route::delete('/', [OrganizationController::class, 'delete'])->name('delete')->middleware(['permissions:directory.write']);

@@ -32,16 +32,20 @@
           :list="years"
         />
         <template v-if="$store.getters['user/hasPermission']('personnel.vacations.write')">
-          <yo-button
+          <button
+            class="btn btn-sm"
             v-if="!isEditable"
-            label="Редактировать"
             @click="isEditable = true"
-          />
-          <yo-button
+          >
+            Редактировать
+          </button>
+          <button
+            class="btn btn-sm"
             v-else
-            label="Режим просмотра"
             @click="isEditable = false"
-          />
+          >
+            Режим просмотра
+          </button>
         </template>
       </div>
     </div>
@@ -175,8 +179,8 @@ export default {
       this.departments.push({ title: 'Все отделы', id: null })
     },
     async loadPositions() {
-      const response = await ApiPositionService.getPositions();
-      this.positions = response.map(item => {
+      await this.$store.dispatch('list/loadPositions')
+      this.positions = this.$store.getters['list/positions'].map(item => {
         return { title: item.title, id: item.id }
       })
       this.positions.push({ title: 'Все должности', id: null })

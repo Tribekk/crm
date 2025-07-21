@@ -5,10 +5,12 @@
         <h1 class="inline-block vertical-align-middle">Мои компании</h1>
       </div>
       <div class="text-right">
-        <yo-button
-          label="Добавить компанию"
+        <button
+          class="btn btn-sm btn-primary"
           @click="showAddCompanyModal"
-        />
+        >
+          Добавить компанию
+        </button>
       </div>
     </div>
     <div class="row form-group items-center my-4">
@@ -23,22 +25,24 @@
             type="text"
             @input="searchFilterChange"
           >
-          <yo-button
+          <button
             :disabled="loading || !searchFilter"
             class="btn btn-sm mr-4"
-            label="Очистить"
             @click="searchFilterClear"
-          />
+          >
+            Очистить
+          </button>
         </div>
       </div>
       <div class="col-6 flex gap-1 items-center justify-end">
-        <yo-button
+        <button
           :class="{'btn-primary':onlyMyCompaniesFilter}"
           :disabled="loading"
           class="btn btn-sm"
-          label="Только мои компании"
           @click="onlyMyCompaniesFilterChange"
-        />
+        >
+          Только мои компании
+        </button>
         <smart-filter
           ref="smartFilter"
           :disabled="loading"

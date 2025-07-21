@@ -8,6 +8,7 @@ use App\Models\Entity\Entity;
 use App\Repository\BaseAbstract;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 class EntityRepository extends BaseAbstract
 {
@@ -18,6 +19,9 @@ class EntityRepository extends BaseAbstract
 
     public function updateOrCreate(EntityDto $dto): Entity
     {
+        if ($dto->id && $entity = Entity::find($dto->id)) {
+            return $this->update($entity, $dto);
+        }
         $entity = Entity::where('inn', $dto->inn)->where('ogrn', $dto->ogrn)->first();
         return $entity ? $this->update($entity, $dto) : $this->create($dto);
     }
@@ -45,10 +49,9 @@ class EntityRepository extends BaseAbstract
         $entity->address = $dto->address ?? $entity->address;
         $entity->contact_email = $dto->contactEmail ?? $entity->contact_email;
         $entity->contact_phone = $dto->contactPhone ?? $entity->contact_phone;
-        $entity->contact_site = $dto->contactSite ?? $entity->contact_site;
         $entity->save();
 
-        if ($dto->director) {
+        if ($entity->isUL() && $dto->director) {
             (new EntityDirectorRepository())
                 ->updateOrCreate($entity, $dto->director);
         }

@@ -7,7 +7,7 @@
       <div class="flex items-center gap-2">
         <button
           @click="showAddDealModal"
-          class="yo-control yo-button btn btn-sm"
+          class="btn btn-sm btn-primary"
           v-tooltip="'Добавить сделку'"
         >
           Добавить сделку

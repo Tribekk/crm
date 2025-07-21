@@ -2,12 +2,13 @@
 
 namespace App\Modules\Crm\Modules\Deal\Http\Resources;
 
-use App\Models\Department;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmCompany;
 use App\Modules\Crm\Models\CrmDeal;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class DealResource extends JsonResource
 {
@@ -20,6 +21,8 @@ class DealResource extends JsonResource
 
     public function toArray(Request $request): array
     {
+        /** @var User $user */
+        $user = Auth::user();
         return [
             'id' => $this->deal->id,
             'createdAt' => $this->deal->created_at,
@@ -43,6 +46,11 @@ class DealResource extends JsonResource
             'company' => new CompanyFullResource($this->deal->company ?? new CrmCompany()),
             'manager' => new DealUserResource($this->deal->manager ?? new User()),
             'managerDepartment' => $this->deal->manager->department->title ?? '',
+            'phones' => $this->deal->getAllowedContacts($user)->merge(
+                $this->deal->company
+                    ? $this->deal->company->entity->getAllowedContacts($user)
+                    : new Collection()
+            )->pluck('phone'),
         ];
     }
 }

@@ -1,7 +1,7 @@
 <template>
   <div class="relative">
     <button
-      class="yo-button btn btn-sm"
+      class="btn btn-sm btn-primary"
       v-tooltip="'Настройка внешнего вида'"
       @click="isShow = !isShow"
     >
@@ -18,14 +18,14 @@
         <div class="text-sm text-muted font-medium mb-2">Формат списка</div>
         <div class="py-3 flex gap-2 items-center">
           <button
-            class="yo-button btn btn-sm"
+            class="btn btn-sm btn-primary"
             :class="{ 'btn-primary': viewType === 'table' }"
             @click="viewOnChange('table')"
           >
             Таблица
           </button>
           <button
-            class="yo-button btn btn-sm"
+            class="btn btn-sm btn-primary"
             :class="{ 'btn-primary': viewType === 'kanban' }"
             @click="viewOnChange('kanban')"
           >
@@ -73,7 +73,7 @@
 import DealsFilterSection from "@app/modules/CRM/Deals/DealList/DealsFilterSection.vue";
 import Draggable from 'vuedraggable'
 import moment from "moment/moment";
-import {priceFilter} from "@/js/api/filters/filters";
+import {priceFilter, phoneFilter} from "@/js/api/filters/filters";
 import {DealClientType} from "@app/modules/CRM/Enum/EnumList";
 import {objectStorage, remember, storage} from "@/js/api/utils/storage";
 
@@ -161,25 +161,16 @@ export default {
           value: 'entityEmail',
           map: deal => deal.company?.entity?.contactEmail ?? null
         },
-        entityPhone: {
-          label: 'Телефон организации',
-          value: 'entityPhone',
-          map: deal => deal.company?.entity?.contactPhone ?? null
-        },
-        entitySite: {
-          label: 'Сайт организации',
-          value: 'entitySite',
-          map: deal => deal.company?.entity?.contactSite ?? null
+        phones: {
+          label: 'Телефоны',
+          value: 'phones',
+          map: deal => deal.phones.slice(0, 3).map(phone => phoneFilter(phone)).join('<br/>'),
+          class: 'nowrap'
         },
         entityContactFio: {
           label: 'ФИО контактного лица',
           value: 'entityContactFio',
           map: deal => deal.company?.entity?.contacts[0]?.fio ?? ''
-        },
-        entityContactPhone: {
-          label: 'Раб. телефон контактного лица', value: 'entityContactPhone', map: deal => {
-            return deal.company?.entity?.contacts[0]?.phone ?? '';
-          }
         },
         entityContactEmail: {
           label: 'Email контактного лица', value: 'entityContactEmail', map: deal => {

@@ -1,7 +1,6 @@
 <template>
   <div
     :class="wrapperClasses"
-    class="yo-control yo-button"
   >
     <button
       v-if="!loading"

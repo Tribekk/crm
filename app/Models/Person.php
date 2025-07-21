@@ -4,9 +4,12 @@ namespace App\Models;
 
 use App\Enums\PersonDocumentTypeEnum;
 use App\Models\Casts\Person\CastDocumentType;
+use App\Models\Entity\EntityDirector;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Ramsey\Uuid\Uuid;
 
 /**
@@ -17,12 +20,12 @@ use Ramsey\Uuid\Uuid;
  * @property string|null            $middle_name                       Отчество
  * @property string|null            $inn                               ИНН
  * @property string|null            $citizenship                       Гражданство
- * @property string|null            $birth_date                        Дата рождения
+ * @property Carbon|null            $birth_date                        Дата рождения
  * @property string|null            $birth_place                       Место рождения
  * @property PersonDocumentTypeEnum $document_type                     Тип документа удостоверяющего личность
  * @property string|null            $document_series                   Серия документа удостоверяющего личность
  * @property string|null            $document_number                   Номер документа удостоверяющего личность
- * @property string|null            $document_date                     Дата выдачи документа удостоверяющего личность
+ * @property Carbon|null            $document_date                     Дата выдачи документа удостоверяющего личность
  * @property string|null            $document_expiration_date          Дата истечения документа удостоверяющего личность
  * @property string|null            $document_code                     Код подразделения, выдавшего документ, подтверждающий право пребывания в РФ
  * @property string|null            $document_issued                   Место, где выдали документ, подтверждающий право пребывания в РФ
@@ -45,6 +48,8 @@ class Person extends Model
 
     protected $casts = [
         'document_type' => CastDocumentType::class,
+        'document_date' => 'datetime:Y-m-d',
+        'birth_date' => 'datetime:Y-m-d',
     ];
 
     /**

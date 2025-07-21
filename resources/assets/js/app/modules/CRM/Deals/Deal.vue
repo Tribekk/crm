@@ -31,16 +31,19 @@ import RightBlock from "./RightBlock/RightBlock.vue";
 import {mapActions, mapGetters, mapMutations} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import {Centrifuge} from "centrifuge";
+import _ from "lodash";
+import {CompanySourceType, DealClientType} from "@app/modules/CRM/Enum/EnumList";
 
 export default {
   name: "Deal",
   components: {Modal, RightBlock, InfoBlock},
   computed: {
     ...mapGetters({
+      userId: 'user/id',
+      departmentId: 'user/departmentId',
       deal: 'deal/deal',
       isDealLoaded: 'deal/isDealLoaded',
       hasPreviousPage: 'hasPreviousPage',
-      isTaskTypesLoaded: 'tasks/isTypesLoaded',
       userGroupByDepartment: 'list/userGroupByDepartment',
     }),
     dealId() {
@@ -49,18 +52,13 @@ export default {
     isNewDeal() {
       return this.$route.name === 'crm-deal-create'
     },
-    shouldDisplayDeal() {
-      return this.isDealLoaded
-        && this.isTaskTypesLoaded
-    },
   },
   created() {
     this.$store.dispatch('list/loadDepartments')
-    this.loadTaskTypes()
   },
   async mounted() {
-    this.$refs.dealModal.show()
     this.fillDealFromBlueprint()
+    this.init()
   },
   methods: {
     ...mapActions({
@@ -68,31 +66,87 @@ export default {
       loadDeal: 'deal/loadDeal',
       loadDealMails: 'deal/loadDealMails',
       loadDealCalls: 'deal/loadDealCalls',
-      loadTaskTypes: 'tasks/loadTypes',
     }),
     ...mapMutations({
       fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
       resetStore: 'deal/reset',
+      fillDeal: 'deal/fillDeal',
     }),
-    hide() {
-      this.$refs.dealModal.hide();
-    },
-    onHideDeal() {
-      this.$router.go(-1)
-    },
     centrifuge() {
-      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`
+      const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`;
+
+      // Счетчик неудачных попыток
+      let failedAttempts = 0;
+      const MAX_RECONNECT_ATTEMPTS = 3; // Максимальное количество попыток
+
+      // Конфигурация Centrifuge с обработкой ошибок
       const centrifuge = new Centrifuge(endpoint, {
-        token: this.deal.tokenPublic
+        token: this.deal.tokenPublic,
+        maxReconnectDelay: 10000,
+        minReconnectDelay: 1000,
+        reconnectAttempts: 3,
       })
+
       const privateChannel = centrifuge.newSubscription(`fkc:deal-${this.dealId}`, {
         token: this.deal.tokenPrivate
       })
+
       privateChannel.subscribe()
       privateChannel.on('publication', ({data}) => {
         this.$store.dispatch('broadcastProcess', data);
       });
+
+      centrifuge.on('connecting', (ctx) => {
+        console.log(`[centrifugo by deal] попытка подключения (${failedAttempts + 1}/${MAX_RECONNECT_ATTEMPTS})`);
+      });
+
+      centrifuge.on('connected', (ctx) => {
+        console.log('[centrifugo by deal] успешное подключение');
+        failedAttempts = 0;
+      });
+
+      centrifuge.on('disconnected', (ctx) => {
+        console.log(`[centrifugo by deal] отключено (${ctx.code}, ${ctx.reason})`);
+      });
+
+      centrifuge.on('error', (err) => {
+        console.error('[centrifugo by deal] ошибка:', err);
+        failedAttempts++;
+
+        // Если превышен лимит попыток - отключаемся
+        if (failedAttempts >= MAX_RECONNECT_ATTEMPTS) {
+          console.error(`[centrifugo by deal] достигнут лимит попыток (${MAX_RECONNECT_ATTEMPTS}). Отключаемся.`);
+          centrifuge.disconnect();
+        }
+      });
+
+      // Обработчик ошибок подписки
+      privateChannel.on('error', (err) => {
+        console.error('[centrifugo by deal] ошибка канала:', err);
+      });
+
       centrifuge.connect();
+    },
+    init() {
+      if (!this.isNewDeal) return
+      const deal = _.cloneDeep(this.deal);
+      if (this.$route.params.company) {
+        deal.company = _.cloneDeep(this.$route.params.company);
+      }
+      if (this.$route.params.inn) {
+        deal.company.inn = this.$route.params.inn
+        deal.company.entity.inn = this.$route.params.inn
+      }
+      deal.title = this.$route.params.title ?? deal.title;
+      deal.productType = this.$route.params.productType ?? deal.productType;
+      deal.execSum = this.$route.params.execSum ?? deal.execSum;
+      deal.purchaseLink = this.$route.params.purchaseLink ?? deal.purchaseLink;
+      deal.purchaseNumber = this.$route.params.purchaseNumber ?? deal.purchaseNumber;
+      deal.procurementObject = this.$route.params.procurementObject ?? deal.procurementObject;
+      deal.responsibleUser =  { id: this.userId };
+      deal.manager =  { id: this.userId };
+      deal.department =  { id: this.departmentId };
+      this.fillDeal(deal)
     },
   },
   beforeDestroy() {

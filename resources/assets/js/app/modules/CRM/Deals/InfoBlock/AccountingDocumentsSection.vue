@@ -26,35 +26,22 @@
         <div class="col-span-1 text-gray-400 flex items-center">Агент</div>
         <div class="col-span-2 mt-2">
           <yo-select
-            v-model="agentId"
-            :list="agents"
-            option-key="name"
+            v-model="entityId"
+            :list="agentEntities"
+            option-key="shortName"
             value-key="id"
-            @change="selectAgent"
+            @change="selectAgentEntity"
             :disabled="!isEditable"
           />
         </div>
       </template>
+    </div>
       <template v-if="deal.customerType === crmDealCustomerTypeEnum.ENTITY.id">
-        <div class="col-span-1 text-gray-400 flex items-center">ИНН</div>
-        <div class="col-span-2 mt-2">
-          <inn-input v-model="deal.customer.inn" @change="searchCompany(deal.customer.inn)" :disabled="!isEditable"/>
-        </div>
-        <template v-if="!!deal.customer.inn">
+        <company-search v-model="deal.customer.inn" @input="companyOnChange" />
+        <div v-if="!!deal.customer.inn" class="p-4 mt-2 grid grid-cols-3 gap-2">
           <div class="col-span-1 text-gray-400 flex items-center">Наименование</div>
           <div class="col-span-2 relative">
-            <yo-select
-              v-if="companies.length > 1"
-              v-model="deal.customer.id"
-              :list="companies"
-              class="col-span-2"
-              option-key="title"
-              value-key="id"
-              @change="selectCompanyChange"
-              :disabled="!isEditable"
-            />
             <yo-input
-              v-else
               v-model="deal.customer.fullName"
               :disabled="!isEditable"
             />
@@ -126,7 +113,7 @@
           <div class="col-span-1 text-gray-400 flex items-center">Фамилия</div>
           <div class="col-span-2">
             <yo-input
-              v-model="deal.customer.director.lastName"
+              v-model="deal.customer.director.person.lastName"
               placeholder="Фамилия"
               :disabled="!isEditable"
             />
@@ -134,7 +121,7 @@
           <div class="col-span-1 text-gray-400 flex items-center">Имя</div>
           <div class="col-span-2">
             <yo-input
-              v-model="deal.customer.director.firstName"
+              v-model="deal.customer.director.person.firstName"
               placeholder="Имя"
               :disabled="!isEditable"
             />
@@ -142,7 +129,7 @@
           <div class="col-span-1 text-gray-400 flex items-center">Отчество</div>
           <div class="col-span-2">
             <yo-input
-              v-model="deal.customer.director.middleName"
+              v-model="deal.customer.director.person.middleName"
               placeholder="Отчество"
               :disabled="!isEditable"
             />
@@ -163,9 +150,9 @@
               :disabled="!isEditable"
             />
           </div>
-        </template>
+        </div>
       </template>
-      <div v-if="!!deal.customer.id" class="col-span-3 text-gray-400 mt-2">
+      <div v-if="!!(deal.customer?.id ?? null)" class="col-span-3 text-gray-400 mt-2">
         <div class="alert alert-secondary">
           <b class="mr-1">{{ deal.customer.fullName }}</b>
           <small class="mr-1">ИНН</small> <b class="mr-1">{{ deal.customer.inn }}</b>
@@ -175,6 +162,7 @@
                                                                         class="mr-1">{{ deal.customer.kpp }}</b>
         </div>
       </div>
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-3">
         <textarea
           v-model="deal.accountingComment"
@@ -268,7 +256,7 @@
 </template>
 <script>
 
-import {mapGetters} from "vuex";
+import {mapGetters, mapMutations} from "vuex";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
 import CrmDocumentService from "@/js/api/CRM/CrmDocumentService";
@@ -281,10 +269,12 @@ import BrokerCompanyService from "@/js/api/Broker/CompanyService";
 import KppInput from "@app/components/KppInput.vue";
 import ApiAgentService from "@/js/api/AgentService";
 import ApiListService from "@/js/api/List/ListService";
+import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
 
 export default {
   name: "AccountingDocumentsSection",
   components: {
+    CompanySearch,
     KppInput,
     YoFile,
     YoSelect
@@ -320,13 +310,16 @@ export default {
       documents: [],
       crmDealCustomerTypeEnum: CrmDealCustomerTypeEnum,
       customerTypes: Object.values(CrmDealCustomerTypeEnum),
-      agents: [],
-      agentId: null,
+      agentEntities: [],
+      entityId: null,
       companies: [],
       documentPackages: [],
     }
   },
   methods: {
+    ...mapMutations({
+      fillDeal: 'deal/fillDeal',
+    }),
     isIp,
     dateFormat,
     async loadOrganizations() {
@@ -336,8 +329,7 @@ export default {
       this.documents = await CrmDocumentService.getAccountDocuments(this.deal.id) ?? [];
     },
     async loadAgent() {
-      const response = await ApiAgentService.get() ?? [];
-      this.agents = response.filter(a => !!a.entity);
+      this.agentEntities = await ApiAgentService.entities() ?? [];
     },
     selectCustomerType() {
       if (this.deal.customerType === CrmDealCustomerTypeEnum.CLIENT.id) {
@@ -345,11 +337,11 @@ export default {
           ...this.deal.company.entity
         };
       } else if (this.deal.customerType === CrmDealCustomerTypeEnum.AGENT.id) {
-        if (!this.agentId && !!(this.deal.customer.id ?? null)) {
-          const agent = this.agents.find(a => a.entity.id === this.deal.customer.id);
-          this.agentId = agent?.id ?? null;
+        if (!this.entityId && !!(this.deal.customer.id ?? null)) {
+          const entity = this.agentEntities.find(a => a.id === this.deal.customer.id);
+          this.entityId = entity?.id ?? null;
         }
-        if (this.agentId) this.selectAgent();
+        if (this.entityId) this.selectAgentEntity();
         else this.deal.customer = {id: null};
       } else {
         this.deal.customer = {
@@ -360,57 +352,22 @@ export default {
         };
       }
     },
-    selectAgent() {
-      const agent = this.agents.find(a => a.id === this.agentId);
-      this.deal.customer = {...agent.entity};
+    selectAgentEntity() {
+      const entity = this.agentEntities.find(a => a.id === this.entityId);
+      this.deal.customer = {...entity};
     },
     selectDocumentPackage() {
 
     },
-    async searchCompany(inn) {
-      this.companies = [];
-      this.clearCompany();
-      if (!inn) {
-        return
-      }
-      this.$loader.show()
-      this.companies = await BrokerCompanyService.find(inn);
-      this.$loader.hide()
-      if (this.companies.length === 0) {
-        return
-      }
-      this.setOrganization(this.companies[0]);
-    },
-    setOrganization(company) {
-      this.deal.customer = {
-        ...this.deal.customer,
-        brokerId: company.id,
-        title: company.short_name ?? company.full_name,
-        ogrn: company.ogrn,
-        kpp: company.kpp,
-        fullName: company.full_name ?? company.short_name,
-        shortName: company.short_name ?? company.full_name,
-        address: company.address?.str ?? null,
-        director: {}
-      }
-      this.searchDirector();
-    },
-    async searchDirector() {
-      if (!this.deal.customer.brokerId) return
-      this.$loader.show()
-      const directors = await BrokerCompanyService.directors(this.deal.customer.brokerId);
-      this.deal.customer = {
-        ...this.deal.customer,
-        director: {
-          firstName: directors[0]?.person?.first_name ?? null,
-          lastName: directors[0]?.person?.last_name ?? null,
-          middleName: directors[0]?.person?.middle_name ?? null,
-          inn: directors[0]?.person?.inn ?? null,
-          position: directors[0]?.position ?? null,
-          powerDocument: 'Устав',
-        },
-      }
-      this.$loader.hide()
+    companyOnChange(value) {
+      this.fillDeal({
+        ...this.deal,
+        customer: {
+          ...this.deal.customer,
+          ...value,
+          id: this.deal.customer.id
+        }
+      })
     },
     loadBankByBik() {
       this.deal.customer = {

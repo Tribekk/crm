@@ -79,7 +79,7 @@ class DealMailJob implements ShouldQueue
 //        ]);
         try {
             $this->import($source);
-            Cache::set("DEAL-MAILS:{$this->deal->id}", self::REDIS_TIMEOUT);
+            Cache::set("DEAL-MAILS:{$this->deal->id}", true, self::REDIS_TIMEOUT);
         } catch (AuthFailedException|ConnectionFailedException|FolderFetchingException|GetMessagesFailedException|ImapBadRequestException|ImapServerErrorException|ResponseException|RuntimeException $e) {
             Log::error("Ошибка экспорта email: " . $e->getMessage(), [
                 'dealId' => $this->deal->id,

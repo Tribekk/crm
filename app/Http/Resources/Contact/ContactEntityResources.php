@@ -43,7 +43,6 @@ class ContactEntityResources extends JsonResource
             'kpp' => $this->entity->kpp,
             'contact_email' => $this->entity->contact_email,
             'contact_phone' => $this->entity->contact_phone,
-            'contact_site' => $this->entity->contact_site,
             'address' => $this->entity->address,
             'registration_date' => $this->entity->registration_date,
             'bank_bik' => $this->entity->bank_bik,

@@ -20,12 +20,14 @@ enum DocumentGeneratorMethodEnum: string implements PlainValuesInterface
 
     case AUTO = 'AUTO';
     case MANUALLY = 'MANUALLY';
+    case AFTER = 'AFTER';
 
     public function getTitle(): string
     {
         return match ($this) {
             DocumentGeneratorMethodEnum::AUTO => 'Автоматически',
             DocumentGeneratorMethodEnum::MANUALLY => 'Вручную',
+            DocumentGeneratorMethodEnum::AFTER => 'После генерации',
         };
     }
 }

@@ -42,9 +42,9 @@ readonly class CompanyService
         $companyDto->entity_id = $entity->id;
         CrmCompanyFullData::dispatch($entity);
 
-        $company = $this->companyRepository->create($companyDto);
-
+        $company = new CrmCompany();
         $company->stackEvent(new CompanyCreated($company, $companyDto->user_id));
+        $company = $this->companyRepository->create($company, $companyDto);
 
         $this->contactRepository->sync(Entity::class, $entity->id, $companyDto->entity->contacts, $user);
 
@@ -56,16 +56,11 @@ readonly class CompanyService
         $entity = $this->entityRepository->update($company->entity, $companyDto->entity);
         CrmCompanyFullData::dispatch($entity);
 
-        $company = $this->companyRepository->update($company, $companyDto);
         $company->stackEvent(new CompanyUpdated($company, $companyDto->user_id));
+        $company = $this->companyRepository->update($company, $companyDto);
 
         $this->contactRepository->sync(Entity::class, $entity->id, $companyDto->entity->contacts, $user);
 
         return $company;
-    }
-
-    public function addComment(CrmCompany $company, AddCommentDto $dto): void
-    {
-        $company->comments()->create($dto->toArray());
     }
 }

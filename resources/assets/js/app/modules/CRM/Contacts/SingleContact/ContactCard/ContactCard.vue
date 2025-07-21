@@ -43,8 +43,12 @@
       v-if="isModified && !readonly"
       class="bg-white border-t border-gray-200 px-4 py-3 flex justify-end gap-2"
     >
-      <yo-button class-list="btn-sm bg-blue-600 text-white" label="Сохранить" @click="update" />
-      <yo-button class-list="btn-sm" label="Отменить" @click="cancel" />
+      <button class="btn btn-sm btn-primary" @click="update">
+        Сохранить
+      </button>
+      <button class="btn btn-sm" @click="cancel">
+        Отменить
+      </button>
     </div>
   </div>
 </template>

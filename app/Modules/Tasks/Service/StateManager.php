@@ -22,6 +22,19 @@ readonly class StateManager
      * @return Task
      * @throws UnacceptableStatusException
      */
+    public function new(Task $task, ?string $userId = null): Task
+    {
+        $status = TaskStatus::NEW;
+        return $this->updateStatus($task, $status, $userId);
+    }
+
+    /**
+     * @param Task        $task
+     * @param string|null $userId
+     *
+     * @return Task
+     * @throws UnacceptableStatusException
+     */
     public function ready(Task $task, ?string $userId = null): Task
     {
         $status = TaskStatus::READY;
@@ -168,7 +181,6 @@ readonly class StateManager
      * @param string|null $userId
      *
      * @return void
-     * @throws UnacceptableStatusException
      */
     private function log(Task $task, TaskStatus $status, ?string $userId): void
     {

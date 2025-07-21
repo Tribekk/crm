@@ -6,11 +6,9 @@ use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Modules\Crm\Models\CrmCompany;
-use App\Modules\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
-use App\Modules\Crm\Modules\Company\Http\Requests\AddCommentRequest;
 use App\Modules\Crm\Modules\Company\Http\Requests\CompanyListRequest;
-use App\Modules\Crm\Modules\Company\Http\Requests\UpdateCompanyRequest;
 use App\Modules\Crm\Modules\Company\Http\Requests\SearchCompanyRequest;
+use App\Modules\Crm\Modules\Company\Http\Requests\UpdateCompanyRequest;
 use App\Modules\Crm\Modules\Company\Http\Resources\CompanyFullResource;
 use App\Modules\Crm\Modules\Company\Http\Resources\CompanyResource;
 use App\Modules\Crm\Modules\Company\Http\Resources\CreateCompanyResource;
@@ -69,13 +67,6 @@ class CompanyController extends Controller
         return ApiResponse::success();
     }
 
-    public function getHistory(CrmCompany $company, CompanyRepository $repository): JsonResponse
-    {
-        $history = $repository->getHistory($company);
-
-        return ApiResponse::success(HistoryRecordResource::collection($history));
-    }
-
     public function getDeals(CrmCompany $company): JsonResponse
     {
         return ApiResponse::success(DealResource::collection($company->deals));
@@ -93,13 +84,6 @@ class CompanyController extends Controller
         } catch (Throwable $exception) {
             return ApiResponse::success('Невозможно удалить компанию, т.к. для неё создана одна или несколько сделок');
         }
-        return ApiResponse::success();
-    }
-
-    public function addComment(CrmCompany $company, AddCommentRequest $request, CompanyService $service): JsonResponse
-    {
-        $service->addComment($company, $request->toAddCommentDto());
-
         return ApiResponse::success();
     }
 

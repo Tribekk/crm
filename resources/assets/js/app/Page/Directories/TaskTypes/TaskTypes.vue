@@ -20,8 +20,13 @@
         <tr v-for="type in taskTypes">
           <td class="w-full">{{ type.title }}</td>
           <td>
-            <yo-button v-if="$store.getters['user/hasPermission']('directory.write')" label="Удалить"
-                       @click="showConfirmRemoval(type)"/>
+            <button
+                class="btn btn-sm"
+                v-if="$store.getters['user/hasPermission']('directory.write')"
+                @click="showConfirmRemoval(type)"
+            >
+              Удалить
+            </button>
           </td>
         </tr>
         </tbody>
@@ -34,12 +39,13 @@
         </span>
       </div>
       <div class="text-right">
-        <yo-button
+        <button
           v-if="$store.getters['user/hasPermission']('directory.write')"
-          class-list="btn-primary"
-          label="Добавить новый тип задачи"
+          class="btn btn-sm btn-primary"
           @click="showAddTaskTypeModal"
-        />
+        >
+          Добавить новый тип задачи
+        </button>
       </div>
     </div>
   </div>
@@ -62,11 +68,6 @@ export default {
     hasTaskTypes() {
       return this.taskTypes.length > 0
     },
-  },
-  async created() {
-    this.$loader.show()
-    await this.$store.dispatch('list/loadTaskTypes')
-    this.$loader.hide()
   },
   methods: {
     showAddTaskTypeModal() {

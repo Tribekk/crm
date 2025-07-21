@@ -12,9 +12,9 @@
     <div class="desktop-filters my-4">
       <user-multi-select
         v-model="filter.managers"
-        :options="userGroupByDepartment"
         :disabled="loading"
         @input="filterChange"
+        :options="userGroupByDepartment"
       />
       <date-awesome-range
         v-model="filter.period"
@@ -87,7 +87,7 @@ export default {
   },
   computed: {
     ...mapGetters({
-      widgets: "user/widgets",
+      widgets: 'user/widgets',
       userGroupByDepartment: 'list/userGroupByDepartment',
     }),
   },

@@ -7,7 +7,7 @@
   </div>
 </template>
 <script>
-import {mapGetters, mapMutations} from "vuex";
+import {mapGetters} from "vuex";
 import MainCompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection/MainCompanySection.vue";
 import BankAccountCompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection/BankAccountCompanySection.vue";
 import DirectorCompanySection from "@app/modules/CRM/Deals/InfoBlock/CompanySection/DirectorCompanySection.vue";
@@ -30,11 +30,6 @@ export default {
     isNewDeal() {
       return this.$route.name === 'crm-deal-create'
     },
-  },
-  async created() {
-    if (this.isNewDeal && this.$route.params.company) {
-      this.deal.company = {...this.$route.params.company};
-    }
   },
 }
 </script>

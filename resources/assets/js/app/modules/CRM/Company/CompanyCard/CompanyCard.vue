@@ -79,16 +79,18 @@
       v-else-if="isModified"
       class="section-actions-bar"
     >
-      <yo-button
-        class-list="btn-sm bg-white text-black"
-        label="Сохранить"
+      <button
+          class="btn btn-sm btn-primary"
         @click="update"
-      />
-      <yo-button
-        class-list="btn-sm"
-        label="Отменить"
+      >
+        Сохранить
+      </button>
+      <button
+        class="btn btn-sm"
         @click="cancel"
-      />
+      >
+        Отменить
+      </button>
     </div>
   </div>
 </template>

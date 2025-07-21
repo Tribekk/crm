@@ -130,6 +130,28 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Аналитика "Доход агентов"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static async getAgentsIncome(filter, sort) {
+    return await Server.getSerializer('v1/analytics/agents-income', { filter, sort }).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Доход агентов"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static getAgentsIncomeReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/agents-income/report', { filter, sort })
+  }
+
+  /**
    * Аналитика "Год работы"
    * @returns {Promise<*>}
    * @param filter

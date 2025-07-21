@@ -47,6 +47,19 @@ class DealAccountingDocumentRepository extends AbstractRepository
     }
 
     /**
+     * @param CrmDeal $deal
+     * @param string  $documentId
+     *
+     * @return CrmDealAccountingDocument|null
+     */
+    public function getDocumentByDocumentId(CrmDeal $deal, string $documentId): CrmDealAccountingDocument|null
+    {
+        return CrmDealAccountingDocument::where('crm_deal_id', $deal->id)
+            ->where('document_id', $documentId)
+            ->first();
+    }
+
+    /**
      * @return Collection
      */
     public function getDocuments(): Collection

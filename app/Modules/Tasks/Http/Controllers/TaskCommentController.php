@@ -14,6 +14,7 @@ use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Service\TasksCommentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
@@ -41,7 +42,11 @@ class TaskCommentController extends Controller
      */
     public function store(Task $task, CreateCommentRequest $request): JsonResponse
     {
-        $comment = $this->service->create($task, $request);
+        Log::debug('[оставлен комментарий к задаче]' . PHP_EOL, [
+            'task' => $task->id,
+            'message' => $request->message
+        ]);
+        $comment = $this->service->create($task, $request, $request->getUserId());
         return ApiResponse::success(new TaskCommentResource($comment));
     }
 

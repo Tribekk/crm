@@ -40,16 +40,12 @@
       </template>
       <template v-slot:footer>
         <div class="flex gap-2">
-          <yo-button
-            :disabled="isAddButtonDisabled"
-            class-list="btn-primary"
-            label="Создать"
-            @click="add"
-          />
-          <yo-button
-            label="Отменить"
-            @click="hide"
-          />
+          <button :disabled="isAddButtonDisabled" class="btn btn-sm btn-primary" @click="add">
+            Создать
+          </button>
+          <button class="btn btn-sm" @click="hide">
+            Отменить
+          </button>
         </div>
       </template>
     </modal>
@@ -59,7 +55,6 @@
 
 import YoText from "@app/components/_ui/YoText.vue";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
-import YoButton from "@app/components/_ui/YoButton.vue";
 import {mapActions, mapGetters} from "vuex";
 import DateTime from "@app/components/_ui/DateTime/DateTime.vue";
 import YoGroupedSelect from "@app/components/_ui/YoGroupedSelect.vue";
@@ -69,11 +64,10 @@ import {format} from "date-fns";
 
 export default {
   name: "NewTask",
-  components: {YoSelect, YoGroupedSelect, DateTime, Modal, YoText, YoButton},
+  components: {YoSelect, YoGroupedSelect, DateTime, Modal, YoText},
   computed: {
     ...mapGetters({
-      taskTypes: 'tasks/types',
-      taskTitleById: 'tasks/titleById',
+      taskTypes: 'list/taskTypes',
       userEmployees: 'list/userEmployees',
     }),
     isAddButtonDisabled() {
@@ -97,11 +91,9 @@ export default {
   },
   methods: {
     ...mapActions({
-      loadTaskTypes: 'tasks/loadTypes',
       loadTasks: 'tasks/loadTasks',
     }),
     show() {
-      this.loadTaskTypes()
       this.$store.dispatch('list/loadUserEmployees')
       this.$refs.createTaskModal.show()
     },
@@ -110,7 +102,7 @@ export default {
     },
     add() {
       const data = {
-        title: this.taskTitleById(this.task.typeId),
+        title: this.taskTypes.find(type => type.id === this.task.typeId).title,
         message: this.task.message,
         responsibleId: this.task.responsibleId,
         plannedDate: format(this.task.plannedDate, 'dd.MM.yyyy HH:mm:ss'),
@@ -147,10 +139,6 @@ select {
   input[type=text].form-control {
     height: 1.6rem;
     padding: 0.5rem .1rem 0.5rem 2.2rem;
-  }
-
-  .calendar-icon {
-    left: .2rem;
   }
 
   .date-clear {

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Tasks\Http\Requests\TaskComment;
 
+use App\Http\Requests\AuthFormRequest;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
 
@@ -16,16 +17,8 @@ use Illuminate\Http\UploadedFile;
  *
  * @author  leliaoff <leliaoff@ya.ru>
  */
-class CreateCommentRequest extends FormRequest
+class CreateCommentRequest extends AuthFormRequest
 {
-    /**
-     * @return bool
-     */
-    public function authorize(): bool
-    {
-        return true;
-    }
-
     public function rules(): array
     {
         return [

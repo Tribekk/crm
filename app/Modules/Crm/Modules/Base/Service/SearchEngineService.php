@@ -5,12 +5,14 @@ namespace App\Modules\Crm\Modules\Base\Service;
 use App\Modules\Crm\Modules\Base\Repository\SearchEngineRepository;
 use App\Modules\Tasks\Enums\TaskStatus;
 use App\Source\Broker\BrokerSource;
+use App\Source\EgrulItsoftRu\EgrulItsoftRuSource;
 use Illuminate\Support\Collection;
 
 readonly class SearchEngineService
 {
     public function __construct(
         private SearchEngineRepository $repository,
+        private EgrulItsoftRuSource $egrulSource,
         private BrokerSource $brokerSource
     )
     {
@@ -27,7 +29,7 @@ readonly class SearchEngineService
     {
         $result = $this->repository->search($search, $limit, $page);
         if (collect($result)->isEmpty()) {
-            return $this->brokerSearch($search);
+            return $this->egrulSearch($search);
         }
         return collect($result)->map(function ($item) {
             if ($item->type === 'task') {
@@ -40,32 +42,43 @@ readonly class SearchEngineService
     }
 
     /**
-     * @param string $inn
+     * @param string $input
      *
      * @return Collection
      */
-    private function brokerSearch(string $inn): Collection
+    private function egrulSearch(string $input): Collection
+    {
+        $result = $this->egrulSource->search($input);
+        if (!$result) {
+            return new Collection();
+        }
+        return collect([[
+            'id' => $this->getBrokerId($input),
+            'title' => $result->shortName,
+            'state' => $result->status,
+            'description' => ($result->kpp ? "КПП {$result->kpp} " : "") . "ОГРН {$result->ogrn}",
+            'comment' => null,
+            'type' => 'egrul',
+            'priority' => 3,
+            'created_at' => $result->registrationDate->format('Y-m-d')
+        ]]);
+    }
+
+    /**
+     * @param string $inn
+     *
+     * @return string|null
+     */
+    private function getBrokerId(string $inn): string|null
     {
         try {
             $result = $this->brokerSource->findCompany($inn);
         } catch (\Exception $e) {
-            return new Collection();
+            return null;
         }
         if (!$result || empty($result->data ?? null)) {
-            return new Collection();
+            return null;
         }
-        return collect($result->data)
-            ->map(function ($item) {
-                return collect([
-                    'id' => $item->id,
-                    'title' => $item->short_name,
-                    'state' => null,
-                    'description' => ($item->kpp ? "КПП {$item->kpp} " : "") . "ОГРН {$item->ogrn}",
-                    'comment' => null,
-                    'type' => 'broker',
-                    'priority' => 3,
-                    'created_at' => $item->date_reg
-                ]);
-            });
+        return collect($result->data)->first()->id;
     }
 }

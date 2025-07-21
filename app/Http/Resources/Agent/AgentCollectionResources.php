@@ -43,7 +43,8 @@ class AgentCollectionResources extends JsonResource
             'birth_date' => $this->agent->birth_date,
             'type' => $this->agent->type,
             'platform' => $this->agent->platform,
-            'entity' => new AgentCollectionEntityResources($this->agent->entity ?? new Entity())
+            'category' => $this->agent->category,
+            'entities' => AgentCollectionEntityResources::collection($this->agent->entities)
         ];
     }
 

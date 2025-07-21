@@ -9,6 +9,7 @@
       :disabled="disabled"
       :placeholder="finalPlaceholder"
       :precision="precision"
+      :step="step"
       :value="value"
       :valueRange="valueRange"
       autocomplete="off"
@@ -41,6 +42,10 @@ export default {
     precision: {
       required: false,
       default: 2,
+    },
+    step: {
+      required: false,
+      default: 1,
     },
     loading: {
       required: false,

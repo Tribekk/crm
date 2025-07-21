@@ -34,7 +34,6 @@ class EntityFullResource extends JsonResource
             'registrationDate' => $this->entity->registration_date,
             'contactPhone' => $this->entity->contact_phone,
             'contactEmail' => $this->entity->contact_email,
-            'contactSite' => $this->entity->contact_site,
             'bankBik' => $this->entity->bank_bik,
             'bankName' => $this->entity->bank_name,
             'bankCorrespondentAccount' => $this->entity->bank_correspondent_account,

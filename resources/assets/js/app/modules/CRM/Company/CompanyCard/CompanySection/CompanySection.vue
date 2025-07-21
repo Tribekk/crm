@@ -63,11 +63,11 @@
     <!-- Расчетный счет -->
     <bank-account-section/>
     <!-- Директор -->
-    <director-section v-if="!isNewCompany"/>
+    <director-section />
     <!-- Учредители -->
-    <founders-section v-if="!isNewCompany"/>
+    <founders-section />
     <!-- Контактные данные -->
-    <contacts-section v-if="!isNewCompany"/>
+    <contacts-section />
   </div>
 </template>
 <script>

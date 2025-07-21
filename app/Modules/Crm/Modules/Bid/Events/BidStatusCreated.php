@@ -2,6 +2,7 @@
 
 namespace App\Modules\Crm\Modules\Bid\Events;
 
+use App\Enums\CrmEventEnum;
 use App\Modules\Crm\Modules\Base\Contracts\EventableInterface;
 use App\Modules\Crm\Modules\Deal\Events\AbstractEvent;
 use Illuminate\Bus\Queueable;
@@ -34,7 +35,7 @@ class BidStatusCreated extends AbstractEvent
 
     public function getSlug(): string
     {
-        return 'bid-status-change';
+        return CrmEventEnum::BID_STATUS_CHANGE->value;
     }
 
     public function getContent(): array

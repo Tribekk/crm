@@ -6,7 +6,7 @@
         v-if="$store.getters['user/hasPermission']('user.write')"
         class="row"
       >
-        <div v-for="role in roles" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
+        <div v-for="role in roles.items" :key="'role'+role.id" class="col-12 col-md-6 mt-2">
           <input
             :id="'role-' + role.id"
             v-model="userAccess.roles"
@@ -36,6 +36,7 @@
 <script>
 import ApiPermissionService from "@/js/api/PermissionService";
 import ApiUserService from "@/js/api/UserService";
+import {mapGetters} from "vuex";
 
 export default {
   name: 'AdminInfo',
@@ -49,11 +50,15 @@ export default {
       userAccess: {
         roles: [],
       },
-      roles: [],
     }
   },
+  computed: {
+    ...mapGetters({
+      roles: 'list/roles',
+    }),
+  },
   created() {
-    this.loadRoleList();
+    this.$store.dispatch('list/loadRoles')
     this.loadUserAccess();
   },
   methods: {
@@ -68,10 +73,6 @@ export default {
       if (data) {
         this.userAccess = data
       }
-    },
-    async loadRoleList() {
-      const data = await ApiPermissionService.getRoleList();
-      this.roles = data.items ?? [];
     },
     async updatePermissionUser() {
       const data = await ApiUserService.updatePermissionUser(this.user.id, this.userAccess);

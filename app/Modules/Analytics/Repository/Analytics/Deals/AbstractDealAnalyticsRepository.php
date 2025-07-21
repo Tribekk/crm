@@ -89,7 +89,7 @@ abstract class AbstractDealAnalyticsRepository
     protected function sort(SortDTO|null $sort): string
     {
         return (is_null($sort) || $sort->isEmpty())
-            ? ''
-            : 'ORDER BY ' . $sort->getColumn() . ' ' . $sort->getDirection();
+            ? ' '
+            : ' ORDER BY ' . $sort->getColumn() . ' ' . $sort->getDirection();
     }
 }

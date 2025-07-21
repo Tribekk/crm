@@ -3,11 +3,6 @@ import Server from '@app/util/Server';
 Server.Init();
 
 export default class TaskService {
-  static async getTypes() {
-    return await Server.get('task-types').then(response => {
-      return Promise.resolve(response.data.data);
-    })
-  }
 
   static async createTask(data) {
     return await Server.post('task', data).then(response => {
@@ -65,12 +60,6 @@ export default class TaskService {
 
   static async recalculateTimes(id) {
     return await Server.get(`task/${id}/recalculate`).then(response => {
-      return Promise.resolve(response.data.data);
-    })
-  }
-
-  static async getTaskHistory(id) {
-    return await Server.get(`task/${id}/history`).then(response => {
       return Promise.resolve(response.data.data);
     })
   }

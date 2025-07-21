@@ -30,45 +30,46 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     public function generate(): static
     {
         $this->content = '<?xml version="1.0" encoding="windows-1251" ?>
-<Файл ВерсПрог="1.0" ВерсФорм="5.01" ИдФайл="' . $this->getId() . '">
+<Файл ВерсПрог="1.0" ВерсФорм="5.03" ИдФайл="' . $this->getId() . '">
   <СвУчДокОбор ИдОтпр="' . $this->getSenderId() . '" ИдПол="' . $this->getRecipientId() . '">
     <СвОЭДОтпр ИННЮЛ="6663003127" ИдЭДО="2BM" НаимОрг="АО &quot;ПФ &quot;СКБ Контур&quot;"/>
   </СвУчДокОбор>
   <Документ ВремИнфПр="' . $this->getCurrentTime() . '" ДатаИнфПр="' . $this->getCurrentDate() . '" КНД="1115131" НаимЭконСубСост="' . $this->getOrganizationFullName() . '" Функция="СЧФ">
-    <СвСчФакт ДатаСчФ="' . $this->getDocumentDate(DocumentTypeEnum::INVOICE) . '" КодОКВ="643" НомерСчФ="' . $this->getDocumentNumber(DocumentTypeEnum::INVOICE) . '">
+    <СвСчФакт ДатаДок="' . $this->getDocumentDate(DocumentTypeEnum::INVOICE) . '" КодОКВ="643" НомерДок="' . $this->getDocumentNumber(DocumentTypeEnum::INVOICE) . '">
       <СвПрод>
         <ИдСв>
           <СвЮЛУч ИННЮЛ="' . $this->getOrganizationInn() . '" КПП="' . $this->getOrganizationKpp() . '" НаимОрг="' . $this->getOrganizationFullName() . '"/>
         </ИдСв>
         <Адрес>
-          <АдрРФ КодРегион="' . $this->getOrganizationRegionCode() . '"/>
+          <АдрРФ КодРегион="' . $this->getCustomerRegionCode() . '"'
+            . $this->getOrganizationRegion()
+            . $this->getOrganizationPostcode()
+            . $this->getOrganizationStreet()
+            . $this->getOrganizationBuilding()
+            . $this->getOrganizationFrame()
+            . $this->getOrganizationRoom() . '/>
         </Адрес>
       </СвПрод>
-      <ГрузОт>
-        <ОнЖе>он же</ОнЖе>
-      </ГрузОт>
-      <ГрузПолуч>
-        <ИдСв>
-          <СвЮЛУч ИННЮЛ="' . $this->getCustomerInn() . '" КПП="' . $this->getCustomerKpp() . '" НаимОрг="' . $this->getCustomerFullName() . '"/>
-        </ИдСв>
-        <Адрес>
-          <АдрРФ КодРегион="' . $this->getCustomerRegionCode() . '"/>
-        </Адрес>
-      </ГрузПолуч>
-      ' . $this->getAccount() . '
+      <ДокПодтвОтгрНом РеквНаимДок="Акт-отчет" РеквНомерДок="' . $this->getDocumentNumber(DocumentTypeEnum::ACT) . '" РеквДатаДок="' . $this->getDocumentDate(DocumentTypeEnum::ACT) . '"/>
       <СвПокуп>
         <ИдСв>
           <СвЮЛУч ИННЮЛ="' . $this->getCustomerInn() . '" КПП="' . $this->getCustomerKpp() . '" НаимОрг="' . $this->getCustomerShortName() . '"/>
         </ИдСв>
         <Адрес>
-          <АдрРФ КодРегион="' . $this->getCustomerRegionCode() . '"/>
+          <АдрРФ КодРегион="' . $this->getCustomerRegionCode() . '"'
+            . $this->getCustomerRegion()
+            . $this->getCustomerPostcode()
+            . $this->getCustomerStreet()
+            . $this->getCustomerBuilding()
+            . $this->getCustomerFrame()
+            . $this->getCustomerRoom() . '/>
         </Адрес>
       </СвПокуп>
-      <ДопСвФХЖ1 НаимОКВ="Российский рубль"/>
-      <ДокПодтвОтгр НаимДокОтгр="акт" НомДокОтгр="' . $this->getDocumentNumber(DocumentTypeEnum::ACT) . '" ДатаДокОтгр="' . $this->getDocumentDate(DocumentTypeEnum::ACT) . '"/>
+      <ДенИзм КодОКВ="643" НаимОКВ="Российский рубль"/>
     </СвСчФакт>
     <ТаблСчФакт>
-      <СведТов НомСтр="1" НаимТов="' . $this->getName() . '" ДефОКЕИ_Тов="-" СтТовБезНДС="' . $this->getDealCommissionPrice() . '" НалСт="' . $this->getDealCommissionVat() . '%" СтТовУчНал="' . $this->getDealCommissionBudget() . '">
+      <СведТов НомСтр="1" НалСт="' . $this->getDealCommissionVat() . '%"  НаимТов="' . $this->getName() . '" СтТовБезНДС="' . $this->getDealCommissionPrice() . '" СтТовУчНал="' . $this->getDealCommissionBudget() . '">
+        <ДопСведТов ПрТовРаб="3"/>
         <Акциз>
           <БезАкциз>без акциза</БезАкциз>
         </Акциз>
@@ -82,10 +83,10 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
         </СумНалВсего>
       </ВсегоОпл>
     </ТаблСчФакт>
-    <Подписант ОблПолн="1" ОснПолн="Должностные обязанности" Статус="1">
-      <ЮЛ Должн="' . $this->getOrganizationDirectorPosition() . '" ИННЮЛ="' . $this->getOrganizationInn() . '" НаимОрг="' . $this->getOrganizationShortName() . '">
-        <ФИО Имя="' . $this->getOrganizationDirectorFirstname() . '" Отчество="' . $this->getOrganizationDirectorMiddlename() . '" Фамилия="' . $this->getOrganizationDirectorLastname() . '"/>
-      </ЮЛ>
+    <Подписант СпосПодтПолном="1" Должн="' . $this->getOrganizationDirectorPosition() . '">
+      <ФИО Фамилия="' . $this->getOrganizationDirectorLastname()
+            . '" Имя="' . $this->getOrganizationDirectorFirstname()
+            . '" Отчество="' . $this->getOrganizationDirectorMiddlename() . '" />
     </Подписант>
   </Документ>
 
@@ -209,12 +210,59 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     }
 
     /**
-     * КПП составителя файла обмена счета-фактуры (информации продавца)
      * @return string
      */
     private function getOrganizationRegionCode(): string
     {
         return $this->deal->organization->entity->region_code ?? '';
+    }
+
+    /**
+     * @return string
+     */
+    private function getOrganizationRegion(): string
+    {
+        return empty($this->deal->organization->entity->addressData->region) ? '' : " НаимРегион=\"{$this->deal->organization->entity->addressData->region}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getOrganizationPostcode(): string
+    {
+        return empty($this->deal->organization->entity->addressData->postcode) ? '' : " Индекс=\"{$this->deal->organization->entity->addressData->postcode}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getOrganizationStreet(): string
+    {
+        return empty($this->deal->organization->entity->addressData->street) ? '' : " Улица=\"{$this->deal->organization->entity->addressData->street}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getOrganizationBuilding(): string
+    {
+        return empty($this->deal->organization->entity->addressData->building) ? '' : " Дом=\"{$this->deal->organization->entity->addressData->building}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getOrganizationFrame(): string
+    {
+        return empty($this->deal->organization->entity->addressData->frame) ? '' : " Корпус=\"{$this->deal->organization->entity->addressData->frame}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getOrganizationRoom(): string
+    {
+        return empty($this->deal->organization->entity->addressData->room) ? '' : " Кварт=\"{$this->deal->organization->entity->addressData->room}\"";
     }
 
     /**
@@ -253,15 +301,54 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
         return $this->deal->customer->region_code ?? '';
     }
 
+
+
     /**
      * @return string
      */
-    private function getAccount(): string
+    private function getCustomerRegion(): string
     {
-        if (!$this->getDocument(DocumentTypeEnum::ACCOUNT)) {
-            return '';
-        }
-        return '<СвПРД ДатаПРД="' . $this->getDocumentDate(DocumentTypeEnum::ACCOUNT) . '" НомерПРД="' . $this->getDocumentNumber(DocumentTypeEnum::ACCOUNT) . '"/>';
+        return empty($this->deal->customer->addressData->region) ? '' : " НаимРегион=\"{$this->deal->customer->addressData->region}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getCustomerPostcode(): string
+    {
+        return empty($this->deal->customer->addressData->postcode) ? '' : " Индекс=\"{$this->deal->customer->addressData->postcode}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getCustomerStreet(): string
+    {
+        return empty($this->deal->customer->addressData->street) ? '' : " Улица=\"{$this->deal->customer->addressData->street}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getCustomerBuilding(): string
+    {
+        return empty($this->deal->customer->addressData->building) ? '' : " Дом=\"{$this->deal->customer->addressData->building}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getCustomerFrame(): string
+    {
+        return empty($this->deal->customer->addressData->frame) ? '' : " Корпус=\"{$this->deal->customer->addressData->frame}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getCustomerRoom(): string
+    {
+        return empty($this->deal->customer->addressData->room) ? '' : " Кварт=\"{$this->deal->customer->addressData->room}\"";
     }
 
     /**
@@ -339,7 +426,10 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationDirectorFirstname(): string
     {
-        return $this->deal->organization->entity->director->person->first_name ?? '';
+        if (!$this->deal->organization->entity->director->person()) {
+            return '';
+        }
+        return $this->deal->organization->entity->director->person()->first_name ?? '';
     }
 
     /**
@@ -349,7 +439,10 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationDirectorMiddlename(): string
     {
-        return $this->deal->organization->entity->director->person->middle_name ?? '';
+        if (!$this->deal->organization->entity->director->person()) {
+            return '';
+        }
+        return $this->deal->organization->entity->director->person()->middle_name ?? '';
     }
 
     /**
@@ -359,7 +452,10 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationDirectorLastname(): string
     {
-        return $this->deal->organization->entity->director->person->last_name ?? '';
+        if (!$this->deal->organization->entity->director->person()) {
+            return '';
+        }
+        return $this->deal->organization->entity->director->person()->last_name ?? '';
     }
 
     /**

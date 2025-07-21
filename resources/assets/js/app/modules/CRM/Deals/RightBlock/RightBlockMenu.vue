@@ -1,16 +1,9 @@
 <template>
   <div class="flex flex-wrap gap-1 right-block-menu p-4 pr-16">
-    <button class="btn btn-sm block-menu-item" :class="{'btn-primary': section === 'main'}" @click="select('main')">
+    <button class="btn btn-sm block-menu-item" :class="{'btn-primary': section === 'history'}" @click="select('history')">
       История сделки
     </button>
-    <button
-      class="btn btn-sm block-menu-item"
-      :class="{
-        'btn-primary': section === 'tasks',
-        'mr-3': taskCount !== 0,
-      }"
-      @click="select('tasks')"
-    >
+    <button class="btn btn-sm block-menu-item" :class="{ 'btn-primary': section === 'tasks', 'mr-3': taskCount !== 0, }" @click="select('tasks')">
       Задачи
       <div v-if="taskCount !== 0" class="text-sm badge badge-circle counter badge-primary-2">
         {{ taskCount > 99 ? '99+' : taskCount }}
@@ -76,7 +69,7 @@ export default {
   },
   data() {
     return {
-      section: 'main',
+      section: 'history',
     }
   },
   methods: {

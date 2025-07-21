@@ -4,12 +4,14 @@ namespace App\Repository\Agent;
 
 use App\Http\Dto\Agent\CriteriaDto;
 use App\Models\Agent;
+use App\Models\Entity\Entity;
 use App\Models\User;
 use App\Repository\Agent\Dto\AgentDto;
 use App\Repository\BaseAbstract;
 use Illuminate\Contracts\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class AgentRepository
@@ -40,15 +42,27 @@ class AgentRepository extends BaseAbstract
      */
     public function allByCriteria(CriteriaDto $criteria): LengthAwarePaginator|Collection
     {
-        $builder = $this->query
-            ->select(['agents.*', 'entities.short_name', 'entities.inn'])
-            ->leftJoin('entities', 'entities.id', '=', 'agents.entity_id');
+        $builder = $this->query;
         $this->access($builder, $criteria);
         $this->filter($builder, $criteria);
         $this->sort($builder, $criteria);
         return $criteria->paginate
             ? $builder->paginate($criteria->paginate->limit, ['*'], 'page', $criteria->paginate->page)
             : $builder->get();
+    }
+
+    /**
+     * Все ЮЛ агентов
+     *
+     *
+     * @return Collection
+     */
+    public function allEntities(): Collection
+    {
+        return Entity::query()
+            ->select('entities.*')
+            ->join('agent_entities', 'agent_entities.entity_id', '=', 'entities.id')
+            ->get();
     }
 
     public function create(AgentDto $dto): Agent
@@ -61,6 +75,7 @@ class AgentRepository extends BaseAbstract
     {
         $agent->type = $dto->type;
         $agent->platform = $dto->platform;
+        $agent->category = $dto->category;
         $agent->position = $dto->position ?? $agent->position;
         $agent->name = $dto->name ?? $agent->name;
         $agent->last_name = $dto->last_name ?? $agent->last_name;
@@ -69,8 +84,6 @@ class AgentRepository extends BaseAbstract
         $agent->birth_date = $dto->birth_date ?? $agent->birth_date;
         $agent->contact_email = $dto->contact_email ?? $agent->contact_email;
         $agent->contact_phone = $dto->contact_phone ?? $agent->contact_phone;
-        $agent->contact_site = $dto->contact_site ?? $agent->contact_site;
-        $agent->entity_id = $dto->entity_id ?? $agent->entity_id;
         $agent->save();
         return $agent;
     }
@@ -103,10 +116,7 @@ class AgentRepository extends BaseAbstract
                 $eloquentSubBuilder->where('last_name', 'ilike', "%{$criteria->filter->search}%");
                 $eloquentSubBuilder->orWhere('first_name', 'ilike', "%{$criteria->filter->search}%");
                 $eloquentSubBuilder->orWhere('middle_name', 'ilike', "%{$criteria->filter->search}%");
-                $eloquentSubBuilder->orWhere('entities.short_name', 'ilike', "%{$criteria->filter->search}%");
-                $eloquentSubBuilder->orWhere('entities.full_name', 'ilike', "%{$criteria->filter->search}%");
-                $eloquentSubBuilder->orWhere('entities.inn', '=', $criteria->filter->search);
-                $eloquentSubBuilder->orWhere('entities.ogrn', '=', $criteria->filter->search);
+                $eloquentSubBuilder->orWhere('name', 'ilike', "%{$criteria->filter->search}%");
             });
         });
     }
@@ -121,8 +131,8 @@ class AgentRepository extends BaseAbstract
     {
         if ($criteria->sort->column === 'name') {
             $criteria->sort->direction === 'desc'
-                ? $builder->orderByDesc('entities.short_name')->orderByDesc('last_name')
-                : $builder->orderBy('entities.short_name')->orderBy('last_name');
+                ? $builder->orderByDesc('name')
+                : $builder->orderBy('name');
             return;
         }
         if ($criteria->sort->column === 'fio') {

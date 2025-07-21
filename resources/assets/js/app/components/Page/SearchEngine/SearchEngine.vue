@@ -39,7 +39,7 @@
           <div class="text-right">
             <button
               @click="createDeal(item)"
-              class="btn btn-sm ml-2"
+              class="btn btn-sm btn-primary ml-2"
               v-tooltip='`Создать сделку для "${item.title}"`'
             >
               создать сделку
@@ -73,17 +73,15 @@
           все задачи
         </router-link>
       </div>
-      <template v-for="item in brokers">
+      <template v-for="item in egrul">
         <div class="flex items-center">
-          <router-link :to="{name: 'broker-company', params: {id: item.id}}" @click.native="clear">
-            <search-engine-item
-              class="cursor-pointer"
-              :value="item"
-            />
+          <router-link v-if="!!item.id" :to="{name: 'broker-company', params: {id: item.id}}" @click.native="clear">
+            <search-engine-item class="cursor-pointer" :value="item"/>
           </router-link>
+          <search-engine-item v-else class="cursor-pointer" :value="item"/>
           <button
-              @click="createDealByBroker(item)"
-              class="btn btn-sm ml-2"
+              @click="createDealByEgrul"
+              class="btn btn-sm btn-primary ml-2"
               v-tooltip='`Создать сделку для "${item.title}"`'
           >
             создать сделку
@@ -104,7 +102,6 @@ import CrmSearchEngineService from "@/js/api/CRM/CrmSearchEngineService";
 import _ from "lodash";
 import SearchEngineItem from "@app/components/Page/SearchEngine/SearchEngineItem.vue";
 import CrmCompanyService from "@/js/api/CRM/CrmCompanyService";
-import {mapGetters} from "vuex";
 
 export default {
   name: 'SearchEngine',
@@ -123,16 +120,16 @@ export default {
       return this.list.length === 0;
     },
     deals() {
-      return this.list.filter(item => item.type === 'deal');
+      return !this.list ? [] : this.list.filter(item => item.type === 'deal');
     },
     companies() {
-      return this.list.filter(item => item.type === 'company');
+      return !this.list ? [] : this.list.filter(item => item.type === 'company');
     },
     tasks() {
-      return this.list.filter(item => item.type === 'task');
+      return !this.list ? [] : this.list.filter(item => item.type === 'task');
     },
-    brokers() {
-      return this.list.filter(item => item.type === 'broker');
+    egrul() {
+      return !this.list ? [] : this.list.filter(item => item.type === 'egrul');
     },
   },
   methods: {
@@ -162,15 +159,14 @@ export default {
       })
       this.clear()
     },
-    async createDealByBroker(item) {
-      this.$loader.show()
-      this.$server.get('/company/broker/' + item.id).then(response => {
-        const entity = response.data.data;
-        this.$router.push({
-          name: 'crm-deal-create',
-          params: {company: {entity}}
-        })
-      }).finally(() => this.$loader.hide());
+    async createDealByEgrul() {
+      if (this.$route.name === 'crm-deal-create' && this.$route.params.inn !== this.text) {
+        return
+      }
+      await this.$router.push({
+        name: 'crm-deal-create',
+        params: {inn: this.text}
+      })
       this.clear()
     },
   },

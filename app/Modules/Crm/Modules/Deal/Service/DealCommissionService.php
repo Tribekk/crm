@@ -103,14 +103,17 @@ class DealCommissionService
      */
     private function getIncomeManager(float $income): float
     {
-        if (!($this->deal->manager->is_seniority ?? false)) {
-            return $this->isIncreasedPercent()
-                ? $income * (self::MANAGER_INCREASED_PERCENT / 100)
-                : $income * (self::MANAGER_PERCENT / 100);
+        $isIncreasedPercent = $this->isIncreasedPercent();
+        $percent = $isIncreasedPercent ? self::MANAGER_INCREASED_PERCENT : self::MANAGER_PERCENT;
+        if (($this->deal->manager->is_seniority ?? false)) {
+            $percent = $isIncreasedPercent ? self::SENIORITY_MANAGER_INCREASED_PERCENT : self::SENIORITY_MANAGER_PERCENT;
+            return $income * ($percent / 100);
         }
-        return $this->isIncreasedPercent()
-            ? $income * (self::SENIORITY_MANAGER_INCREASED_PERCENT / 100)
-            : $income * (self::SENIORITY_MANAGER_PERCENT / 100);
+        Log::debug("[ЗП менеджера]:" . PHP_EOL
+            . "    - выслуга: нет" . PHP_EOL
+            . "    - повышение: " . ($isIncreasedPercent ? 'да' : 'нет')) . PHP_EOL
+        . " => {$income} * {$percent}% = " . ($income * ($percent / 100));
+        return $income * ($percent / 100);
     }
 
     /**

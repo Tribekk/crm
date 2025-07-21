@@ -52,7 +52,7 @@ class EgrulItsoftRuSource
                     'Connection' => 'keep-alive',
                 ],
             ];
-            $response = $this->client->get('https://egrul.itsoft.ru/3444091742.json', $options);
+            $response = $this->client->get(self::URL . "/{$search}.json", $options);
         } catch (GuzzleException $e) {
             Log::error('[EgrulItsoftRuSource]: ' . $e->getMessage(), [
                 'stack' => $e

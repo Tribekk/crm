@@ -15,7 +15,7 @@ class UploadRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'file' => ['required', 'file', 'max:20000'],
+            'file' => ['required', 'file', 'max:50000'],
             'documentId' => ['required', 'string', Rule::exists('documents', 'id')],
         ];
     }

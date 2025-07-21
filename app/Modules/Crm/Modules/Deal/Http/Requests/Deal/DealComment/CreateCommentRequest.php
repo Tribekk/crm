@@ -31,7 +31,7 @@ class CreateCommentRequest extends FormRequest
         return [
             'message' => ['required', 'string'],
             'attachments' => ['nullable', 'array'],
-            'attachments.*' => ['required', 'file', 'max:20000'],
+            'attachments.*' => ['required', 'file', 'max:50000'],
         ];
     }
 

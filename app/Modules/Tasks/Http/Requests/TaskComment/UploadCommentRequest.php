@@ -28,7 +28,7 @@ class UploadCommentRequest extends CreateCommentRequest
     {
         return [
             'attachments' => ['nullable', 'array'],
-            'attachments.*' => ['required', 'file', 'max:20000'],
+            'attachments.*' => ['required', 'file', 'max:50000'],
         ];
     }
 }

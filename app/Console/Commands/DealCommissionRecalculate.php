@@ -25,7 +25,7 @@ class DealCommissionRecalculate extends Command
             ->whereNotNull('income')
             ->where('created_at', '>=', '2025-01-01 00:00:00')
             ->whereHas('deal.state', function (Builder $query) {
-                $query->where('name', 'NEW_BID');
+                $query->where('name', 'PAID');
             })
             ->get();
         /** @var CrmDealCommission $commission */

@@ -5,7 +5,7 @@
       v-if="showAllButton"
       :disabled="disabled"
       @click="selectType('all')"
-      :class="['btn-nude', { 'btn-nude-active': type === 'all' }]"
+      :class="['btn', 'btn-nude', { 'btn-nude-active': type === 'all' }]"
     >
       Все
     </button>
@@ -14,7 +14,7 @@
       v-if="showAllButton"
       :disabled="disabled"
       @click="selectType('my')"
-      :class="['btn-nude', { 'btn-nude-active': type === 'my' }]"
+      :class="['btn', 'btn-nude', { 'btn-nude-active': type === 'my' }]"
     >
       Мои
     </button>
@@ -23,7 +23,7 @@
     <v-dropdown>
       <button
         :disabled="disabled"
-        :class="['btn-nude', { 'btn-nude-active': type === 'list' }]"
+        :class="['btn', 'btn-nude', { 'btn-nude-active': type === 'list' }]"
       >
         <span v-if="!selected.length">Выбрать</span>
         <span v-else>Выбрано: {{ selected.length }}</span>
@@ -157,7 +157,6 @@ export default {
 <style scoped>
 .btn-nude {
   padding: 0.25rem 0.75rem;
-  height: 36px;
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 600;

@@ -9,6 +9,7 @@
         :key="month.id"
         @click="changeMonth(month.id)"
         :class="[
+          'btn',
           'btn-nude',
           { 'btn-nude-active': month.id === filter.month }
         ]"
@@ -83,7 +84,6 @@ export default {
 <style lang="scss" scoped>
 .btn-nude {
   padding: 0.25rem 0.75rem;
-  height: 36px;
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 600;

@@ -41,8 +41,6 @@ extend('required', required);
 
 export default {
   name: "Notifications",
-  components: {
-  },
   data() {
     return {
       notifications: [],
@@ -64,7 +62,7 @@ export default {
       navigator.serviceWorker.getRegistration().then((registration) => {
         registration.showNotification('Проверка уведомлений', {
           icon: '/images/logo/logo.png',
-          body: `Всё работает, ${this.user.firstName} ${this.user.middleName} 🤗`,
+          body: `Всё работает, ${this.$store.getters["user/firstName"]} ${this.$store.getters["user/middleName"]} 🤗`,
           tag: 'notification-test',
         }).then(() => {
           console.log('Проверка уведомлений: открыли уведомление')

@@ -19,6 +19,7 @@ class FilterDTO
     protected array $curators = [];
     protected array $profileTypes = [];
     protected array $issuedTypes = [];
+    protected array $platformTypes = [];
 
     public function __construct(?array $filter = null)
     {
@@ -82,6 +83,11 @@ class FilterDTO
         return $this->issuedTypes;
     }
 
+    public function getPlatformTypes(): array
+    {
+        return $this->platformTypes;
+    }
+
     public function getImplodeManagers(): string
     {
         return implode(',', array_map(fn($item) => "'$item'", $this->managers));
@@ -110,5 +116,10 @@ class FilterDTO
     public function getImplodeIssuedTypes(): string
     {
         return implode(',', array_map(fn($item) => "'$item'", $this->issuedTypes));
+    }
+
+    public function getImplodePlatformTypes(): string
+    {
+        return implode(',', array_map(fn($item) => "'$item'", $this->platformTypes));
     }
 }

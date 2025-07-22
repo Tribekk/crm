@@ -24,6 +24,7 @@ class AnalyticsFilterDTO extends FilterDTO
         $this->curators = $filter['curators'] ?? [];
         $this->profileTypes = $filter['profileTypes'] ?? [];
         $this->issuedTypes = $filter['issuedTypes'] ?? [];
+        $this->platformTypes = $filter['platformTypes'] ?? [];
         parent::__construct($filter);
     }
 }

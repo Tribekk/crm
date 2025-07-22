@@ -23,6 +23,7 @@ const Sales = () => import('@analytics/modules/Sales')
 const CreatedBids = () => import('@analytics/modules/Sales/CreatedBids')
 const IssuedBg = () => import('@analytics/modules/Sales/IssuedBg')
 const AdvertisingTraffic = () => import('@analytics/modules/Sales/AdvertisingTraffic')
+const ConversionOfSource = () => import('@analytics/modules/Sales/ConversionOfSource')
 const Error403 = () => import("@/js/api/Pages/Errors/Error403.vue");
 
 const router = new Router({
@@ -232,6 +233,15 @@ const router = new Router({
           component: AdvertisingTraffic,
           meta: {
             title: "Рекламный трафик",
+            permissions: ["analytic.read", "analytic.sales.read"]
+          },
+        },
+        {
+          name: "conversion-of-source",
+          path: "/analytics/sales/conversion-of-source",
+          component: ConversionOfSource,
+          meta: {
+            title: "Конверсия площадок",
             permissions: ["analytic.read", "analytic.sales.read"]
           },
         },

@@ -38,6 +38,7 @@ class Filter implements Arrayable
     public ?array $tasksResponsible = null;
     public ?array $tasksCurator = null;
     public ?array $tasksStatuses = null;
+    public ?array $agentsPlatformTypes = null;
 
     /**
      * @return bool
@@ -79,5 +80,13 @@ class Filter implements Arrayable
             || !empty($this->tasksResponsible)
             || !empty($this->tasksCurator)
             || !empty($this->tasksStatuses);
+    }
+
+    /**
+     * @return bool
+     */
+    public function hasAgentsCriteria(): bool
+    {
+        return !empty($this->agentsPlatformTypes);
     }
 }

@@ -9,6 +9,7 @@ use App\Modules\Analytics\Http\Resources\ConsolidatedBanksAnalyticsResource;
 use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
 use App\Modules\Analytics\Repository\Analytics\Deals\AgentsIncomeRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\ConsolidatedBanksRepository;
+use App\Modules\Analytics\Repository\Analytics\Deals\ConversionOfSourceRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\CreatedDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\EntrySourceTypeDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\InternshipEffectivenessRepository;
@@ -30,6 +31,7 @@ use App\Modules\Analytics\Service\Report\AgentsIncomeReportService;
 use App\Modules\Analytics\Service\Report\BoSummaryReportService;
 use App\Modules\Analytics\Service\Report\CompaniesAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
+use App\Modules\Analytics\Service\Report\ConversionOfSourceReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ErrorReportService;
 use App\Modules\Analytics\Service\Report\InternshipEffectivenessReportService;
@@ -156,6 +158,43 @@ class AnalyticsController extends Controller
         $reportService->download(
             collect($repository->analytics($request->filter()))->toArray(),
             'Рекламный трафик'
+        );
+    }
+
+    /**
+     * Отчет: Конверсия площадок
+     *
+     * @param AnalyticsRequest             $request
+     * @param ConversionOfSourceRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getConversionOfSource(AnalyticsRequest $request, ConversionOfSourceRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->filter()));
+    }
+
+    /**
+     * Excel: Конверсия площадок
+     *
+     * @param AnalyticsRequest                $request
+     * @param ConversionOfSourceRepository    $repository
+     * @param ConversionOfSourceReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws InvalidArgumentException
+     * @throws WriterNotOpenedException
+     */
+    public function getConversionOfSourceReport(
+        AnalyticsRequest                $request,
+        ConversionOfSourceRepository    $repository,
+        ConversionOfSourceReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            collect($repository->analytics($request->filter()))->toArray(),
+            'Конверсия площадок'
         );
     }
 

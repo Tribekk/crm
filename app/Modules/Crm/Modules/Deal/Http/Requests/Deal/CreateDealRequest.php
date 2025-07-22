@@ -163,7 +163,6 @@ class CreateDealRequest extends FormRequest
         unset($data['contacts']);
         unset($data['customer']);
         unset($data['beneficiary']);
-
         $dto = (new Hydrator())->create(SaveDealDto::class, $data);
         $dto->commission = $this->toCommissionDto();
         $dto->company = $this->toCompanyDto();

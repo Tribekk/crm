@@ -32,6 +32,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/issued-bg/report', [AnalyticsController::class, 'getIssuedBgReport'])->name('issued-bg.report');
         Route::get('/advertising-traffic', [AnalyticsController::class, 'getAdvertisingTraffic'])->name('advertising-traffic');
         Route::get('/advertising-traffic/report', [AnalyticsController::class, 'getAdvertisingTrafficReport'])->name('advertising-traffic.report');
+        Route::get('/conversion-of-source', [AnalyticsController::class, 'getConversionOfSource'])->name('conversion-of-source');
+        Route::get('/conversion-of-source/report', [AnalyticsController::class, 'getConversionOfSourceReport'])->name('conversion-of-source.report');
     });
     Route::prefix('analytics')->middleware(['permissions:analytic.financial.read'])->name('analytics.')->group(function () {
         Route::get('/pl', [AnalyticsController::class, 'getPL'])->name('pl');

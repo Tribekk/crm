@@ -28,6 +28,10 @@ export default {
           name: "advertising-traffic",
           title: "Рекламный трафик",
         },
+        {
+          name: "conversion-of-source",
+          title: "Конверсия площадок",
+        },
       ],
     };
   },

@@ -34,6 +34,7 @@ class AnalyticsRequest extends FormRequest
             'filter.curators' => ['nullable', 'array'],
             'filter.profileTypes' => ['nullable', 'array'],
             'filter.issuedTypes' => ['nullable', 'array'],
+            'filter.platformTypes' => ['nullable', 'array'],
             'filter.search' => ['nullable', 'string'],
             'sort' => ['nullable', 'array'],
             'sort.column' => ['nullable', 'string'],

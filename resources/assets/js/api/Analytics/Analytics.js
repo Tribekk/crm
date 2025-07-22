@@ -64,6 +64,26 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Аналитика "Конверсия площадок"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getConversionOfSource(filter) {
+    return await Server.getSerializer('v1/analytics/conversion-of-source', { filter }).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Конверсия площадок"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getConversionOfSourceReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/conversion-of-source/report', { filter })
+  }
+
+  /**
    * Аналитика "P&L"
    * @returns {Promise<*>}
    * @param filter

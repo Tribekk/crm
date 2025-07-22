@@ -27,6 +27,7 @@
                 <div class="col-span-1">
                   <deals-filter-section title="Компания" :filter="companyFilter" @change="filterOnChange"/>
                   <deals-filter-section title="Задачи" :filter="tasksFilter" class="mt-2" @change="filterOnChange"/>
+                  <deals-filter-section title="Агенты" :filter="agentsFilter" class="mt-2" @change="filterOnChange"/>
                 </div>
               </div>
             </div>
@@ -77,7 +78,7 @@ import YoSelect from "@/js/api/components/YoSelect.vue";
 import CrmService from "@/js/api/CRM/CrmService";
 import CurrencyRange from "@app/components/_ui/CurrencyRange.vue";
 import DealsFilterSection from "@app/modules/CRM/Deals/DealList/DealsFilterSection.vue";
-import {TaskStatus} from "@/js/api/Enums/EnumList";
+import {PlatformType, TaskStatus} from "@/js/api/Enums/EnumList";
 import ApiDepartmentService from "@/js/api/Directories/DepartmentService";
 import _ from "lodash";
 import {mapActions, mapGetters} from "vuex";
@@ -125,6 +126,9 @@ export default {
     },
     tasksFilter() {
       return Object.values(this.filter).filter(item => item.section === 'tasks')
+    },
+    agentsFilter() {
+      return Object.values(this.filter).filter(item => item.section === 'agents')
     },
     prepareFilter() {
       const filter = {};
@@ -285,6 +289,15 @@ export default {
         }),
         section: 'tasks',
         label: 'Статусы'
+      },
+      agentsPlatformTypes: {
+        value: [],
+        type: 'MultiSelect',
+        options: Object.values(PlatformType).map(item => {
+          return {label: item.title, value: item.id};
+        }),
+        section: 'agents',
+        label: 'Источник агента'
       },
     }
     return {

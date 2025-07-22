@@ -22,7 +22,7 @@ abstract class TaskNotification extends Notification implements ShouldQueue
 
     public function via(User $notifiable): array
     {
-        return ($notifiable->notifications[$this->notification()] ?? null)
+        return in_array($this->notification(), $notifiable->notifications)
             ? ['database', 'mail']
             : ['database'];
     }

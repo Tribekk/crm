@@ -78,7 +78,6 @@
         </div>
         <div class="grid grid-cols-12 mt-3">
           <div class="col-span-12 text-right">
-            <button class="btn btn-secondary mr-2" @click="notificationTest">Проверить работу уведомлений</button>
             <button class="btn btn-primary mr-2" @click="saveField">Сохранить</button>
             <button class="btn _light" @click="$emit('cancel')">Отмена</button>
           </div>
@@ -156,7 +155,6 @@ export default {
         return;
       }
       const result = await AuthUserService.update({...this.user})
-
       if (result.status === 400) {
         this.$refs.changefioForm.setErrors(result.data.errors);
         return;
@@ -167,22 +165,7 @@ export default {
     timezoneOnChange(timezone) {
       this.user.timezone = timezone.timezone;
     },
-    notificationTest() {
-      console.log('Notification Test')
-      navigator.serviceWorker.getRegistration().then((registration) => {
-        registration.showNotification('Проверка уведомлений', {
-          icon: '/images/logo/logo.png',
-          body: `Всё работает, ${this.user.firstName} ${this.user.middleName} 🤗`,
-          tag: 'notification-test',
-        }).then(() => {
-          console.log('Проверка уведомлений: открыли уведомление')
-        });
-      });
-    },
   },
 }
 </script>
 
-<style scoped>
-
-</style>

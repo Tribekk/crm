@@ -25,5 +25,6 @@ export default {
     state.departmentName = user.departmentName;
     state.position = user.position;
     state.widgets = user.widgets;
+    state.notificationsSettingList = user.notificationsSettingList;
   },
 }

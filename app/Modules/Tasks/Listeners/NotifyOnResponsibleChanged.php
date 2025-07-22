@@ -4,9 +4,9 @@ namespace App\Modules\Tasks\Listeners;
 
 use App\Models\User;
 use App\Modules\Tasks\Events\TaskChanged;
-use App\Modules\Tasks\Notifications\TaskResponsibleChangedNotification;
+use App\Modules\Tasks\Notifications\Task\TaskResponsibleChangedNotification;
 
-class NotifyOnResponsible
+class NotifyOnResponsibleChanged
 {
     public function handle(TaskChanged $event): void
     {

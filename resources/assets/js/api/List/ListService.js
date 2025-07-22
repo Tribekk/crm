@@ -85,4 +85,14 @@ export default class ApiListService {
       return Promise.resolve(response.data.data);
     })
   }
+
+  /**
+   * Уведомления
+   * @returns {Promise<*>}
+   */
+  static async notification() {
+    return await Server.get('/list/notification').then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

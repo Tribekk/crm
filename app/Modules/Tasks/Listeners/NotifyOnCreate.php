@@ -3,7 +3,7 @@
 namespace App\Modules\Tasks\Listeners;
 
 use App\Modules\Tasks\Events\TaskCreated;
-use App\Modules\Tasks\Notifications\NewTaskNotification;
+use App\Modules\Tasks\Notifications\Task\NewTaskNotification;
 
 class NotifyOnCreate
 {

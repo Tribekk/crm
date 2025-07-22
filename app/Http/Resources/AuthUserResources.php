@@ -51,7 +51,8 @@ class AuthUserResources extends JsonResource
                 ->map(fn(User\UserWidget $widget) => [
                     'name' => $widget->widget,
                     'size' => $widget->size,
-                ])
+                ]),
+            'notificationsSettingList' => $this->notifications ?? []
         ];
         $data['role'] = $this->getRoleNames();
         $data['permissions'] = $this->getAllPermissions()->pluck('name');

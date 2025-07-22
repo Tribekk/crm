@@ -4,8 +4,7 @@ namespace App\Console\Commands\Test;
 
 use App\Models\User;
 use App\Modules\Tasks\Models\Task;
-use App\Modules\Tasks\Notifications\NewTaskNotification;
-use Carbon\Carbon;
+use App\Modules\Tasks\Notifications\Task\NewTaskNotification;
 use Illuminate\Console\Command;
 
 class SendMailTest extends Command

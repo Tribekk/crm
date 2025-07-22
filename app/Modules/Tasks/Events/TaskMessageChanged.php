@@ -5,7 +5,7 @@ namespace App\Modules\Tasks\Events;
 use App\Events\Contracts\ModelEventInterface;
 use App\Modules\Tasks\Dto\Request\Patch\ChangeMessage\ChangeMessageDto;
 use App\Modules\Tasks\Listeners\LogTaskUpdated;
-use App\Modules\Tasks\Listeners\NotifyOnResponsible;
+use App\Modules\Tasks\Listeners\NotifyOnResponsibleChanged;
 use App\Modules\Tasks\Models\Task;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Foundation\Events\Dispatchable;
@@ -13,7 +13,7 @@ use Illuminate\Queue\SerializesModels;
 
 /**
  * @see LogTaskUpdated
- * @see NotifyOnResponsible
+ * @see NotifyOnResponsibleChanged
  */
 class TaskMessageChanged implements ModelEventInterface
 {

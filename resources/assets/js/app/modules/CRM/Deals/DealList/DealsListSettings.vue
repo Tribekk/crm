@@ -149,10 +149,10 @@ export default {
           map: deal => deal.hasBeenInAnalytics ? 'Да' : 'Нет'
         },
         refusalReason: {label: 'Причина отказа', value: 'refusalReason', map: deal => deal.refusalReason},
-        entityFullName: {
+        entityShortName: {
           label: 'Наименование организации',
           value: 'entityFullName',
-          map: deal => deal.company?.entity?.fullName ?? null
+          map: deal => deal.company?.entity?.shortName ?? null
         },
         entityInn: {label: 'ИНН организации', value: 'entityInn', map: deal => deal.company?.entity?.inn ?? null},
         entityOgrn: {label: 'ОГРН организации', value: 'entityOgrn', map: deal => deal.company?.entity?.ogrn ?? null},

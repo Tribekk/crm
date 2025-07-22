@@ -164,7 +164,7 @@ readonly class DealService
 
         $deal->title = $dto->title;
         $deal->preliminary_budget = $dto->preliminaryBudget;
-        $deal->planned_date = $dto->plannedDate;
+        $deal->planned_date = empty($dto->plannedDate) ? null : $dto->plannedDate;
         $deal->paid_for = empty($dto->paidFor) ? null : $dto->paidFor;
         $deal->exec_sum = $dto->execSum;
         $deal->credit_sum = $dto->creditSum;

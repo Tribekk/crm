@@ -32,7 +32,7 @@ class TaskResponsibleChangedNotification extends TaskNotification implements Sho
     public function toMail(mixed $notifiable): MailMessage
     {
         return (new MailMessage())
-            ->subject('Новая задача')
+            ->subject('Вас назначили исполнителем')
             ->view('emails.notification', [
                 'subject' => 'Вас назначили исполнителем',
                 'actionUrl' => config('app.url') . "/app/tasks/{$this->task->id}",

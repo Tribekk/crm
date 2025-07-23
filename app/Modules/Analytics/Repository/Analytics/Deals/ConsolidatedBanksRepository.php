@@ -22,7 +22,7 @@ class ConsolidatedBanksRepository extends AbstractDealAnalyticsRepository
           AND crm_states.name = 'PAID'
           AND crm_deals.paid_for >= :from
           AND crm_deals.paid_for <= :to
-        GROUP BY issued_channel, profile_type";
+        GROUP BY issued_channel, profile_type ";
 
     protected array $totalFields = [
         'rate',

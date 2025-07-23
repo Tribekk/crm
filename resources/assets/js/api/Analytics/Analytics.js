@@ -216,6 +216,28 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Отчет "Доход по отделам: план/факт"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static async getDepartmentIncome(filter, sort) {
+    return await Server.getSerializer('v1/analytics/department-income', { filter, sort }).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Доход по отделам: план/факт"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static getDepartmentIncomeReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/department-income/report', { filter, sort })
+  }
+
+  /**
    * Аналитика "Мониторинг времени выполнения задач"
    * @returns {Promise<*>}
    * @param filter

@@ -48,6 +48,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/internship-effectiveness/report', [AnalyticsController::class, 'getInternshipEffectivenessReport'])->name('internship-effectiveness.report');
         Route::get('/salary', [AnalyticsController::class, 'getSalary'])->name('salary')->middleware(['permissions:analytic.financial.read.salary']);
         Route::get('/salary/report', [AnalyticsController::class, 'getSalaryReport'])->name('salary.report')->middleware(['permissions:analytic.financial.read.salary']);
+        Route::get('/department-income', [AnalyticsController::class, 'getDepartmentIncome'])->name('department-income');
+        Route::get('/department-income/report', [AnalyticsController::class, 'getDepartmentIncomeReport'])->name('department-income.report');
     });
     Route::prefix('widget')->name('desktop.')->group(function () {
         Route::get('/boards-statistics', [WidgetController::class, 'getBoardsStatistics'])->name('boards-statistics');

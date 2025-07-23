@@ -202,8 +202,12 @@
           <!--            label="загрузить"-->
           <!--            @input="(file) => upload(document.document_id, file)"-->
           <!--          />-->
-          <button v-if="isEditable" v-tooltip="'Генерировать все'" class="btn btn-sm mr-1"
-                  @click="generateByDocument(document)">
+          <button
+            v-if="isEditable"
+            v-tooltip="'Генерировать все'"
+            class="btn btn-sm mr-1"
+            @click="generateByDocument(document)"
+          >
             <i class="pi pi-refresh"/>
           </button>
         </div>

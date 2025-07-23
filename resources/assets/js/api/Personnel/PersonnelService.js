@@ -43,4 +43,9 @@ export default class ApiPersonnelService {
       return Promise.resolve(response.data.data);
     })
   }
+  static async updateDepartmentIncomePlan(id, data) {
+    return await Server.patch(`personnel/department-income/${id}`, data).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
 }

@@ -164,6 +164,20 @@ class UserRepository extends BaseAbstract
             ->get();
     }
 
+    public function getAllManagerLeadersWithDepartments(): Collection
+    {
+        return $this->query
+            ->select([
+                'users.id', 'email', 'fio', 'departments.id as department_id', 'departments.title as department_name'
+            ])
+            ->where('positions.is_manager', true)
+            ->join('departments', 'departments.leader_user_id', '=', 'users.id')
+            ->join('positions', 'positions.id', '=', 'users.position_id')
+            ->orderBy('departments.created_at')
+            ->orderBy('users.created_at')
+            ->get();
+    }
+
     public function getAllCuratorWithPeople(): Collection
     {
         return $this->query

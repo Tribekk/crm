@@ -19,6 +19,7 @@ const ConsolidatedBanks = () => import('@analytics/modules/Financial/Consolidate
 const AgentsIncome = () => import('@analytics/modules/Financial/AgentsIncome')
 const InternshipEffectiveness = () => import('@analytics/modules/Financial/InternshipEffectiveness')
 const Salary = () => import('@analytics/modules/Financial/Salary')
+const DepartmentIncome = () => import('@analytics/modules/Financial/DepartmentIncome')
 const Sales = () => import('@analytics/modules/Sales')
 const CreatedBids = () => import('@analytics/modules/Sales/CreatedBids')
 const IssuedBg = () => import('@analytics/modules/Sales/IssuedBg')
@@ -190,6 +191,15 @@ const router = new Router({
           component: Salary,
           meta: {
             title: "Зарплата МОП",
+            permissions: ["analytic.read", "analytic.financial.read"]
+          },
+        },
+        {
+          name: "department-income",
+          path: "/analytics/financial/department-income",
+          component: DepartmentIncome,
+          meta: {
+            title: "Доход по отделам: план/факт",
             permissions: ["analytic.read", "analytic.financial.read"]
           },
         },

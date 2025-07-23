@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Personnel\Http\Controllers\DepartmentIncomeController;
 use App\Modules\Personnel\Http\Controllers\ProductionCalendarController;
 use App\Modules\Personnel\Http\Controllers\SalaryController;
 use App\Modules\Personnel\Http\Controllers\VacationController;
@@ -23,6 +24,9 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         });
         Route::prefix('salary')->name('salary.')->group(function () {
             Route::patch('/{salary}', [SalaryController::class, 'update'])->name('update')->middleware(['permissions:personnel.salary.write']);
+        });
+        Route::prefix('department-income')->name('department-income.')->group(function () {
+            Route::patch('/{departmentIncome}', [DepartmentIncomeController::class, 'update'])->name('update');
         });
     });
 });

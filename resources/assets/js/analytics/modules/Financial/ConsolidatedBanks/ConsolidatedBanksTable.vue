@@ -29,7 +29,7 @@
               <i v-if="isShow(organization)" class="pi pi-minus-circle cursor-pointer no-print"
                  @click="hideOrganization(organization)"/>
               <i v-else class="pi pi-plus-circle cursor-pointer no-print" @click="showOrganization(organization)"/>
-              {{ organization.title }}
+              {{ organization.title ?? '-' }}
             </div>
           </td>
           <td>{{ organization.commission | priceFilter }}</td>
@@ -39,7 +39,7 @@
           v-show="isShow(organization)"
           class="interactive"
         >
-          <td>{{ DealIssuedChannel.from(channel.issued_channel) }}</td>
+          <td>{{ channel.title ?? '-' }}</td>
           <td>{{ channel.commission | priceFilter }}</td>
         </tr>
       </template>

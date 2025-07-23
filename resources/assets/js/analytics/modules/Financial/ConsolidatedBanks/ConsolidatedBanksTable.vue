@@ -18,12 +18,12 @@
       </tr>
       </thead>
       <tbody>
-      <tr class="bg-green-row cursor-pointer">
+      <tr class="total-0 cursor-pointer">
         <td>ВСЕГО ПО КОМПАНИИ:</td>
         <td>{{ data.commission | priceFilter }}</td>
       </tr>
       <template v-for="(organization, i) in data.items">
-        <tr :key="i" :class="['cursor-pointer', i % 2 === 0 ? 'bg-orange-row' : 'bg-blue-row']">
+        <tr :key="i" class="total-1 cursor-pointer">
           <td>
             <div class="flex items-center gap-2">
               <i v-if="isShow(organization)" class="pi pi-minus-circle cursor-pointer no-print"
@@ -35,12 +35,8 @@
           <td>{{ organization.commission | priceFilter }}</td>
         </tr>
         <tr
-          v-for="(channel, j) in organization.items"
+          v-for="(channel) in organization.items"
           v-show="isShow(organization)"
-          :class="{
-            'bg-orange-row-1': j % 2 === 0,
-            'bg-blue-row-1': j % 2 !== 0
-          }"
           class="interactive"
         >
           <td>{{ DealIssuedChannel.from(channel.issued_channel) }}</td>

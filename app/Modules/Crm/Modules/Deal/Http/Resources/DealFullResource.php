@@ -33,7 +33,7 @@ class DealFullResource extends JsonResource
             'paidFor' => $this->deal->paid_for ? $this->deal->paid_for->format('Y-m-d') : null,
             'title' => $this->deal->title,
             'execSum' => round($this->deal->exec_sum, 2),
-            'plannedDate' => $this->deal->planned_date,
+            'plannedDate' => $this->deal->planned_date ? $this->deal->planned_date->format('Y-m-d') : null,
             'preliminaryBudget' => round($this->deal->preliminary_budget, 2),
             'creditSum' => round($this->deal->credit_sum, 2),
             'clientType' => $this->deal->client_type,

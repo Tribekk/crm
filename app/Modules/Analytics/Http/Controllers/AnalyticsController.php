@@ -5,7 +5,6 @@ namespace App\Modules\Analytics\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
-use App\Modules\Analytics\Http\Resources\ConsolidatedBanksAnalyticsResource;
 use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
 use App\Modules\Analytics\Repository\Analytics\Deals\AgentsIncomeRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\ConsolidatedBanksRepository;
@@ -286,7 +285,7 @@ class AnalyticsController extends Controller
         return ApiResponse::success([
             'rate' => $analytics['rate'],
             'commission' => $analytics['commission'],
-            'items' => ConsolidatedBanksAnalyticsResource::collection($analytics['items'])
+            'items' => $analytics['items'],
         ]);
     }
 

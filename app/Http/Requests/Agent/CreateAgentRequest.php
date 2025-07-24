@@ -54,7 +54,7 @@ class CreateAgentRequest extends FormRequest
             'contact_phone' => ['nullable', 'string'],
             'type' => ['required', 'string', Rule::in(PartnerTypeEnum::plain())],
             'platform' => ['nullable', 'string', Rule::in(PlatformEnum::plain())],
-            'category' => ['nullable', 'string', Rule::in(AgentCategoryEnum::plain())],
+            'category' => ['nullable', 'string'],
             'entities' => ['nullable', 'array'],
             'entities.*.id' => ['nullable', 'string'],
             'entities.*.shortName' => ['nullable', 'string'],

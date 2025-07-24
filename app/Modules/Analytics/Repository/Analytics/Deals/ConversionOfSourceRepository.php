@@ -98,8 +98,8 @@ class ConversionOfSourceRepository extends GroupByDepartmentsRepository
                     ELSE ROUND((paid_deals.preliminary_budget::numeric / deals.preliminary_budget::numeric) * 100, 2)
                END conversion_preliminary_budget
             FROM users
-            LEFT JOIN departments ON departments.id = users.department_id
-            LEFT JOIN deals ON users.id = deals.manager_id
+            JOIN departments ON departments.id = users.department_id
+            JOIN deals ON users.id = deals.manager_id
             LEFT JOIN paid_deals ON users.id = paid_deals.manager_id";
 
         $result = DB::select($query, [

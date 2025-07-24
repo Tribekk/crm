@@ -185,7 +185,6 @@ class AnalyticsController extends Controller
      *
      * @return void
      * @throws IOException
-     * @throws InvalidArgumentException
      * @throws WriterNotOpenedException
      */
     public function getConversionOfSourceReport(

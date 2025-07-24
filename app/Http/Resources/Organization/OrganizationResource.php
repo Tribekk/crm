@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Organization;
 
 use App\Http\Resources\Entity\Director\DirectorResource;
+use App\Models\Address;
 use App\Models\Entity\EntityDirector;
 use App\Models\Organization;
 use Illuminate\Http\Request;
@@ -36,6 +37,7 @@ class OrganizationResource extends JsonResource
             'fullName' => $this->organization->entity->full_name ?? null,
             'shortName' => $this->organization->entity->short_name ?? null,
             'address' => $this->organization->entity->address ?? null,
+            'addressData' => $this->organization->entity->addressData,
             'contactEmail' => $this->organization->entity->contact_email ?? null,
             'contactPhone' => $this->organization->entity->contact_phone ?? null,
             'bankName' => $this->organization->entity->bank_name ?? null,

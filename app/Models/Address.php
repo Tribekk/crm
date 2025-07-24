@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string  $id              ИД
  * @property ?string $region          Регион
  * @property ?string $postcode        Индекс
+ * @property ?string $district        Округ
+ * @property ?string $city            Город
  * @property ?string $street          Улица
  * @property ?string $building        Номер дома
  * @property ?string $frame           Корпус

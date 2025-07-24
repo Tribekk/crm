@@ -41,6 +41,7 @@
                 :key="deal.id"
                 :class="['cursor-pointer hover:bg-hover']"
                 @click="openDeal(deal)"
+                @contextmenu.prevent.stop="e => showMenu(e, deal)"
               >
                 <td v-for="column in columns" :key="column.label">
                   <span v-if="!!column.map" v-html="column.map(deal)" :class="column.class ?? ''" />
@@ -78,6 +79,7 @@ import _ from "lodash";
 import {integerStorage, remember} from "@/js/api/utils/storage";
 import LineLoader from "@app/components/_ui/Loaders/LineLoader/line-loader.vue";
 import {priceFilter} from "@/js/api/filters/filters";
+import ContextMenu from "@app/components/_ui/ContextMenu";
 
 export default {
   name: "DealsTableView",
@@ -168,8 +170,22 @@ export default {
     priceFilter(v) {
       return priceFilter(v)
     },
-    openDeal(lead) {
-      this.$router.push({name: 'crm-deal', params: {id: lead.id}})
+    openDeal(deal, isNewTab = false) {
+      if (!isNewTab) {
+        this.$router.push({name: 'crm-deal', params: {id: deal.id}});
+        return;
+      }
+      const route = this.$router.resolve({name: 'crm-deal', params: {id: deal.id}});
+      window.open(route.href, '_blank');
+    },
+    showMenu(event, deal) {
+      ContextMenu.show(
+        event,
+        [
+          {label: 'Открыть', handle: () => this.openDeal(deal)},
+          {label: 'Открыть в новой вкладке', handle: () => this.openDeal(deal, true)},
+        ]
+      )
     },
     pageChange(value) {
       this.debounce();

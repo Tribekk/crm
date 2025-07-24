@@ -209,6 +209,9 @@ readonly class DealService
     private function customerUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         $deal->customer_type = $dto->customerType ?? DealCustomerType::CLIENT->value;
+        if (!($dto->customer->id ?? null)) {
+            $deal->customer_type = DealCustomerType::CLIENT->value;
+        }
         if ($deal->customer_type === DealCustomerType::CLIENT->value) {
             $deal->customer_id = $deal->company->entity_id ?? null;
             return $deal;

@@ -15,6 +15,7 @@ use App\Http\Rules\OgrnRule;
 use App\Models\User;
 use App\Modules\Crm\Enums\DealAgentPaymentStatus;
 use App\Modules\Crm\Enums\DealClientType;
+use App\Modules\Crm\Enums\DealCustomerType;
 use App\Modules\Crm\Enums\DealIssuedChannel;
 use App\Modules\Crm\Enums\DealProductPurpose;
 use App\Modules\Crm\Enums\DealProductType;

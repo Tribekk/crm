@@ -392,7 +392,10 @@ export default {
     },
     selectAgentEntity() {
       const entity = this.agentEntities.find(a => a.id === this.entityId);
-      this.deal.customer = {...entity};
+      this.fillDeal({
+        ...this.deal,
+        customer: {...entity}
+      })
     },
     selectDocumentPackage() {
 

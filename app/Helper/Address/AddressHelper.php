@@ -22,7 +22,8 @@ class AddressHelper
         $dto->region = RegionParse::parse($address);
         $dto->district = DistrictParse::parse($address);
         $dto->city = CityParse::parse($address);
-        $dto->street = StreetParse::parse($address);
+        $dto->street = (new StreetParse())->parse($address);
+        dd($dto->street);
         $dto->building = BuildingParse::parse($address);
         $dto->frame = FrameParse::parse($address);
         $dto->room = RoomParse::parse($address);

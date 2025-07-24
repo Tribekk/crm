@@ -121,7 +121,9 @@ class CreateOrganizationRequest extends FormRequest
         $dto = new AddressDto();
         $dto->id = $this->addressData['id'] ?? null;
         $dto->region = $this->addressData['region'] ?? null;
+        $dto->district = $this->addressData['district'] ?? null;
         $dto->postcode = $this->addressData['postcode'] ?? null;
+        $dto->city = $this->addressData['city'] ?? null;
         $dto->street = $this->addressData['street'] ?? null;
         $dto->building = $this->addressData['building'] ?? null;
         $dto->frame = $this->addressData['frame'] ?? null;

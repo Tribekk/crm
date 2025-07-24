@@ -316,6 +316,8 @@ class CreateDealRequest extends FormRequest
         $dto->inn = $this->customer['inn'] ?? null;
         $dto->kpp = $this->customer['kpp'] ?? null;
         $dto->ogrn = $this->customer['ogrn'] ?? null;
+        $dto->address = $this->customer['address'] ?? null;
+        $dto->addressData = $this->toCustomerAddressDto();
         $dto->contactEmail = $this->customer['contactEmail'] ?? null;
         $dto->contactPhone = $this->customer['contactPhone'] ?? null;
         $dto->bankBik = $this->customer['bankBik'] ?? null;
@@ -326,6 +328,25 @@ class CreateDealRequest extends FormRequest
             ? (new Hydrator())->create(EntityDirectorDto::class, $this->customer['director'])
             : null;
         return $dto;
+    }
+
+    public function toCustomerAddressDto(): AddressDto
+    {
+        $dto = new AddressDto();
+        $dto->id = $this->customer['addressData']['id'] ?? null;
+        $dto->region = $this->customer['addressData']['region'] ?? null;
+        $dto->district = $this->customer['addressData']['district'] ?? null;
+        $dto->postcode = $this->customer['addressData']['postcode'] ?? null;
+        $dto->city = $this->customer['addressData']['city'] ?? null;
+        $dto->street = $this->customer['addressData']['street'] ?? null;
+        $dto->building = $this->customer['addressData']['building'] ?? null;
+        $dto->frame = $this->customer['addressData']['frame'] ?? null;
+        $dto->room = $this->customer['addressData']['room'] ?? null;
+
+        if (!$dto->isEmpty()) {
+            return $dto;
+        }
+        return AddressHelper::parse($this->customer['address']);
     }
 
     private function toBeneficiary(): ?EntityDto

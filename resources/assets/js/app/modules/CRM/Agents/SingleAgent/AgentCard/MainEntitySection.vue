@@ -35,7 +35,7 @@
         />
       </div>
 
-      <div class="col-span-1 text-gray-400 flex items-center">Адрес</div>
+      <div class="col-span-1 text-gray-400 flex items-center">Адрес *</div>
       <div class="col-span-2">
         <input
           v-model="value.address"
@@ -45,7 +45,19 @@
           :disabled="readonly"
         />
       </div>
+      <div class="col-span-3 text-right mb-2">
+        <button v-if="!showAddress" class="btn btn-sm btn-link p-0" @click.prevent="showAddress = true">разложить</button>
+        <button v-else class="btn btn-sm btn-link p-0" @click.prevent="showAddress = false">свернуть</button>
+      </div>
 
+    </div>
+    <address-data
+      v-if="showAddress"
+      v-model="value.addressData"
+      @change="addressDataOnChange"
+      view="grid"
+    />
+    <div class="px-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400 flex items-center">БИК банка</div>
       <div class="col-span-2">
         <input
@@ -101,15 +113,21 @@
 
 import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
 import {isIp} from "@app/util/helper";
+import AddressData from "@app/components/Address/AddressData.vue";
 
 export default {
   name: "MainEntitySection",
-  components: {CompanySearch},
+  components: {AddressData, CompanySearch},
   props: {
     value: {
       type: Object,
       required: true
     },
+  },
+  data() {
+    return {
+      showAddress: false,
+    };
   },
   computed: {
     isIP() {
@@ -122,6 +140,12 @@ export default {
   methods: {
     companyOnChange(value) {
       this.$emit('change', { ...value, id: (this.value.id ?? null) });
+    },
+    addressDataOnChange(value) {
+      this.$emit('change', {
+        ...this.value,
+        addressData: { ...value },
+      })
     },
     loadBankByBik() {
       this.$loader.show()

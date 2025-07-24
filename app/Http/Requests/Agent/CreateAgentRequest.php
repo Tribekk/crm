@@ -5,6 +5,8 @@ namespace App\Http\Requests\Agent;
 use App\Enums\AgentCategoryEnum;
 use App\Enums\PartnerTypeEnum;
 use App\Enums\PlatformEnum;
+use App\Helper\Address\AddressHelper;
+use App\Http\Dto\Address\AddressDto;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Rules\InnRule;
@@ -60,6 +62,7 @@ class CreateAgentRequest extends FormRequest
             'entities.*.kpp' => ['nullable', 'string'],
             'entities.*.ogrn' => ['nullable', 'string', new OgrnRule()],
             'entities.*.address' => ['nullable', 'string'],
+            'entities.*.addressData' => ['nullable', 'array'],
             'entities.*.bankAccountNumber' => ['nullable', 'string'],
             'entities.*.bankBik' => ['nullable', 'string'],
             'entities.*.bankCorrespondentAccount' => ['nullable', 'string'],
@@ -104,12 +107,32 @@ class CreateAgentRequest extends FormRequest
         $dto->shortName = $entity['shortName'] ?? null;
         $dto->fullName = $entity['shortName'] ?? null;
         $dto->address = $entity['address'] ?? null;
+        $dto->addressData = $this->toAddressDto($entity);
         $dto->bankName = $entity['bankName'] ?? null;
         $dto->bankBik = $entity['bankBik'] ?? null;
         $dto->bankAccountNumber = $entity['bankAccountNumber'] ?? null;
         $dto->bankCorrespondentAccount = $entity['bankCorrespondentAccount'] ?? null;
         $dto->removable = $entity['removable'] ?? false;
         return $dto;
+    }
+
+    public function toAddressDto(mixed $entity): AddressDto
+    {
+        $dto = new AddressDto();
+        $dto->id = $entity['addressData']['id'] ?? null;
+        $dto->region = $entity['addressData']['region'] ?? null;
+        $dto->district = $entity['addressData']['district'] ?? null;
+        $dto->postcode = $entity['addressData']['postcode'] ?? null;
+        $dto->city = $entity['addressData']['city'] ?? null;
+        $dto->street = $entity['addressData']['street'] ?? null;
+        $dto->building = $entity['addressData']['building'] ?? null;
+        $dto->frame = $entity['addressData']['frame'] ?? null;
+        $dto->room = $entity['addressData']['room'] ?? null;
+
+        if (!$dto->isEmpty()) {
+            return $dto;
+        }
+        return AddressHelper::parse($entity['address']);
     }
 
     public function toContactDtoCollection(): Collection

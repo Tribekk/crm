@@ -3,7 +3,9 @@
 namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal;
 
 use App\Enums\FounderTypeEnum;
+use App\Helper\Address\AddressHelper;
 use App\Helper\Helper;
+use App\Http\Dto\Address\AddressDto;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityDto;
@@ -91,6 +93,7 @@ class CreateDealRequest extends FormRequest
             'company.entity.ogrn' => ['nullable', 'string', new OgrnRule()],
             'company.entity.fullName' => ['nullable', 'string'],
             'company.entity.address' => ['nullable', 'string'],
+            'company.entity.addressData' => ['nullable', 'array'],
             'company.entity.registrationDate' => ['nullable', 'string'],
             'company.entity.contactPhone' => ['nullable', 'string'],
             'company.entity.contactEmail' => ['nullable', 'string'],
@@ -238,6 +241,7 @@ class CreateDealRequest extends FormRequest
         $dto->shortName = $this->company['entity']['fullName'] ?? null;
         $dto->fullName = $this->company['entity']['fullName'] ?? null;
         $dto->address = $this->company['entity']['address'] ?? null;
+        $dto->addressData = $this->toAddressDto();
         $dto->registrationDate = $this->company['entity']['registrationDate'] ?? null;
         $dto->contactEmail = $this->company['entity']['contactEmail'] ?? null;
         $dto->contactPhone = Helper::preparePhone($this->company['entity']['contactPhone'] ?? null);
@@ -253,6 +257,25 @@ class CreateDealRequest extends FormRequest
         });
         $dto->contacts = $this->toEntityContactDtoCollection();
         return $dto;
+    }
+
+    public function toAddressDto(): AddressDto
+    {
+        $dto = new AddressDto();
+        $dto->id = $this->company['entity']['addressData']['id'] ?? null;
+        $dto->region = $this->company['entity']['addressData']['region'] ?? null;
+        $dto->district = $this->company['entity']['addressData']['district'] ?? null;
+        $dto->postcode = $this->company['entity']['addressData']['postcode'] ?? null;
+        $dto->city = $this->company['entity']['addressData']['city'] ?? null;
+        $dto->street = $this->company['entity']['addressData']['street'] ?? null;
+        $dto->building = $this->company['entity']['addressData']['building'] ?? null;
+        $dto->frame = $this->company['entity']['addressData']['frame'] ?? null;
+        $dto->room = $this->company['entity']['addressData']['room'] ?? null;
+
+        if (!$dto->isEmpty()) {
+            return $dto;
+        }
+        return AddressHelper::parse($this->company['entity']['address']);
     }
 
     private function toEntityContactDtoCollection(): Collection

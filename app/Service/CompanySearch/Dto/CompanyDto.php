@@ -3,6 +3,7 @@
 namespace App\Service\CompanySearch\Dto;
 
 use App\Enums\CompanySourceEnum;
+use App\Http\Dto\Address\AddressDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
@@ -18,6 +19,7 @@ class CompanyDto implements Arrayable
     public string|null $fullName = null;
     public string|null $shortName = null;
     public string|null $address = null;
+    public AddressDto|null $addressData = null;
     public string|null $contactPhone = null;
     public string|null $contactEmail = null;
     public string|null $registrationDate = null;

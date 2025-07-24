@@ -17,7 +17,8 @@
             v-model="address.postcode"
             placeholder="Индекс"
             class="form-control form-control-sm"
-            @change="onChange"/>
+            @change="onChange"
+          />
         </div>
         <div class="col-2 mt-4">
           <input
@@ -25,7 +26,8 @@
             v-model="address.district"
             placeholder="Район"
             class="form-control form-control-sm"
-            @change="onChange"/>
+            @change="onChange"
+          />
         </div>
         <div class="col-2 mt-4">
           <input
@@ -75,7 +77,88 @@
       </div>
     </template>
     <template v-else>
-
+      <div class="px-4 grid grid-cols-3 gap-2">
+        <div class="col-span-1 text-gray-400 flex items-center"></div>
+        <div class="col-span-2 relative">
+          <input
+            type="text"
+            v-model="address.region"
+            placeholder="Регион"
+            class="form-control form-control-sm"
+            @change="onChange"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400 flex items-center"></div>
+        <div class="col-span-2 relative">
+          <input
+            type="text"
+            v-model="address.postcode"
+            placeholder="Индекс"
+            class="form-control form-control-sm"
+            @change="onChange"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400 flex items-center"></div>
+        <div class="col-span-2 relative">
+          <input
+            type="text"
+            v-model="address.district"
+            placeholder="Район"
+            class="form-control form-control-sm"
+            @change="onChange"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400 flex items-center"></div>
+        <div class="col-span-2 relative">
+          <input
+            type="text"
+            v-model="address.city"
+            placeholder="Город"
+            class="form-control form-control-sm"
+            @change="onChange"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400 flex items-center"></div>
+        <div class="col-span-2 relative">
+          <input
+            type="text"
+            v-model="address.street"
+            placeholder="Улица"
+            class="form-control form-control-sm"
+            @change="onChange"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400 flex items-center"></div>
+        <div class="col-span-2 relative">
+          <input
+            type="text"
+            v-model="address.building"
+            placeholder="Дом"
+            class="form-control form-control-sm"
+            @change="onChange"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400 flex items-center"></div>
+        <div class="col-span-2 relative">
+          <input
+            type="text"
+            v-model="address.frame"
+            placeholder="Корпус"
+            class="form-control form-control-sm"
+            @change="onChange"
+          />
+        </div>
+        <div class="col-span-1 text-gray-400 flex items-center"></div>
+        <div class="col-span-2 relative">
+          <input
+            type="text"
+            v-model="address.room"
+            placeholder="Помещение"
+            class="form-control form-control-sm"
+            @change="onChange"
+          />
+        </div>
+      </div>
     </template>
   </div>
 </template>

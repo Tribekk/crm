@@ -30,6 +30,9 @@ class CompanyDtoMapper
         $dto->shortName = $company->entity->short_name ?? null;
         $dto->fullName = $company->entity->full_name ?? null;
         $dto->address = $company->entity->address ?? null;
+        $dto->addressData = $company->entity->addressData
+            ? AddressDtoMapper::byModel($company->entity->addressData)
+            : AddressDtoMapper::byString($company->entity->address ?? null);
         $dto->contactPhone = $company->entity->contact_phone ?? null;
         $dto->contactEmail = $company->entity->contact_email ?? null;
         $dto->registrationDate = $company->entity->registration_date ?? null;
@@ -60,6 +63,7 @@ class CompanyDtoMapper
         $dto->shortName = $company->shortName;
         $dto->fullName = $company->fullName;
         $dto->address = $company->address;
+        $dto->addressData = AddressDtoMapper::byString($dto->address ?? null);
         $dto->contactPhone = $company->contactPhone;
         $dto->contactEmail = $company->contactEmail;
         $dto->registrationDate = $company->registrationDate;

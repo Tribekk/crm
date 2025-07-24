@@ -30,6 +30,18 @@
             :disabled="!isEditable"
         />
       </div>
+      <div class="col-span-3 text-right mb-2">
+        <button v-if="!showAddress" class="btn btn-sm btn-link p-0" @click.prevent="showAddress = true">разложить</button>
+        <button v-else class="btn btn-sm btn-link p-0" @click.prevent="showAddress = false">свернуть</button>
+      </div>
+    </div>
+    <address-data
+      v-if="showAddress"
+      v-model="deal.company.entity.addressData"
+      @change="addressDataOnChange"
+      view="grid"
+    />
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400 flex items-center">Дата регистрации *</div>
       <div class="col-span-2">
         <yo-date-picker
@@ -61,13 +73,20 @@
   </div>
 </template>
 <script>
-import {mapGetters} from "vuex";
+import {mapGetters, mapMutations} from "vuex";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
+import AddressData from "@app/components/Address/AddressData.vue";
 
 export default {
   name: "MainCompanySection",
   components: {
+    AddressData,
     YoDatePicker,
+  },
+  data() {
+    return {
+      showAddress: false,
+    };
   },
   computed: {
     ...mapGetters({
@@ -75,6 +94,23 @@ export default {
     }),
     isEditable() {
       return this.$store.getters['user/hasPermission']('deal.write');
+    },
+  },
+  methods: {
+    ...mapMutations({
+      fillDeal: 'deal/fillDeal',
+    }),
+    addressDataOnChange(value) {
+      this.fillDeal({
+        ...this.deal,
+        company: {
+          ...this.deal.company,
+          entity: {
+            ...this.deal.company.entity,
+            addressData: { ...value }
+          }
+        }
+      });
     },
   },
 }

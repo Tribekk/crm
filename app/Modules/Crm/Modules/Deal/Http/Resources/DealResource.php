@@ -51,6 +51,7 @@ class DealResource extends JsonResource
                     ? $this->deal->company->entity->getAllowedContacts($user)
                     : new Collection()
             )->pluck('phone'),
+            'agents' => DealAgentResource::collection($this->deal->dealAgents),
         ];
     }
 }

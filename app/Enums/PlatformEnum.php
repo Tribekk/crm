@@ -10,4 +10,12 @@ enum PlatformEnum: string implements PlainValuesInterface
     use EnumPlainValues;
     case YOFIN = 'YOFIN';
     case TENDERTECH = 'TENDERTECH';
+
+    public function getTitle(): string
+    {
+        return match ($this) {
+            PlatformEnum::YOFIN => 'YoFIN',
+            PlatformEnum::TENDERTECH => 'Тендертех',
+        };
+    }
 }

@@ -177,6 +177,20 @@ export default {
             return deal.company?.entity?.contacts[0]?.email ?? '';
           }
         },
+        agentsName: {
+          label: 'Агент', value: 'agentsName', map: deal => {
+            return deal.agents.length !== 0
+              ? deal.agents.map(item => item.name).join('<br/>')
+              : '';
+          }
+        },
+        agentsPlatformTypes: {
+          label: 'Источник агента', value: 'agentsPlatformTypes', map: deal => {
+            return deal.agents.length !== 0
+              ? deal.agents.map(item => item.platform).join('<br/>')
+              : '';
+          }
+        },
       },
     }
   },

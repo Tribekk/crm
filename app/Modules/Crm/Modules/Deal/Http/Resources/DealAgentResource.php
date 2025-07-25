@@ -30,6 +30,8 @@ class DealAgentResource extends JsonResource
             'commission' => $this->agent->commission,
             'payment_status' => $this->agent->payment_status,
             'contacts' => AgentContactResources::collection(($this->agent->agent->getAllowedContacts($user))),
+            'name' => $this->agent->agent->name,
+            'platform' => $this->agent->agent->platform ? $this->agent->agent->platform->getTitle() : null,
         ];
     }
 }

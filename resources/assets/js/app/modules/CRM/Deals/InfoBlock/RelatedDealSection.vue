@@ -55,7 +55,6 @@
 <script>
 import {mapActions, mapGetters} from "vuex";
 import {dateFormat, humanPriceStringFilter, moreTextFilter, priceFilter} from "@/js/api/filters/filters";
-import CrmService from "@/js/api/CRM/CrmService";
 
 export default {
   name: "RelatedDealSection",
@@ -96,7 +95,7 @@ export default {
     showAddDealModal() {
       this.$router.push({
         name: 'crm-deal-create',
-        params: { company: this.deal.company }
+        params: { inn: this.deal.company.entity.inn }
       })
     },
     getPriceFilter(v) {

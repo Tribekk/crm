@@ -5,6 +5,7 @@
       @update="companyOnChange"
       :disabled="!isEditable"
       :auto-load="isNewDeal"
+      ref="companySearch"
     />
     <div class="p-4 mt-2 grid grid-cols-3 gap-2 items-start">
       <div class="col-span-1 text-gray-400 flex items-center">Наименование компании *</div>
@@ -159,6 +160,9 @@ export default {
       deal: 'deal/deal',
       userId: 'user/id',
     }),
+    dealId() {
+      return this.deal.id
+    },
     isEditable() {
       return this.$store.getters['user/hasPermission']('deal.write');
     },
@@ -167,9 +171,6 @@ export default {
     },
     isNewDeal() {
       return this.$route.name === 'crm-deal-create'
-    },
-    companyInn() {
-      return this.$route.query.companyInn
     },
   },
   data() {
@@ -183,7 +184,6 @@ export default {
   methods: {
     ...mapMutations({
       fillDeal: 'deal/fillDeal',
-      setCompanyInn: 'deal/setCompanyInn',
     }),
     companyOnChange(value) {
       const company = {
@@ -205,6 +205,13 @@ export default {
           : null;
     },
   },
+  watch: {
+    isNewDeal() {
+      if (this.isNewDeal) {
+        this.$refs.companySearch.search()
+      }
+    },
+  }
 }
 </script>
 <style lang="scss" scoped>

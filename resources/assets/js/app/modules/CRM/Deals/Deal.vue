@@ -32,7 +32,7 @@ import {mapActions, mapGetters, mapMutations} from "vuex";
 import Modal from "@app/components/_ui/Modals/Modal/Modal.vue";
 import {Centrifuge} from "centrifuge";
 import _ from "lodash";
-import {CompanySourceType, DealClientType} from "@app/modules/CRM/Enum/EnumList";
+import Vue from "vue";
 
 export default {
   name: "Deal",
@@ -42,6 +42,7 @@ export default {
       userId: 'user/id',
       departmentId: 'user/departmentId',
       deal: 'deal/deal',
+      dealBlueprint: 'deal/dealBlueprint',
       isDealLoaded: 'deal/isDealLoaded',
       hasPreviousPage: 'hasPreviousPage',
       userGroupByDepartment: 'list/userGroupByDepartment',
@@ -57,19 +58,18 @@ export default {
     this.$store.dispatch('list/loadDepartments');
   },
   async mounted() {
-    this.fillDealFromBlueprint()
     this.init()
   },
   methods: {
     ...mapActions({
       loadBoard: 'deal/loadBoard',
+      newDeal: 'deal/newDeal',
       loadDeal: 'deal/loadDeal',
       loadDealMails: 'deal/loadDealMails',
       loadDealCalls: 'deal/loadDealCalls',
       loadDealHistory: 'deal/loadDealHistory',
     }),
     ...mapMutations({
-      fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
       resetStore: 'deal/reset',
       fillDeal: 'deal/fillDeal',
     }),
@@ -102,11 +102,11 @@ export default {
         this.$store.dispatch('broadcastProcess', data);
       });
 
-      centrifuge.on('connecting', (ctx) => {
+      centrifuge.on('connecting', () => {
         console.log(`[centrifugo by deal] попытка подключения (${failedAttempts + 1}/${MAX_RECONNECT_ATTEMPTS})`);
       });
 
-      centrifuge.on('connected', (ctx) => {
+      centrifuge.on('connected', () => {
         console.log('[centrifugo by deal] успешное подключение');
         failedAttempts = 0;
       });
@@ -135,7 +135,8 @@ export default {
     },
     init() {
       if (!this.isNewDeal) return
-      const deal = _.cloneDeep(this.deal);
+      const deal = this.deal;
+      console.log(this.deal)
       if (this.$route.params.company) {
         deal.company = _.cloneDeep(this.$route.params.company);
       }
@@ -153,6 +154,7 @@ export default {
       deal.manager =  { id: this.userId };
       deal.department =  { id: this.departmentId };
       this.fillDeal(deal)
+      console.log(this.deal)
     },
     selectSection(section) {
       if (section !== 'tasks' && section !== 'history') {
@@ -177,6 +179,15 @@ export default {
           this.centrifuge();
         }
       }
+    },
+    isNewDeal() {
+      if (!this.isNewDeal) {
+        return
+      }
+      Vue.nextTick(() => {
+        this.newDeal()
+        this.init();
+      })
     }
   }
 }

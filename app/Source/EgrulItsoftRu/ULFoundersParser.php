@@ -212,7 +212,7 @@ class ULFoundersParser
         $data = is_array($content->{'СвУчредит'}->{'УчрРФСубМО'}) ? $content->{'СвУчредит'}->{'УчрРФСубМО'} : [$content->{'СвУчредит'}->{'УчрРФСубМО'}];
         foreach ($data as $item) {
 
-            $organizations = $item->{'СвОргОсущПр'}
+            $organizations = ($item->{'СвОргОсущПр'} ?? null)
                 ? (is_array($item->{'СвОргОсущПр'}) ? $item->{'СвОргОсущПр'} : [$item->{'СвОргОсущПр'}])
                 : [];
 

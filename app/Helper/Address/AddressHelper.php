@@ -18,14 +18,17 @@ class AddressHelper
             return $dto;
         }
 
-        $dto->postcode = PostcodeParse::parse($address);
-        $dto->region = RegionParse::parse($address);
-        $dto->district = DistrictParse::parse($address);
-        $dto->city = CityParse::parse($address);
+        $dto->postcode = (new PostcodeParse())->parse($address);
+        $dto->region = (new RegionParse())->parse($address);
+        $dto->district = (new DistrictParse())->parse($address);
+        $dto->city = (new CityParse())->parse($address);
         $dto->street = (new StreetParse())->parse($address);
-        $dto->building = BuildingParse::parse($address);
-        $dto->frame = FrameParse::parse($address);
-        $dto->room = RoomParse::parse($address);
+        $dto->building = (new BuildingParse())->parse($address);
+        $dto->frame = (new FrameParse())->parse($address);
+        if ($dto->building === $dto->frame) {
+            $dto->frame = null;
+        }
+        $dto->room = (new RoomParse())->parse($address);
         return $dto;
     }
 }

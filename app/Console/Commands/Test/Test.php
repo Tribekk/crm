@@ -2,9 +2,13 @@
 
 namespace App\Console\Commands\Test;
 
-use App\Models\User;
-use App\Modules\Crm\Models\CrmDealSipuni;
+use App\Helper\Address\AddressHelper;
+use App\Helper\Address\BuildingParse;
+use App\Helper\Address\CityParse;
+use App\Helper\Address\FrameParse;
+use App\Helper\Address\StreetParse;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 class Test extends Command
 {
@@ -20,15 +24,8 @@ class Test extends Command
      */
     public function handle(): void
     {
-        $calls = CrmDealSipuni::all();
-        $count = count($calls);
-        foreach ($calls as $i => $call) {
-            $fromUser = User::where('sipuni_short_number', $call->from)->first();
-            $toUser = User::where('sipuni_short_number', $call->to)->first();
-            $call->from_id = $fromUser ? $fromUser->id : null;
-            $call->to_id = $toUser ? $toUser->id : null;
-            $call->save();
-            $this->line(($i + 1) . ' из ' . $count);
-        }
+        $address = 'Г.МОСКВА, ПР-Д 2-Й ДОНСКОЙ,  Д. 4,  СТР. 1,  ЭТАЖ/ПОМ 4/435, ';
+        // dd((new StreetParse())->parse($address));
+        dd(AddressHelper::parse($address));
     }
 }

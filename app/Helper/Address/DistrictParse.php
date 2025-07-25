@@ -9,9 +9,9 @@ namespace App\Helper\Address;
  *
  * @author  leliaoff <leliaoff@ya.ru>
  */
-class DistrictParse
+class DistrictParse extends AbstractParse
 {
-    public static function parse(?string $address): string|null
+    public function parse(?string $address): string|null
     {
         $address = mb_strtolower(trim($address));
         $address = preg_replace('/[^а-яё0-9\s\-]/u', '', $address);

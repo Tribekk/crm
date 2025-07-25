@@ -28,8 +28,8 @@ class AddressDtoMapper
         return $dto;
     }
 
-    public static function byString(string $address): AddressDto
+    public static function byString(string|null $address): ?AddressDto
     {
-        return AddressHelper::parse($address);
+        return $address ? AddressHelper::parse($address) : null;
     }
 }

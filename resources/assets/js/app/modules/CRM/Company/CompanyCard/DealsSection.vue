@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="p-4 mt-2">
+    <div class="mt-4 pr-2">
       <div v-if="!deals.length" class="alert alert-secondary">
         Сделок с данным клиентом не обнаружено
       </div>
@@ -30,7 +30,7 @@
               <i class="pi pi-user mr-2" v-tooltip="'Ответственный по сделке'"/>
               <span v-tooltip="'Ответственный по сделке'">{{ deal.responsibleUser.fio }}</span>
             </div>
-            <div class="flex items-center mt-4 gap-2">
+            <div class="flex items-center flex-wrap mt-4 gap-2">
               <router-link :to="{name:'crm-deals', query: {board: deal.board.id}}" class="badge text-white">
                 {{ deal.board.title }}
               </router-link>
@@ -48,7 +48,7 @@
         </div>
       </template>
     </div>
-    <div class="p-4 bg-primary absolute bottom-0 w-full flex gap-2 items-center justify-space-between">
+    <div class="text-right mt-2">
       <button
         class="btn btn-sm btn-primary"
         label="Создать сделку"

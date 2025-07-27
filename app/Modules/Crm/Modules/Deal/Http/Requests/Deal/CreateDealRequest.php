@@ -3,7 +3,6 @@
 namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal;
 
 use App\Enums\FounderTypeEnum;
-use App\Helper\Address\AddressHelper;
 use App\Helper\Helper;
 use App\Http\Dto\Address\AddressDto;
 use App\Http\Dto\Contact\ContactDto;
@@ -15,7 +14,6 @@ use App\Http\Rules\OgrnRule;
 use App\Models\User;
 use App\Modules\Crm\Enums\DealAgentPaymentStatus;
 use App\Modules\Crm\Enums\DealClientType;
-use App\Modules\Crm\Enums\DealCustomerType;
 use App\Modules\Crm\Enums\DealIssuedChannel;
 use App\Modules\Crm\Enums\DealProductPurpose;
 use App\Modules\Crm\Enums\DealProductType;
@@ -27,6 +25,7 @@ use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
+use App\Source\Dadata\DadataSource;
 use Carbon\Carbon;
 use ClassTransformer\Hydrator;
 use Illuminate\Foundation\Http\FormRequest;
@@ -94,7 +93,6 @@ class CreateDealRequest extends FormRequest
             'company.entity.ogrn' => ['nullable', 'string', new OgrnRule()],
             'company.entity.fullName' => ['nullable', 'string'],
             'company.entity.address' => ['nullable', 'string'],
-            'company.entity.addressData' => ['nullable', 'array'],
             'company.entity.registrationDate' => ['nullable', 'string'],
             'company.entity.contactPhone' => ['nullable', 'string'],
             'company.entity.contactEmail' => ['nullable', 'string'],
@@ -242,7 +240,6 @@ class CreateDealRequest extends FormRequest
         $dto->shortName = $this->company['entity']['fullName'] ?? null;
         $dto->fullName = $this->company['entity']['fullName'] ?? null;
         $dto->address = $this->company['entity']['address'] ?? null;
-        $dto->addressData = $this->toAddressDto();
         $dto->registrationDate = $this->company['entity']['registrationDate'] ?? null;
         $dto->contactEmail = $this->company['entity']['contactEmail'] ?? null;
         $dto->contactPhone = Helper::preparePhone($this->company['entity']['contactPhone'] ?? null);
@@ -258,25 +255,6 @@ class CreateDealRequest extends FormRequest
         });
         $dto->contacts = $this->toEntityContactDtoCollection();
         return $dto;
-    }
-
-    public function toAddressDto(): AddressDto
-    {
-        $dto = new AddressDto();
-        $dto->id = $this->company['entity']['addressData']['id'] ?? null;
-        $dto->region = $this->company['entity']['addressData']['region'] ?? null;
-        $dto->district = $this->company['entity']['addressData']['district'] ?? null;
-        $dto->postcode = $this->company['entity']['addressData']['postcode'] ?? null;
-        $dto->city = $this->company['entity']['addressData']['city'] ?? null;
-        $dto->street = $this->company['entity']['addressData']['street'] ?? null;
-        $dto->building = $this->company['entity']['addressData']['building'] ?? null;
-        $dto->frame = $this->company['entity']['addressData']['frame'] ?? null;
-        $dto->room = $this->company['entity']['addressData']['room'] ?? null;
-
-        if (!$dto->isEmpty()) {
-            return $dto;
-        }
-        return AddressHelper::parse($this->company['entity']['address']);
     }
 
     private function toEntityContactDtoCollection(): Collection
@@ -318,7 +296,6 @@ class CreateDealRequest extends FormRequest
         $dto->kpp = $this->customer['kpp'] ?? null;
         $dto->ogrn = $this->customer['ogrn'] ?? null;
         $dto->address = $this->customer['address'] ?? null;
-        $dto->addressData = $this->toCustomerAddressDto();
         $dto->contactEmail = $this->customer['contactEmail'] ?? null;
         $dto->contactPhone = $this->customer['contactPhone'] ?? null;
         $dto->bankBik = $this->customer['bankBik'] ?? null;
@@ -329,25 +306,6 @@ class CreateDealRequest extends FormRequest
             ? (new Hydrator())->create(EntityDirectorDto::class, $this->customer['director'])
             : null;
         return $dto;
-    }
-
-    public function toCustomerAddressDto(): AddressDto
-    {
-        $dto = new AddressDto();
-        $dto->id = $this->customer['addressData']['id'] ?? null;
-        $dto->region = $this->customer['addressData']['region'] ?? null;
-        $dto->district = $this->customer['addressData']['district'] ?? null;
-        $dto->postcode = $this->customer['addressData']['postcode'] ?? null;
-        $dto->city = $this->customer['addressData']['city'] ?? null;
-        $dto->street = $this->customer['addressData']['street'] ?? null;
-        $dto->building = $this->customer['addressData']['building'] ?? null;
-        $dto->frame = $this->customer['addressData']['frame'] ?? null;
-        $dto->room = $this->customer['addressData']['room'] ?? null;
-
-        if (!$dto->isEmpty()) {
-            return $dto;
-        }
-        return AddressHelper::parse($this->customer['address']);
     }
 
     private function toBeneficiary(): ?EntityDto

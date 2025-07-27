@@ -40,7 +40,6 @@ class AgentEntityResources extends JsonResource
             'contactEmail' => $this->entity->contact_email,
             'contactPhone' => $this->entity->contact_phone,
             'address' => $this->entity->address,
-            'addressData' => $this->entity->addressData,
             'bankBik' => $this->entity->bank_bik,
             'bankName' => $this->entity->bank_name,
             'bankCorrespondentAccount' => $this->entity->bank_correspondent_account,

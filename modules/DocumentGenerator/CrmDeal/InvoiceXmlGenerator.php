@@ -43,7 +43,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
         <Адрес>
           <АдрРФ КодРегион="' . $this->getCustomerRegionCode() . '"'
             . $this->getOrganizationRegion()
-            . $this->getOrganizationPostcode()
+            . $this->getOrganizationPostalCode()
             . $this->getOrganizationStreet()
             . $this->getOrganizationBuilding()
             . $this->getOrganizationFrame()
@@ -58,7 +58,7 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
         <Адрес>
           <АдрРФ КодРегион="' . $this->getCustomerRegionCode() . '"'
             . $this->getCustomerRegion()
-            . $this->getCustomerPostcode()
+            . $this->getCustomerPostalCode()
             . $this->getCustomerStreet()
             . $this->getCustomerBuilding()
             . $this->getCustomerFrame()
@@ -222,15 +222,19 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationRegion(): string
     {
-        return empty($this->deal->organization->entity->addressData->region) ? '' : " НаимРегион=\"{$this->deal->organization->entity->addressData->region}\"";
+        return empty($this->deal->organization->entity->addressData->region_with_type)
+            ? ''
+            : " НаимРегион=\"{$this->deal->organization->entity->addressData->region_with_type}\"";
     }
 
     /**
      * @return string
      */
-    private function getOrganizationPostcode(): string
+    private function getOrganizationPostalCode(): string
     {
-        return empty($this->deal->organization->entity->addressData->postcode) ? '' : " Индекс=\"{$this->deal->organization->entity->addressData->postcode}\"";
+        return empty($this->deal->organization->entity->addressData->postal_code)
+            ? ''
+            : " Индекс=\"{$this->deal->organization->entity->addressData->postal_code}\"";
     }
 
     /**
@@ -314,9 +318,11 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     /**
      * @return string
      */
-    private function getCustomerPostcode(): string
+    private function getCustomerPostalCode(): string
     {
-        return empty($this->deal->customer->addressData->postcode) ? '' : " Индекс=\"{$this->deal->customer->addressData->postcode}\"";
+        return empty($this->deal->customer->addressData->postal_code)
+            ? ''
+            : " Индекс=\"{$this->deal->customer->addressData->postal_code}\"";
     }
 
     /**

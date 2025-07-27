@@ -17,7 +17,6 @@ class EntityDto
     public ?string $fullName = null;
     public ?string $shortName = null;
     public ?string $address = null;
-    public ?AddressDto $addressData = null;
     public ?string $registrationDate = null;
     public ?string $contactEmail = null;
     public ?string $contactPhone = null;

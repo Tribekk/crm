@@ -67,12 +67,6 @@
               <button v-else class="btn btn-sm btn-link p-0" @click.prevent="showAddress = false">свернуть</button>
             </div>
           </div>
-          <address-data
-            v-if="showAddress"
-            v-model="deal.customer.addressData"
-            @change="addressDataOnChange"
-            view="grid"
-          />
           <div class="p-4 mt-2 grid grid-cols-3 gap-2">
             <div class="col-span-1 text-gray-400 flex items-center">Раб. тел</div>
             <div class="col-span-2">
@@ -296,12 +290,10 @@ import KppInput from "@app/components/KppInput.vue";
 import ApiAgentService from "@/js/api/AgentService";
 import ApiListService from "@/js/api/List/ListService";
 import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
-import AddressData from "@app/components/Address/AddressData.vue";
 
 export default {
   name: "AccountingDocumentsSection",
   components: {
-    AddressData,
     CompanySearch,
     KppInput,
     YoFile,
@@ -353,15 +345,6 @@ export default {
     dateFormat,
     async loadOrganizations() {
       this.organizations = await ApiOrganizationService.all() ?? [];
-    },
-    addressDataOnChange(value) {
-      this.fillDeal({
-        ...this.deal,
-        customer: {
-          ...this.deal.customer,
-          addressData: { ...value }
-        },
-      });
     },
     async loadDocuments() {
       this.documents = await CrmDocumentService.getAccountDocuments(this.deal.id) ?? [];

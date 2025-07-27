@@ -19,7 +19,6 @@ class CompanyDto implements Arrayable
     public string|null $fullName = null;
     public string|null $shortName = null;
     public string|null $address = null;
-    public AddressDto|null $addressData = null;
     public string|null $contactPhone = null;
     public string|null $contactEmail = null;
     public string|null $registrationDate = null;

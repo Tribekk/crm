@@ -2,9 +2,9 @@
 
 namespace App\Console\Commands;
 
-use App\Helper\Address\AddressHelper;
 use App\Models\Entity\Entity;
 use App\Repository\Address\AddressRepository;
+use App\Source\Dadata\DadataSource;
 use Illuminate\Console\Command;
 
 class AddressData extends Command
@@ -25,7 +25,7 @@ class AddressData extends Command
         $count = count($entities);
         foreach ($entities as $i => $entity) {
             $this->line(($i + 1) . ' из ' . $count);
-            $dto = AddressHelper::parse($entity->address);
+            $dto = (new DadataSource())->address($entity->address);
             if ($dto->isEmpty()) {
                 continue;
             }

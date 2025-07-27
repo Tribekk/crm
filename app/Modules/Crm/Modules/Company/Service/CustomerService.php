@@ -7,6 +7,7 @@ use App\Models\Entity\Entity;
 use App\Modules\Crm\Modules\Company\Dto\SaveCustomerDto;
 use App\Repository\Address\AddressRepository;
 use App\Repository\Entity\EntityDirectorRepository;
+use App\Source\Dadata\DadataSource;
 
 readonly class CustomerService
 {
@@ -24,11 +25,14 @@ readonly class CustomerService
         $entity->kpp = $dto->kpp;
         $entity->ogrn = $dto->ogrn;
 
-        $entity->address = $dto->address;
-        if (!empty($dto->addressData)) {
-            $address = (new AddressRepository())
-                ->updateOrCreate($dto->addressData);
-            $entity->address_id = $address->id;
+        if (trim($dto->address) !== trim($entity->address)) {
+            $entity->address = $dto->address;
+            $addressDto = (new DadataSource())->address($entity->address);
+            $addressDto->id = $entity->address_id;
+            $address = (new AddressRepository())->updateOrCreate($addressDto);
+            if (empty($entity->address_id)) {
+                $entity->address_id = $address->id;
+            }
         }
 
         $entity->contact_email = $dto->contactEmail;

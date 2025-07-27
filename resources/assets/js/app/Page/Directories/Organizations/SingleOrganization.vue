@@ -30,7 +30,6 @@
             </div>
             <div class="col-12 mt-4 mb-4">
               <yo-input v-model="organization.address" label="Адрес"/>
-              <address-data v-model="organization.addressData" @change="addressDataOnChange"/>
             </div>
             <div class="col-6 mt-4">
               <yo-input v-model="organization.contactEmail" label="Email"/>
@@ -131,7 +130,6 @@ import ApiOrganizationService from "@/js/api/Directories/OrganizationService";
 import {DealProfileType} from "@app/modules/CRM/Enum/EnumList";
 import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
 import {FounderType} from "@/js/api/Enums/EnumList";
-import AddressData from "@app/components/Address/AddressData.vue";
 
 export default {
   name: "SingleOrganization",
@@ -182,7 +180,7 @@ export default {
       });
     },
   },
-  components: {AddressData, CompanySearch, YoSelect, Modal},
+  components: {CompanySearch, YoSelect, Modal},
   methods: {
     show() {
       this.$refs.singleOrganization.show();
@@ -204,9 +202,6 @@ export default {
         id: this.organization.id,
         title: value.shortName
       };
-    },
-    addressDataOnChange(value) {
-      this.organization.addressData = { ...value };
     },
     loadBankByBik() {
       this.organization = {

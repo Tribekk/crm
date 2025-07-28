@@ -85,8 +85,13 @@
     </div>
 
     <div class="col-span-3 flex justify-end gap-3 mt-4">
-      <yo-button class="btn-gray" @click="clearForm">Очистить</yo-button>
-      <yo-button @click="calculate">Рассчитать</yo-button>
+      <button class="btn btn-sm btn-gray" @click="clearForm">Очистить</button>
+      <button class="btn btn-sm btn-primary" @click="calculate">Рассчитать</button>
+    </div>
+
+    <!-- рассчитываем банки (с огурцами) -->
+    <div class="p-4 mt-4">
+      <BankResults :banks="banks" :calculated="calculated" />
     </div>
   </div>
 </template>
@@ -96,6 +101,7 @@ import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 import YoSelect from "@/js/api/components/YoSelect.vue";
 import YoMultiSelect from "@/js/api/components/YoMultiSelect.vue";
 import { mapGetters } from 'vuex';
+import BankResults from './components/BankResults.vue';
 
 
 export default {
@@ -104,6 +110,7 @@ export default {
     YoDatePicker,
     YoSelect,
     YoMultiSelect,
+    BankResults,
   },
   data() {
     return {
@@ -156,6 +163,8 @@ export default {
         { value: 'low_turnover', label: 'Малый оборот' },
         { value: 'weak_reporting', label: 'Слабая отчетность' },
       ],
+      banks: [],
+      calculated: false,
     };
   },
   computed: {
@@ -198,10 +207,18 @@ export default {
         ratingRequirement: null,
         clientProblems: [],
       };
+      this.calculated = false;
     },
-    calculate() {
-      console.log('🔍 Рассчитываем...', this.form);
-      // TODO: реализация логики расчета
+    async calculate() {
+      try {
+        const response = await axios.get(`/calculator/deal/${this.deal.id}/banks`);
+        this.banks = response.data.data;
+      } catch (e) {
+        console.error('Ошибка при расчёте банков:', e);
+        this.banks = [];
+      } finally {
+        this.calculated = true;
+      }
     },
     toggleAntidemping(value) {
       this.form.antidemping = this.form.antidemping === value ? null : value;

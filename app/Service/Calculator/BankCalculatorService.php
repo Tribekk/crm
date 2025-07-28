@@ -11,28 +11,28 @@ class BankCalculatorService
 {
     public function calculate(string $dealId): array
     {
-        // 1. Получаем сделку и заказчика
+        // сделка и заказчик
         $deal = CrmDeal::with('beneficiary')->findOrFail($dealId);
 
         $inn = $deal->beneficiary?->inn;
         $ogrn = $deal->beneficiary?->ogrn;
 
         if (!$inn || !$ogrn) {
-            // если нет данных о заказчике — просто возвращаем все банки
+            // если нет данных о заказчике — возвращаем все банки
             return CalculateBank::all()->toArray();
         }
 
-        // 2. Проверяем, есть ли заказчик в calculate_customers
+        // есть ли заказчик в calculate_customers
         $customer = CalculateCustomer::where('inn', $inn)->where('ogrn', $ogrn)->first();
 
         if (!$customer) {
             return CalculateBank::all()->toArray();
         }
 
-        // 3. Ищем все правила для этого заказчика
+        // ищем правила для этого заказчика
         $rules = CalculateRule::where('calculate_customer_id', $customer->id)->get();
 
-        // 4. Получаем список всех банков
+        // список всех банков
         $banks = CalculateBank::all()->keyBy('id');
 
         $matchedBanks = [];
@@ -44,12 +44,12 @@ class BankCalculatorService
                 continue;
             }
 
-            // ЧС — пропускаем
+            // чс
             if ($rule->is_block) {
                 continue;
             }
 
-            // Проверка условий (сумма, срок, типы)
+            // проверка условий
             $sum = $deal->exec_sum;
             $period = $deal->warranty_end_date?->diffInDays(now());
             $type = $deal->product_type?->value;
@@ -72,13 +72,13 @@ class BankCalculatorService
             ];
         }
 
-        // Добавляем банки без правил
+        // добавляем банки без правил
         foreach ($banks as $bank) {
             if (isset($matchedBanks[$bank->id])) {
                 continue;
             }
 
-            // Если на банк нет правила — он подходит по-умолчанию
+            // если на банк нет правила — он подходит по-умолчанию
             $hasRule = $rules->contains('calculate_bank_id', $bank->id);
             if (!$hasRule) {
                 $matchedBanks[$bank->id] = [

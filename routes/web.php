@@ -10,7 +10,7 @@ Route::get('/auth/token/{token}', [IndexController::class, 'token'])->name('web.
 Route::get('/auth/password/reset', [IndexController::class, 'reset'])->name('web.password.reset');
 
 
-// Калькулятор банков
+// калькулятор
 Route::get('/calculator/deal/{dealId}/banks', [BankCalculatorController::class, 'calculate']);
 
 Route::group(['middleware' => 'auth'], static function () {

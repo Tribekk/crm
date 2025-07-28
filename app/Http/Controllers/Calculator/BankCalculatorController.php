@@ -15,7 +15,7 @@ class BankCalculatorController extends Controller
     ) {}
 
     /**
-     * Получить список банков для сделки
+     * список банков для сделки
      *
      * @param string $dealId
      * @return JsonResponse

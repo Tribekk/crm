@@ -28,7 +28,7 @@ class AddressData extends Command
         foreach ($entities as $i => $entity) {
             $this->line(($i + 1) . ' из ' . $count);
             $dto = $this->getAddress($entity->address);
-            if ($dto->isEmpty()) {
+            if (!$dto || $dto->isEmpty()) {
                 continue;
             }
             $address = (new AddressRepository())->updateOrCreate($dto);

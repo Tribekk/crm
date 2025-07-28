@@ -62,10 +62,6 @@
                 :disabled="!isEditable"
               />
             </div>
-            <div class="col-span-3 text-right mb-2">
-              <button v-if="!showAddress" class="btn btn-sm btn-link p-0" @click.prevent="showAddress = true">разложить</button>
-              <button v-else class="btn btn-sm btn-link p-0" @click.prevent="showAddress = false">свернуть</button>
-            </div>
           </div>
           <div class="p-4 mt-2 grid grid-cols-3 gap-2">
             <div class="col-span-1 text-gray-400 flex items-center">Раб. тел</div>
@@ -334,7 +330,6 @@ export default {
       entityId: null,
       companies: [],
       documentPackages: [],
-      showAddress: false,
     }
   },
   methods: {

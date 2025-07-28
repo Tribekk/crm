@@ -136,7 +136,6 @@ export default {
     init() {
       if (!this.isNewDeal) return
       const deal = this.deal;
-      console.log(this.deal)
       if (this.$route.params.company) {
         deal.company = _.cloneDeep(this.$route.params.company);
       }
@@ -153,6 +152,7 @@ export default {
       deal.responsibleUser =  { id: this.userId };
       deal.manager =  { id: this.userId };
       deal.department =  { id: this.departmentId };
+      deal.title =  deal.company.inn ? `Сделка с ИНН ${deal.company.inn}` : 'Новая сделка';
       this.fillDeal(deal)
       console.log(this.deal)
     },

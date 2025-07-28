@@ -5,22 +5,11 @@ declare(strict_types=1);
 namespace App\Source\Dadata;
 
 use App\Http\Dto\Address\AddressDto;
-use App\Models\Setting;
-use App\Source\AmoCrm\Dto\CreateCompanyDto;
-use App\Source\AmoCrm\Dto\CreateContactDto;
-use App\Source\AmoCrm\Dto\CreateLeadDto;
-use App\Source\AmoCrm\Dto\CreateNoteDto;
-use App\Source\AmoCrm\Dto\CreateTaskDto;
 use App\Source\Telegram\TelegramSource;
-use Carbon\Carbon;
 use Dadata\DadataClient;
-use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
-use GuzzleHttp\Exception\RequestException;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
-use Throwable;
 
 /**
  * Class DadataSource
@@ -49,7 +38,6 @@ class DadataSource
      * @param string|null $address
      *
      * @return AddressDto|null
-     * @throws GuzzleException
      */
     public function address(?string $address = null): AddressDto|null
     {
@@ -58,21 +46,34 @@ class DadataSource
         }
         $data = Cache::get("dadata.address:{$address}");
         if ($data) {
-            return $this->parse($data);
+            return $this->parse($address, $data);
         }
         $dadata = new DadataClient($this->apiToken, $this->secretToken);
-        $response = $dadata->clean("address", $address);
-        return $this->parse($response);
+        try {
+            $response = $dadata->clean("address", $address);
+        } catch (GuzzleException $e) {
+            Log::error('[DADATA]: ' . $e->getMessage(), [
+                'exception' => $e
+            ]);
+            if ($channel = env('ADMIN_TG_ID', null)) {
+                TelegramSource::send($channel, '[DADATA]: ' . $e->getMessage());
+            }
+            return null;
+        }
+        Cache::set("dadata.address:{$address}", $response);
+        return $this->parse($address, $response);
     }
 
     /**
-     * @param array $response
+     * @param string $address
+     * @param array  $response
      *
      * @return AddressDto
      */
-    private function parse(array $response = []): AddressDto
+    private function parse(string $address, array $response = []): AddressDto
     {
         $dto = new AddressDto();
+        $dto->str = $address;
         $dto->postal_code = $response['postal_code'] ?? null;
         $dto->country = $response['country'] ?? null;
         $dto->country_iso_code = $response['country_iso_code'] ?? null;

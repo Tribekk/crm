@@ -11,6 +11,7 @@ class AddressDto
     use ArrayableDTO;
 
     public ?string $id = null;
+    public ?string $str = null;
     public ?string $country = null;
     public ?string $country_iso_code = null;
     public ?string $postal_code = null;

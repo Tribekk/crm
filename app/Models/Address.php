@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * @property string  $id                      ИД
+ * @property ?string $str                     Строка адреса
  * @property ?string $postal_code             Индекс
  * @property ?string $country                 Страна
  * @property ?string $country_iso_code        ISO-код страны
@@ -65,6 +66,7 @@ class Address extends Model
     use HasFactory, HasUuids;
 
     protected $fillable = [
+        'str',
         'postal_code',
         'country',
         'country_iso_code',

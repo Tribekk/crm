@@ -17,6 +17,8 @@ class AddressDtoMapper
     {
         $dto = new AddressDto();
         $dto->id = $address->id;
+        $dto->str = $address->str;
+        $dto->postal_code = $address->postal_code;
         $dto->country = $address->country;
         $dto->country_iso_code = $address->country_iso_code;
         $dto->federal_district = $address->federal_district;
@@ -68,10 +70,5 @@ class AddressDtoMapper
         $dto->oktmo = $address->oktmo;
         $dto->unparsed_parts = $address->unparsed_parts;
         return $dto;
-    }
-
-    public static function byString(string|null $address): ?AddressDto
-    {
-        return $address ? (new DadataSource())->address($address) : null;
     }
 }

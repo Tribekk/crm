@@ -7,16 +7,28 @@ use App\Models\Address;
 
 class AddressRepository
 {
+    /**
+     * @param AddressDto $dto
+     *
+     * @return Address
+     * @throws \ReflectionException
+     */
     public function updateOrCreate(AddressDto $dto): Address
     {
-        if (empty($dto->id)) {
-            return Address::create($dto->toArray());
+        if (!empty($dto->id) && $address = Address::find($dto->id)) {
+            $address->forceFill($dto->toArray())->save();
+            return $address;
         }
-        $address = Address::find($dto->id);
-        if (!$address) {
-            return Address::create($dto->toArray());
-        }
-        $address->forceFill($dto->toArray())->save();
-        return $address;
+        return Address::create($dto->toArray());
+    }
+
+    /**
+     * @param string $str
+     *
+     * @return Address|null
+     */
+    public function find(string $str): Address|null
+    {
+        return Address::where('str', $str)->first();
     }
 }

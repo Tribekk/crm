@@ -4,10 +4,10 @@ namespace App\Modules\Crm\Modules\Company\Service;
 
 use App\Http\Dto\Entity\EntityDto;
 use App\Models\Entity\Entity;
-use App\Modules\Crm\Modules\Company\Dto\SaveCustomerDto;
 use App\Repository\Address\AddressRepository;
 use App\Repository\Entity\EntityDirectorRepository;
 use App\Source\Dadata\DadataSource;
+use GuzzleHttp\Exception\GuzzleException;
 
 readonly class CustomerService
 {
@@ -15,6 +15,7 @@ readonly class CustomerService
      * @param EntityDto $dto
      *
      * @return Entity
+     * @throws GuzzleException
      */
     public function updateOrCreate(EntityDto $dto): Entity
     {

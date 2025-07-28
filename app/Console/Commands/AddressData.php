@@ -2,8 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\Http\Dto\Address\AddressDto;
 use App\Models\Entity\Entity;
 use App\Repository\Address\AddressRepository;
+use App\Service\CompanySearch\Mapper\AddressDtoMapper;
 use App\Source\Dadata\DadataSource;
 use Illuminate\Console\Command;
 
@@ -25,7 +27,7 @@ class AddressData extends Command
         $count = count($entities);
         foreach ($entities as $i => $entity) {
             $this->line(($i + 1) . ' из ' . $count);
-            $dto = (new DadataSource())->address($entity->address);
+            $dto = $this->getAddress($entity->address);
             if ($dto->isEmpty()) {
                 continue;
             }
@@ -33,5 +35,19 @@ class AddressData extends Command
             $entity->address_id = $address->id;
             $entity->save();
         }
+    }
+
+    /**
+     * @param string $str
+     *
+     * @return AddressDto|null
+     */
+    private function getAddress(string $str): AddressDto|null
+    {
+        $address = (new AddressRepository())->find($str);
+        if ($address) {
+            return AddressDtoMapper::byModel($address);
+        }
+        return (new DadataSource())->address($str);
     }
 }

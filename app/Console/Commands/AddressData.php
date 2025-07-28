@@ -23,7 +23,7 @@ class AddressData extends Command
      */
     public function handle(): void
     {
-        $entities = Entity::whereNotNull('address')->get();
+        $entities = Entity::whereNotNull('address')->whereNull('address_id')->get();
         $count = count($entities);
         foreach ($entities as $i => $entity) {
             $this->line(($i + 1) . ' из ' . $count);

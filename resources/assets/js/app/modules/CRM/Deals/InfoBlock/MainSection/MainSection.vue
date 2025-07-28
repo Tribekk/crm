@@ -116,7 +116,7 @@
       </template>
     </div>
     <!-- Агент по сделке -->
-    <agent-section v-if="deal.sourceType === DealSourceType.AGENTS.id" />
+    <agent-section v-if="deal.sourceType === DealSourceType.AGENTS.id || deal.sourceType === DealSourceType.AGENTS_ROP.id" />
     <!-- Контакты клиента -->
     <company-contacts-section />
     <!-- Контакты сделки -->
@@ -200,7 +200,7 @@ export default {
       this.deal.sourceChannel = this.deal.sourceType === DealSourceType.ENTRY.id
           ? DealSourceChannel.MANAGER.id
           : null;
-      this.dealAgentId = this.deal.sourceType === DealSourceType.AGENTS.id
+      this.dealAgentId = (this.deal.sourceType === DealSourceType.AGENTS.id || this.deal.sourceType === DealSourceType.AGENTS_ROP.id)
           ? (this.agents[0]?.id ?? null)
           : null;
     },

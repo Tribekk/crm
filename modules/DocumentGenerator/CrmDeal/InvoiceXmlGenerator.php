@@ -41,12 +41,16 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
           <СвЮЛУч ИННЮЛ="' . $this->getOrganizationInn() . '" КПП="' . $this->getOrganizationKpp() . '" НаимОрг="' . $this->getOrganizationFullName() . '"/>
         </ИдСв>
         <Адрес>
-          <АдрРФ КодРегион="' . $this->getCustomerRegionCode() . '"'
-            . $this->getOrganizationRegion()
+          <АдрРФ '
             . $this->getOrganizationPostalCode()
+            . $this->getOrganizationRegionCode()
+            . $this->getOrganizationRegion()
+            . $this->getOrganizationArea()
+            . $this->getOrganizationCity()
+            . $this->getOrganizationSettlement()
             . $this->getOrganizationStreet()
-            . $this->getOrganizationBuilding()
-            . $this->getOrganizationFrame()
+            . $this->getOrganizationHouse()
+            . $this->getOrganizationBlock()
             . $this->getOrganizationRoom() . '/>
         </Адрес>
       </СвПрод>
@@ -56,12 +60,16 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
           <СвЮЛУч ИННЮЛ="' . $this->getCustomerInn() . '" КПП="' . $this->getCustomerKpp() . '" НаимОрг="' . $this->getCustomerShortName() . '"/>
         </ИдСв>
         <Адрес>
-          <АдрРФ КодРегион="' . $this->getCustomerRegionCode() . '"'
-            . $this->getCustomerRegion()
+          <АдрРФ '
             . $this->getCustomerPostalCode()
+            . $this->getCustomerRegionCode()
+            . $this->getCustomerRegion()
+            . $this->getCustomerArea()
+            . $this->getCustomerCity()
+            . $this->getCustomerSettlement()
             . $this->getCustomerStreet()
-            . $this->getCustomerBuilding()
-            . $this->getCustomerFrame()
+            . $this->getCustomerHouse()
+            . $this->getCustomerBlock()
             . $this->getCustomerRoom() . '/>
         </Адрес>
       </СвПокуп>
@@ -212,9 +220,21 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     /**
      * @return string
      */
+    private function getOrganizationPostalCode(): string
+    {
+        return empty($this->deal->organization->entity->addressData->postal_code)
+            ? ''
+            : " Индекс=\"{$this->deal->organization->entity->addressData->postal_code}\"";
+    }
+
+    /**
+     * @return string
+     */
     private function getOrganizationRegionCode(): string
     {
-        return $this->deal->organization->entity->region_code ?? '';
+        return empty($this->deal->organization->entity->region_code)
+            ? ''
+            : " КодРегион=\"{$this->deal->organization->entity->region_code}\"";
     }
 
     /**
@@ -230,11 +250,31 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
     /**
      * @return string
      */
-    private function getOrganizationPostalCode(): string
+    private function getOrganizationArea(): string
     {
-        return empty($this->deal->organization->entity->addressData->postal_code)
+        return empty($this->deal->organization->entity->addressData->area_with_type)
             ? ''
-            : " Индекс=\"{$this->deal->organization->entity->addressData->postal_code}\"";
+            : " Район=\"{$this->deal->organization->entity->addressData->area_with_type}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getOrganizationCity(): string
+    {
+        return empty($this->deal->organization->entity->addressData->city_with_type)
+            ? ''
+            : " Город=\"{$this->deal->organization->entity->addressData->city_with_type}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getOrganizationSettlement(): string
+    {
+        return empty($this->deal->organization->entity->addressData->settlement_with_type)
+            ? ''
+            : " НаселПункт=\"{$this->deal->organization->entity->addressData->settlement_with_type}\"";
     }
 
     /**
@@ -242,23 +282,29 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationStreet(): string
     {
-        return empty($this->deal->organization->entity->addressData->street) ? '' : " Улица=\"{$this->deal->organization->entity->addressData->street}\"";
+        return empty($this->deal->organization->entity->addressData->street_with_type)
+            ? ''
+            : " Улица=\"{$this->deal->organization->entity->addressData->street_with_type}\"";
     }
 
     /**
      * @return string
      */
-    private function getOrganizationBuilding(): string
+    private function getOrganizationHouse(): string
     {
-        return empty($this->deal->organization->entity->addressData->building) ? '' : " Дом=\"{$this->deal->organization->entity->addressData->building}\"";
+        return empty($this->deal->organization->entity->addressData->house)
+            ? ''
+            : " Дом=\"{$this->deal->organization->entity->addressData->house}\"";
     }
 
     /**
      * @return string
      */
-    private function getOrganizationFrame(): string
+    private function getOrganizationBlock(): string
     {
-        return empty($this->deal->organization->entity->addressData->frame) ? '' : " Корпус=\"{$this->deal->organization->entity->addressData->frame}\"";
+        return empty($this->deal->organization->entity->addressData->block)
+            ? ''
+            : " Корпус=\"{$this->deal->organization->entity->addressData->block}\"";
     }
 
     /**
@@ -266,7 +312,11 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getOrganizationRoom(): string
     {
-        return empty($this->deal->organization->entity->addressData->room) ? '' : " Кварт=\"{$this->deal->organization->entity->addressData->room}\"";
+        return !empty($this->deal->organization->entity->addressData->flat)
+            ? " Кварт=\"{$this->deal->organization->entity->addressData->flat}\""
+            : (!empty($this->deal->organization->entity->addressData->room)
+                ? " Кварт=\"{$this->deal->organization->entity->addressData->room}\""
+                : '');
     }
 
     /**
@@ -302,7 +352,9 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getCustomerRegionCode(): string
     {
-        return $this->deal->customer->region_code ?? '';
+        return empty($this->deal->customer->region_code)
+            ? ''
+            : " КодРегион=\"{$this->deal->customer->region_code}\"";
     }
 
 
@@ -312,7 +364,39 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getCustomerRegion(): string
     {
-        return empty($this->deal->customer->addressData->region) ? '' : " НаимРегион=\"{$this->deal->customer->addressData->region}\"";
+        return empty($this->deal->customer->addressData->region_with_type)
+            ? ''
+            : " НаимРегион=\"{$this->deal->customer->addressData->region_with_type}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getCustomerArea(): string
+    {
+        return empty($this->deal->customer->addressData->area_with_type)
+            ? ''
+            : " Район=\"{$this->deal->customer->addressData->area_with_type}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getCustomerCity(): string
+    {
+        return empty($this->deal->customer->addressData->city_with_type)
+            ? ''
+            : " Город=\"{$this->deal->customer->addressData->city_with_type}\"";
+    }
+
+    /**
+     * @return string
+     */
+    private function getCustomerSettlement(): string
+    {
+        return empty($this->deal->customer->addressData->settlement_with_type)
+            ? ''
+            : " НаселПункт=\"{$this->deal->customer->addressData->settlement_with_type}\"";
     }
 
     /**
@@ -330,23 +414,31 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getCustomerStreet(): string
     {
-        return empty($this->deal->customer->addressData->street) ? '' : " Улица=\"{$this->deal->customer->addressData->street}\"";
+        return empty($this->deal->customer->addressData->street_with_type)
+            ? ''
+            : " Улица=\"{$this->deal->customer->addressData->street_with_type}\"";
     }
 
     /**
      * @return string
      */
-    private function getCustomerBuilding(): string
+    private function getCustomerHouse(): string
     {
-        return empty($this->deal->customer->addressData->building) ? '' : " Дом=\"{$this->deal->customer->addressData->building}\"";
+
+        return empty($this->deal->customer->addressData->house)
+            ? ''
+            : " Дом=\"{$this->deal->customer->addressData->house}\"";
     }
 
     /**
      * @return string
      */
-    private function getCustomerFrame(): string
+    private function getCustomerBlock(): string
     {
-        return empty($this->deal->customer->addressData->frame) ? '' : " Корпус=\"{$this->deal->customer->addressData->frame}\"";
+
+        return empty($this->deal->customer->addressData->block)
+            ? ''
+            : " Корпус=\"{$this->deal->customer->addressData->block}\"";
     }
 
     /**
@@ -354,7 +446,12 @@ class InvoiceXmlGenerator extends BaseXmlGenerator
      */
     private function getCustomerRoom(): string
     {
-        return empty($this->deal->customer->addressData->room) ? '' : " Кварт=\"{$this->deal->customer->addressData->room}\"";
+
+        return !empty($this->deal->customer->addressData->flat)
+            ? " Кварт=\"{$this->deal->customer->addressData->flat}\""
+            : (!empty($this->deal->customer->addressData->room)
+                ? " Кварт=\"{$this->deal->customer->addressData->room}\""
+                : '');
     }
 
     /**

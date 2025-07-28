@@ -56,13 +56,15 @@
         Отменить
       </button>
     </div>
-    <div v-else-if="duplicate" class="text-left p-4 bg-warning fixed bottom-0 w-max flex gap-2 actions-panel justify-end">
-      <div>Такой агент уже существует</div>
+    <div
+      v-else-if="duplicate"
+      class="bg-warning border-t border-gray-200 px-4 py-3 flex items-center gap-2"
+    >
       <router-link
         :to="{name: 'agent', params: {id: duplicate.id}}"
-        class="btn-sm bg-white text-black"
+        class="btn-link text-black"
       >
-        Перейти к агенту
+        Такой агент уже существует
       </router-link>
     </div>
   </div>

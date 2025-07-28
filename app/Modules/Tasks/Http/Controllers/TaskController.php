@@ -44,6 +44,7 @@ class TaskController extends Controller
      * @param TasksService      $service
      *
      * @return JsonResponse
+     * @throws UnacceptableStatusException
      */
     public function create(CreateTaskRequest $request, TasksService $service): JsonResponse
     {

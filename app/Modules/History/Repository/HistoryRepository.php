@@ -22,7 +22,6 @@ class HistoryRepository
             ->merge($deal->company->events ?? new Collection())
             ->merge($deal->company->entity->events ?? new Collection())
             ->merge($deal->comments()->with(['user', 'files'])->get() ?? new Collection());
-
         $tasks = $deal->tasks()->with(['responsibleUser', 'type'])->get();
 
         $tasksHistory = new Collection();

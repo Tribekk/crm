@@ -4,8 +4,10 @@
       <deal-created v-if="record.event === CrmEventEnum.DEAL_CREATED.id" :record="record"/>
       <deal-updated v-else-if="record.event === CrmEventEnum.DEAL_UPDATED.id" :record="record"/>
       <deal-comment v-else-if="record.event === CrmEventEnum.DEAL_COMMENT.id" :record="record"/>
+      <deal-commission-updated v-else-if="record.event === CrmEventEnum.DEAL_COMMISSION_UPDATED.id" :record="record"/>
       <company-created v-else-if="record.event === CrmEventEnum.COMPANY_CREATED.id" :record="record"/>
       <company-updated v-else-if="record.event === CrmEventEnum.COMPANY_UPDATED.id" :record="record"/>
+      <company-comment v-else-if="record.event === CrmEventEnum.COMPANY_COMMENT.id" :record="record"/>
       <company-comment v-else-if="record.event === CrmEventEnum.COMPANY_COMMENT.id" :record="record"/>
       <template v-else>
         {{ record }}
@@ -23,10 +25,13 @@ import DealCreated from "@app/modules/CRM/_components/HistoryRecord/Deal/DealCre
 import CompanyComment from "@app/modules/CRM/_components/HistoryRecord/Company/CompanyComment.vue";
 import CompanyCreated from "@app/modules/CRM/_components/HistoryRecord/Company/CompanyCreated.vue";
 import CompanyUpdated from "@app/modules/CRM/_components/HistoryRecord/Company/CompanyUpdated.vue";
+import DealCommissionUpdated from "@app/modules/CRM/_components/HistoryRecord/Deal/DealCommissionUpdated.vue";
 
 export default {
   name: "History",
-  components: {CompanyUpdated, CompanyCreated, CompanyComment, DealCreated, DealUpdated, DealComment},
+  components: {
+    DealCommissionUpdated,
+    CompanyUpdated, CompanyCreated, CompanyComment, DealCreated, DealUpdated, DealComment},
   data() {
     return {}
   },

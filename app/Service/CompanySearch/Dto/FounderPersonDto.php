@@ -18,4 +18,5 @@ class FounderPersonDto implements Arrayable
     public string|null $documentDate = null;
     public string|null $documentCode = null;
     public string|null $documentIssued = null;
+    public string|null $birthDate = null;
 }

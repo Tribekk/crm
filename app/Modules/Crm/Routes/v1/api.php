@@ -71,12 +71,12 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
 
             Route::prefix('comments')->name('crm.deal.comments.')->group(static function () {
                 Route::get('/', [DealCommentController::class, 'index'])->name('deal-comments');
-                Route::post('/', [DealCommentController::class, 'store'])->name('deal-comment-create')->middleware(['permissions:deal.write']);
+                Route::post('/', [DealCommentController::class, 'store'])->name('deal-comment-create');
                 Route::prefix('/{comment}')->middleware(['access-to-deal'])->group(static function () {
-                    Route::put('/', [DealCommentController::class, 'update'])->name('deal-comment-update')->middleware(['permissions:deal.write']);
-                    Route::post('/upload', [DealCommentController::class, 'upload'])->name('deal-comment-upload')->middleware(['permissions:deal.write']);
+                    Route::put('/', [DealCommentController::class, 'update'])->name('deal-comment-update');
+                    Route::post('/upload', [DealCommentController::class, 'upload'])->name('deal-comment-upload');
                     Route::get('/files/{file}', [DealCommentController::class, 'download'])->name('deal-comment-file');
-                    Route::delete('/files/{file}', [DealCommentController::class, 'deleteFile'])->name('deal-comment-file-delete')->middleware(['permissions:deal.write']);
+                    Route::delete('/files/{file}', [DealCommentController::class, 'deleteFile'])->name('deal-comment-file-delete');
                 });
             });
 

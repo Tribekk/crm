@@ -82,6 +82,7 @@ const getDefaultState = () => {
       documentIssued: null,
       documentNumber: null,
       documentSeries: null,
+      birthDate: null,
       firstName: null,
       inn: null,
       lastName: null,
@@ -207,6 +208,7 @@ export default {
     loadDealHistory({getters, commit}) {
       if (!getters.deal.id) {
         commit('fillDealHistory', [])
+        debugger
         return
       }
       return ApiHistoryService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));

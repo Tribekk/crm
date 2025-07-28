@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Deal\Http\Resources;
+namespace App\Http\Resources\Entity\Founder;
 
 use App\Models\Person;
 use Illuminate\Http\Request;
@@ -28,6 +28,7 @@ class FounderPersonResource extends JsonResource
             'documentDate' => $this->person->document_date,
             'documentCode' => $this->person->document_code,
             'documentIssued' => $this->person->document_issued,
+            'birthDate' => $this->person->birth_date,
         ];
     }
 }

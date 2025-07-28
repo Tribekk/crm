@@ -1,5 +1,5 @@
 <template>
-  <div id="dealRightSection" class="p-4 pt-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
+  <div class="p-4 pt-4 flex flex-col w-full border border-gray-300 right-block gap-2 overflow-y-auto">
     <right-block-menu @change="selectSection" />
     <template v-if="currentSection === 'history'">
       <right-block-history v-if="currentSection === 'history'" />
@@ -12,7 +12,7 @@
   </div>
 </template>
 <script>
-import {mapGetters} from "vuex";
+import {mapActions, mapGetters} from "vuex";
 import {format} from "date-fns";
 import RightBlockMenu from "@app/modules/CRM/Deals/RightBlock/RightBlockMenu.vue";
 import RightBlockMail from "@app/modules/CRM/Deals/RightBlock/Mail/RightBlockMail.vue";
@@ -21,6 +21,7 @@ import RightBlockTask from "@app/modules/CRM/Deals/RightBlock/Task/RightBlockTas
 import RightBlockHistory from "@app/modules/CRM/Deals/RightBlock/History/RightBlockHistory.vue";
 import RightBlockActions from "@app/modules/CRM/Deals/RightBlock/History/RightBlockActions.vue";
 import RightBlockCalculator from "@app/modules/CRM/Deals/RightBlock/Calculator/RightBlockCalculator.vue";
+import Vue from "vue";
 
 export default {
   name: "RightBlock",
@@ -58,6 +59,7 @@ export default {
   methods: {
     selectSection(section) {
       this.currentSection = section;
+      Vue.nextTick(() => this.$emit('select', section))
     },
   }
 }

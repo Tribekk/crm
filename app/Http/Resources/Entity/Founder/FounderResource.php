@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Deal\Http\Resources;
+namespace App\Http\Resources\Entity\Founder;
 
 use App\Models\Entity\EntityFounder;
 use Illuminate\Http\Request;

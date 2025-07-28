@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Crm\Modules\Deal\Http\Resources;
+namespace App\Http\Resources\Entity\Director;
 
 use App\Models\Person;
 use Illuminate\Http\Request;
@@ -21,6 +21,7 @@ class DirectorPersonResource extends JsonResource
             'lastName' => $this->person->last_name,
             'firstName' => $this->person->first_name,
             'middleName' => $this->person->middle_name,
+            'birthDate' => $this->person->birth_date,
         ];
     }
 }

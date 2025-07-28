@@ -11,15 +11,15 @@
 
       <!-- Левая часть -->
       <div class="left-modal-section">
-        <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
+        <ui-widget-card bg="bg-gray-soft" class="w-full">
           <info-block/>
         </ui-widget-card>
       </div>
 
       <!-- Правая часть -->
-      <div class="right-modal-section">
-        <ui-widget-card bg="bg-gray-soft" class="w-full h-full">
-          <right-block/>
+      <div id="dealRightSection" class="right-modal-section">
+        <ui-widget-card bg="bg-gray-soft" class="w-full">
+          <right-block @select="selectSection"/>
         </ui-widget-card>
       </div>
     </div>
@@ -54,7 +54,7 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('list/loadDepartments')
+    this.$store.dispatch('list/loadDepartments');
   },
   async mounted() {
     this.fillDealFromBlueprint()
@@ -66,12 +66,18 @@ export default {
       loadDeal: 'deal/loadDeal',
       loadDealMails: 'deal/loadDealMails',
       loadDealCalls: 'deal/loadDealCalls',
+      loadDealHistory: 'deal/loadDealHistory',
     }),
     ...mapMutations({
       fillDealFromBlueprint: 'deal/fillDealFromBlueprint',
       resetStore: 'deal/reset',
       fillDeal: 'deal/fillDeal',
     }),
+    scrollToBottom() {
+      const section = document.getElementById("dealRightSection")
+      const content = section.querySelector('.ui-widget-card')
+      content.scrollTop = content.scrollHeight
+    },
     centrifuge() {
       const endpoint = `${import.meta.env.VITE_APP_BROADCAST_HOST || 'ws://localhost:8000'}/connection/websocket`;
 
@@ -148,6 +154,12 @@ export default {
       deal.department =  { id: this.departmentId };
       this.fillDeal(deal)
     },
+    selectSection(section) {
+      if (section !== 'tasks' && section !== 'history') {
+        return
+      }
+      this.scrollToBottom()
+    },
   },
   beforeDestroy() {
     this.resetStore()
@@ -157,10 +169,11 @@ export default {
       immediate: true,
       async handler(dealId) {
         if (!this.isNewDeal && dealId) {
-          await this.loadDeal(dealId)
-          await this.loadDealMails(dealId)
-          await this.loadDealCalls(dealId)
-          await this.loadBoard(this.deal.board.id)
+          await this.loadDeal(dealId);
+          await this.loadDealMails(dealId);
+          await this.loadDealCalls(dealId);
+          await this.loadBoard(this.deal.board.id);
+          this.loadDealHistory().then(() => this.scrollToBottom());
           this.centrifuge();
         }
       }

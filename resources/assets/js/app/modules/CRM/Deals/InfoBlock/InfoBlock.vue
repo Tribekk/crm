@@ -205,7 +205,6 @@ export default {
       fillDeal: 'deal/fillDeal',
     }),
     ...mapActions({
-      loadDealHistory: 'deal/loadDealHistory',
       loadDealMails: 'deal/loadDealMails',
       loadDealCalls: 'deal/loadDealCalls',
       saveDeal: 'deal/saveDeal',
@@ -267,7 +266,6 @@ export default {
         return handleRequestException(e, this.$toast, true)
       }
       this.$toast.success('Успешно')
-      await this.loadDealHistory()
       await this.loadDealMails(this.deal.id)
       await this.loadDealCalls(this.deal.id)
       if (!!this.$refs.accountingDocumentsSection) {
@@ -288,14 +286,12 @@ export default {
         if (!this.isNewDeal) return
         this.section = 'MainSection';
         this.fillDealFromBlueprint()
-        await this.loadDealHistory()
       }
     },
     'deal.id': {
       immediate: true,
       async handler() {
         this.section = 'MainSection';
-        await this.loadDealHistory()
       }
     },
     'deal.state': {

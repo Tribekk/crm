@@ -1,6 +1,6 @@
 <template>
   <div>
-    <company-search v-model="value.inn" @input="companyOnChange" :disabled="readonly"/>
+    <company-search v-model="value.inn" @update="companyOnChange" :disabled="readonly"/>
     <div class="px-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400 flex items-center">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
       <div class="col-span-2">

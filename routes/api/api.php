@@ -70,7 +70,7 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
             Route::prefix('{contact}')
                 ->middleware(['permissions:company.read', 'permissions:company.read.contact', 'access-to-contact'])
                 ->group(function () {
-                    Route::get('/', [ContactController::class, 'get']);
+                    Route::get('/', [ContactController::class, 'show']);
                     Route::get('/deals', [ContactController::class, 'getDeals']);
                     Route::patch('/', [ContactController::class, 'update'])->middleware(['permissions:company.write', 'access-to-contact:write']);
                 });

@@ -115,7 +115,7 @@
           <div class="p-4 mt-2 grid grid-cols-3 gap-2">
             <div class="col-span-3 text-gray-400 my-2 font-bold">Организация агента</div>
           </div>
-          <company-search v-model="entity.inn" @input="companyOnChange"/>
+          <company-search v-model="entity.inn" @update="companyOnChange"/>
           <div class="p-4 mt-2 grid grid-cols-3 gap-2">
             <div class="col-span-1 text-gray-400">{{ isIP ? 'ОГРНИП' : 'ОГРН' }}</div>
             <div class="col-span-2">

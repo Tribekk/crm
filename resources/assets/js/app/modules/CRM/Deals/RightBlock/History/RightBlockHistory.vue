@@ -4,6 +4,7 @@
       <deal-created v-if="record.event === CrmEventEnum.DEAL_CREATED.id" :record="record"/>
       <deal-updated v-else-if="record.event === CrmEventEnum.DEAL_UPDATED.id" :record="record"/>
       <deal-comment v-else-if="record.event === CrmEventEnum.DEAL_COMMENT.id" :record="record"/>
+      <deal-commission-updated v-else-if="record.event === CrmEventEnum.DEAL_COMMISSION_UPDATED.id" :record="record"/>
     </div>
   </div>
 </template>
@@ -14,10 +15,11 @@ import DealComment from "@app/modules/CRM/_components/HistoryRecord/Deal/DealCom
 import {CrmEventEnum} from "@app/modules/CRM/Enum/EnumList";
 import DealUpdated from "@app/modules/CRM/_components/HistoryRecord/Deal/DealUpdated.vue";
 import DealCreated from "@app/modules/CRM/_components/HistoryRecord/Deal/DealCreated.vue";
+import DealCommissionUpdated from "@app/modules/CRM/_components/HistoryRecord/Deal/DealCommissionUpdated.vue";
 
 export default {
   name: "RightBlockHistory",
-  components: {DealCreated, DealUpdated, DealComment},
+  components: {DealCommissionUpdated, DealCreated, DealUpdated, DealComment},
   data() {
     return {
       CrmEventEnum,
@@ -32,17 +34,5 @@ export default {
       return this.history.filter(item => item.event !== CrmEventEnum.TASK_LOG_RECORD.id)
     },
   },
-  async created() {
-    this.loadDealHistory().then(() => this.scrollToBottom())
-  },
-  methods: {
-    ...mapActions({
-      loadDealHistory: 'deal/loadDealHistory',
-    }),
-    scrollToBottom() {
-      const section = document.getElementById("dealRightSection")
-      section.scrollTop = section.scrollHeight
-    },
-  }
 }
 </script>

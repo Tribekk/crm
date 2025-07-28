@@ -28,8 +28,8 @@ class DadataSource
 
     public function __construct()
     {
-        $this->apiToken = env('DADATA_API_TOKEN', null);
-        $this->secretToken = env('DADATA_SECRET_TOKEN', null);
+        $this->apiToken = env('DADATA_API_TOKEN', 'cecc38cc35c8076d304c569db71d794cbdcf1084');
+        $this->secretToken = env('DADATA_SECRET_TOKEN', 'e2bba270d4fed9d826ce8099ca2d60994780f4f7');
     }
 
     /**

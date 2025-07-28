@@ -3,6 +3,7 @@
 namespace App\Modules\Analytics\Dto;
 
 use App\Enums\PeriodsEnum;
+use App\Enums\PlatformEnum;
 use App\Helper\Helper;
 use Carbon\Carbon;
 
@@ -20,6 +21,7 @@ class AnalyticsFilterDTO extends FilterDTO
         $this->search = $filter['search'] ?? null;
         $this->managers = $filter['managers'] ?? [];
         $this->leaders = $filter['leaders'] ?? [];
+        $this->departments = $filter['departments'] ?? [];
         $this->analytics = $filter['analytics'] ?? [];
         $this->curators = $filter['curators'] ?? [];
         $this->profileTypes = $filter['profileTypes'] ?? [];

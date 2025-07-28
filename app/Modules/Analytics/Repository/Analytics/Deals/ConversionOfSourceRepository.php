@@ -28,29 +28,34 @@ class ConversionOfSourceRepository extends GroupByDepartmentsRepository
      */
     public function analytics(FilterDTO $filter, SortDTO|null $sort = null): array
     {
+        $sources = $filter->getImplodePlatformTypes();
+        $departments = $filter->getImplodeDepartments();
+
         $query = "WITH deals as (
                 SELECT crm_deals.manager_user_id as manager_id,
                     crm_deals.department_id as department_id,
                     COUNT(crm_deals.id) as count,
                     SUM(crm_deals.exec_sum) as exec_sum,
                     SUM(crm_deals.preliminary_budget) as preliminary_budget
-                FROM crm_deals ";
-        if (!empty($filter->getPlatformTypes())) {
-            $sources = $filter->getImplodePlatformTypes();
-            $query .= "JOIN (
+                FROM crm_deals
+                JOIN (
                     SELECT deal_id FROM crm_deal_agents
                     JOIN agents ON agents.id = crm_deal_agents.agent_id
-                    WHERE agents.platform IN ($sources)
-                    GROUP BY deal_id
-                ) as deal_agents ON deal_agents.deal_id = crm_deals.id ";
+                    WHERE agents.platform IS NOT NULL ";
+        if (!empty($filter->getPlatformTypes())) {
+            $query .= "AND agents.platform IN ($sources) ";
         }
+        $query .= "GROUP BY deal_id) as deal_agents ON deal_agents.deal_id = crm_deals.id ";
 
         $query .= "WHERE crm_deals.deleted_at IS NULL
                     AND crm_deals.created_at >= :from
                     AND crm_deals.created_at <= :to
                     AND crm_deals.manager_user_id IS NOT NULL
-                    AND crm_deals.department_id IS NOT NULL
-                GROUP BY crm_deals.manager_user_id, crm_deals.department_id
+                    AND crm_deals.department_id IS NOT NULL ";
+        if (!empty($filter->getDepartments())) {
+            $query .= "AND crm_deals.department_id IN ($departments) ";
+        }
+        $query .= "GROUP BY crm_deals.manager_user_id, crm_deals.department_id
             ),
 
             paid_deals as (
@@ -59,25 +64,29 @@ class ConversionOfSourceRepository extends GroupByDepartmentsRepository
                         COUNT(crm_deals.id) as count,
                         SUM(crm_deals.exec_sum) as exec_sum,
                         SUM(crm_deals.preliminary_budget) as preliminary_budget
-                    FROM crm_deals ";
-        if (!empty($filter->getPlatformTypes())) {
-            $sources = $filter->getImplodePlatformTypes();
-            $query .= "JOIN (
+                    FROM crm_deals
+                    JOIN (
                     SELECT deal_id FROM crm_deal_agents
                     JOIN agents ON agents.id = crm_deal_agents.agent_id
-                    WHERE agents.platform IN ($sources)
-                    GROUP BY deal_id
-                ) as deal_agents ON deal_agents.deal_id = crm_deals.id ";
+                    WHERE agents.platform IS NOT NULL ";
+
+        if (!empty($filter->getPlatformTypes())) {
+            $query .= "AND agents.platform IN ($sources) ";
         }
+        $query .= "GROUP BY deal_id) as deal_agents ON deal_agents.deal_id = crm_deals.id ";
 
         $query .= " JOIN crm_states ON crm_deals.state_id = crm_states.id
                     WHERE crm_deals.deleted_at IS NULL
                         AND crm_deals.created_at >= :from
                         AND crm_deals.created_at <= :to
                         AND crm_deals.manager_user_id IS NOT NULL
-                        AND crm_deals.department_id IS NOT NULL
-                        AND crm_states.name = 'PAID'
+                        AND crm_deals.department_id IS NOT NULL ";
+        if (!empty($filter->getDepartments())) {
+            $query .= "AND crm_deals.department_id IN ($departments) ";
+        }
+        $query .= "AND crm_states.name = 'PAID'
                     GROUP BY crm_deals.manager_user_id, crm_deals.department_id)
+
            SELECT users.fio as title,
                users.id as id,
                departments.id as department_id,

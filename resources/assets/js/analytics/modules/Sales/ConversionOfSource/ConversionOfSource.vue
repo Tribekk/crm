@@ -8,6 +8,7 @@
 
     <div class="flex flex-wrap gap-2 mt-4">
       <platform-type-filter @change="filterChange" />
+      <department-filter @change="filterChange" />
     </div>
 
     <div class="mt-6">
@@ -31,10 +32,12 @@ import LeaderFilter from "@/js/analytics/components/LeaderFilter.vue";
 import ManagerFilter from "@/js/analytics/components/ManagerFilter.vue";
 import IssuedChannelFilter from "@/js/analytics/components/IssuedChannelFilter.vue";
 import PlatformTypeFilter from "@/js/analytics/components/PlatformTypeFilter.vue";
+import DepartmentFilter from "@/js/analytics/components/DepartmentFilter.vue";
 
 export default {
   name: "ConversionOfSource",
   components: {
+    DepartmentFilter,
     PlatformTypeFilter,
     IssuedChannelFilter,
     ManagerFilter,

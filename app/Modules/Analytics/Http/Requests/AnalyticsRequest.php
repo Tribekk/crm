@@ -30,6 +30,7 @@ class AnalyticsRequest extends FormRequest
             'filter.period.type' => ['required', 'string', Rule::in(PeriodsEnum::plain())],
             'filter.managers' => ['nullable', 'array'],
             'filter.leaders' => ['nullable', 'array'],
+            'filter.departments' => ['nullable', 'array'],
             'filter.analytics' => ['nullable', 'array'],
             'filter.curators' => ['nullable', 'array'],
             'filter.profileTypes' => ['nullable', 'array'],

@@ -15,6 +15,7 @@ class FilterDTO
     protected array $managers = [];
 
     protected array $leaders = [];
+    protected array $departments = [];
     protected array $analytics = [];
     protected array $curators = [];
     protected array $profileTypes = [];
@@ -63,6 +64,11 @@ class FilterDTO
         return $this->leaders;
     }
 
+    public function getDepartments(): array
+    {
+        return $this->departments;
+    }
+
     public function getAnalytics(): array
     {
         return $this->analytics;
@@ -96,6 +102,11 @@ class FilterDTO
     public function getImplodeLeaders(): string
     {
         return implode(',', array_map(fn($item) => "'$item'", $this->leaders));
+    }
+
+    public function getImplodeDepartments(): string
+    {
+        return implode(',', array_map(fn($item) => "'$item'", $this->departments));
     }
 
     public function getImplodeAnalytics(): string

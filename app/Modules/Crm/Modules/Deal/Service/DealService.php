@@ -174,6 +174,7 @@ readonly class DealService
         $deal->source_type = $dto->sourceType;
         $deal->source_channel = $dto->sourceChannel;
         $deal->not_targeted = $dto->notTargeted;
+        $deal->is_returned = $dto->isReturned;
         $deal->issued_channel = $dto->issuedChannel;
         $deal->issued_bank = $dto->issuedBank;
         $deal->profile_type = $dto->profileType;

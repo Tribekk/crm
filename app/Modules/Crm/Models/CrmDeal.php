@@ -53,6 +53,7 @@ use Illuminate\Support\Collection;
  * @property ?DealProductPurpose                        $product_purpose          Тип продукта
  * @property ?DealSourceType                            $source_type              Источник
  * @property ?DealSourceChannel                         $source_channel           Канал источника
+ * @property boolean                                    $is_returned              Признак: вернувшийся
  * @property boolean                                    $not_targeted             Признак: не целевой (для Источника - "Вход")
  * @property ?string                                    $refusal_reason           Причина отказа
  * @property ?string                                    $department_id            Отдел
@@ -117,6 +118,7 @@ class CrmDeal extends Model implements EventableInterface
         'product_purpose' => DealProductPurpose::class,
         'source_type' => DealSourceType::class,
         'source_channel' => DealSourceChannel::class,
+        'is_returned' => 'boolean',
         'not_targeted' => 'boolean',
         'issued_channel' => DealIssuedChannel::class,
         'warranty_end_date' => 'datetime:Y-m-d',

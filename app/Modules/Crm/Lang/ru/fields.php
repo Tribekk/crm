@@ -19,6 +19,7 @@ return [
     'source_type' => 'Источник',
     'source_channel' => 'Канал источника',
     'not_targeted' => 'Признак: не целевой',
+    'is_returned' => 'Признак: вернувшийся',
     'refusal_reason' => 'Причина отказа',
     'has_been_in_analytics' => 'Признак: была в отделе аналитики',
     'planned_date' => 'Планируемая дата',

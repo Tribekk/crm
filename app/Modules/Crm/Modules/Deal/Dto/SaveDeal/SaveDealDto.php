@@ -28,6 +28,7 @@ class SaveDealDto implements Arrayable
     public ?string $sourceType = null;
     public ?string $sourceChannel = null;
     public ?bool $notTargeted = null;
+    public ?bool $isReturned = null;
     public ?string $issuedChannel = null;
     public ?string $issuedBank = null;
     public ?string $profileType = null;

@@ -2,7 +2,7 @@
   <div class="p-4 mt-2 grid grid-cols-3 gap-2 calculator-scroll">
     <div class="col-span-1 text-gray-400 flex items-center">№ Закупки</div>
     <div class="col-span-2">
-      <input v-model="form.procurementNumber" placeholder="Введите номер закупки" />
+      <input v-model="form.procurementNumber" placeholder="Введите номер закупки" type="text"/>
     </div>
 
     <div class="col-span-1 text-gray-400 flex items-center">Сумма гарантии</div>

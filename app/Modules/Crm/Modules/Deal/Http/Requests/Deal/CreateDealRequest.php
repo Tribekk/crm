@@ -81,7 +81,7 @@ class CreateDealRequest extends FormRequest
             'beneficiary.kpp' => ['nullable', 'string'],
             'beneficiary.ogrn' => ['nullable', 'string'],
             'procurementObject' => ['nullable', 'string'],
-            'isFrameworkAgreement' => ['boolean'],
+            'isFrameworkAgreement' => ['nullable', 'boolean'],
             'frameworkAgreementNumber' => ['nullable', 'string'],
             'frameworkAgreementDate' => ['nullable', 'string'],
             'commission' => ['required', 'array'],

@@ -73,6 +73,9 @@ class DealFullResource extends JsonResource
             'accountingComment' => $this->deal->accounting_comment,
             'accountingPackage' => $this->deal->accounting_package,
             'contacts' => ContactResource::collection($this->deal->getAllowedContacts($user)),
+            'isFrameworkAgreement' => $this->deal->is_framework_agreement,
+            'frameworkAgreementNumber' => $this->deal->framework_agreement_number,
+            'frameworkAgreementDate' => $this->deal->framework_agreement_date ? $this->deal->framework_agreement_date->format('Y-m-d') : null,
             // Для сокетов
             'tokenPublic' => $token['public'],
             'tokenPrivate' => $token['private'],

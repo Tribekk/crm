@@ -192,6 +192,9 @@ readonly class DealService
         $deal->purchase_contract_number = $dto->purchaseContractNumber;
         $deal->accounting_comment = $dto->accountingComment;
         $deal->accounting_package = $dto->accountingPackage;
+        $deal->is_framework_agreement = $dto->isFrameworkAgreement;
+        $deal->framework_agreement_number = $dto->frameworkAgreementNumber;
+        $deal->framework_agreement_date = $dto->frameworkAgreementDate;
         $deal = $this->customerUpdate($deal, $dto);
         $deal = $this->beneficiaryUpdate($deal, $dto);
         $deal = DealStateService::stateUpdate($deal, $dto);

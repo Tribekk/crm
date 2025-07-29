@@ -76,6 +76,9 @@ use Illuminate\Support\Collection;
  * @property string                                     $customer_id              ИД заказчика
  * @property string|null                                $accounting_comment       Комментарий бухгалтерии
  * @property DocumentPackageEnum|null                   $accounting_package       Какой пакет формировать для бухгалтерских документов
+ * @property boolean                                    $is_framework_agreement   Признак: рамочный договор
+ * @property ?string                                    $framework_agreement_number Номер рамочного договора
+ * @property ?Carbon                                    $framework_agreement_date   Дата рамочного договора
  *
  * @property-read CrmState                              $state
  * @property-read CrmCompany                            $company
@@ -125,6 +128,8 @@ class CrmDeal extends Model implements EventableInterface
         'planned_date' => 'datetime:Y-m-d',
         'paid_for' => 'datetime:Y-m-d',
         'accounting_package' => DocumentPackageEnum::class,
+        'is_framework_agreement' => 'boolean',
+        'framework_agreement_date' => 'datetime:Y-m-d',
     ];
 
     protected static function newFactory(): Factory

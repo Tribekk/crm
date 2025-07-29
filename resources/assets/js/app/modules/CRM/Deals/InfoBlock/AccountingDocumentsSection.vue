@@ -185,20 +185,50 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
-        Банки выдачи
-      </div>
-      <div class="col-span-2">
+      <div class="col-span-3">
         <textarea
           v-model="deal.issuedBank"
           :disabled="!isEditable"
           class="form-control mt-2 w-full"
           row="2"
+          placeholder="Банки выдачи"
         />
       </div>
     </div>
     <template v-if="!!originalDeal.organizationId">
       <hr/>
+      <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+        <div class="col-span-1 text-gray-400 flex items-center">
+          Рамочный договор
+        </div>
+        <div class="col-span-2">
+          <yo-checkbox
+            v-model="deal.isFrameworkAgreement"
+            class="col-span-2"
+            :disabled="!isEditable"
+          />
+        </div>
+        <template v-if="deal.isFrameworkAgreement">
+          <div class="col-span-1 text-gray-400 flex items-center">Номер договора *</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.frameworkAgreementNumber"
+              placeholder="Введите номер"
+              :disabled="!isEditable"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400 flex items-center">Дата договора *</div>
+          <div class="col-span-2">
+            <yo-date-picker
+              v-model="deal.frameworkAgreementDate"
+              format="DD.MM.YYYY"
+              placeholder="дд.мм.гггг"
+              position="right"
+              :disabled="!isEditable"
+            />
+          </div>
+        </template>
+      </div>
       <div
         v-for="document in documents"
         class="p-4 mt-2 grid grid-cols-3 gap-2 items-center"
@@ -286,10 +316,12 @@ import KppInput from "@app/components/KppInput.vue";
 import ApiAgentService from "@/js/api/AgentService";
 import ApiListService from "@/js/api/List/ListService";
 import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
   name: "AccountingDocumentsSection",
   components: {
+    YoDatePicker,
     CompanySearch,
     KppInput,
     YoFile,

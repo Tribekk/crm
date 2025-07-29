@@ -57,4 +57,7 @@ class SaveDealDto implements Arrayable
 
     /** @var Collection<ContactDto> */
     public Collection $contacts;
+    public bool $isFrameworkAgreement = false;
+    public string|null $frameworkAgreementNumber = null;
+    public string|null $frameworkAgreementDate = null;
 }

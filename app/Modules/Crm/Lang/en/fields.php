@@ -55,4 +55,7 @@ return [
     'income_leader_by_commission' => 'Доход руководителя от комиссии',
     'net_income_by_commission' => 'Чистый доход от комиссии',
     'is_budget_empty' => 'Признак: ананас не задан',
+    'is_framework_agreement' => 'Признак: рамочный договор',
+    'framework_agreement_number' => 'Номер рамочного договора',
+    'framework_agreement_date' => 'Дата рамочного договора',
 ];

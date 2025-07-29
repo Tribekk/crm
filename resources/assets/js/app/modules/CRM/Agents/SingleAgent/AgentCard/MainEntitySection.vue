@@ -126,17 +126,17 @@ export default {
     },
     loadBankByBik() {
       this.$loader.show()
-      this.$server.get('/bank/search/' + this.value.bank_bik).then(response => {
+      this.$server.get('/bank/search/' + this.value.bankBik).then(response => {
         this.$emit('change', {
           ...this.value,
-          bank_name: response.data?.data?.name ?? null,
-          bank_correspondent_account: response.data?.data?.ks ?? null,
+          bankName: response.data?.data?.name ?? null,
+          bankCorrespondentAccount: response.data?.data?.ks ?? null,
         })
       }).catch(() => {
         this.$emit('change', {
           ...this.value,
-          bank_name: null,
-          bank_correspondent_account: null,
+          bankName: null,
+          bankCorrespondentAccount: null,
         })
       }).finally(() => this.$loader.hide());
     },

@@ -29,7 +29,7 @@ readonly class DealAccountingDocumentService
     public function allByDeal(CrmDeal $deal): Collection
     {
         $this->generateService->generateAllByDeal($deal);
-        return collect($this->repository->getDocuments())->map(function (Document $document) use ($deal) {
+        return collect($this->repository->getDocuments($deal))->map(function (Document $document) use ($deal) {
             $document->items = $document->items($deal->id, 'crm_deal_id');
             return $document;
         });

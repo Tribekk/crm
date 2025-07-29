@@ -62,11 +62,17 @@ class DealAccountingDocumentRepository extends AbstractRepository
     /**
      * @return Collection
      */
-    public function getDocuments(): Collection
+    public function getDocuments(CrmDeal $deal): Collection
     {
-        return Document::where('object', CrmDealAccountingDocument::class)
-            ->orderBy('priority')
-            ->get();
+        $query = Document::where('object', CrmDealAccountingDocument::class);
+        if ($deal->is_framework_agreement) {
+            $query->where(function ($query) {
+                $query->whereNull('rule_framework_agreement');
+                $query->orWhere('rule_framework_agreement', false);
+            });
+        }
+        $query->orderBy('priority');
+        return $query->get();
     }
 
     /**

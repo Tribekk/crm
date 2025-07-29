@@ -57,10 +57,25 @@ readonly class DealAccountingDocumentGenerateRuleService
      */
     public function checkRule(CrmDeal $deal, DocumentGenerator $generator): bool
     {
-        return $this->checkRuleHasClientAndCustomerAndExecutor($deal)
+        return $this->checkRuleFrameworkAgreement($deal, $generator)
+            && $this->checkRuleHasClientAndCustomerAndExecutor($deal)
             && $this->checkRuleLegalForm($deal, $generator)
             && $this->checkRuleOrganization($deal, $generator)
             && $this->checkRulePackages($deal, $generator);
+    }
+
+    /**
+     * Проверка правила: рамочный договор
+     *
+     * @param CrmDeal           $deal
+     * @param DocumentGenerator $generator
+     *
+     * @return bool
+     */
+    private function checkRuleFrameworkAgreement(CrmDeal $deal, DocumentGenerator $generator): bool
+    {
+        return !$deal->is_framework_agreement
+            || !$generator->document->rule_framework_agreement;
     }
 
     /**

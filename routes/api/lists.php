@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\List\DocumentGeneratorMethodListController;
 use App\Http\Controllers\Api\List\DocumentObjectListController;
 use App\Http\Controllers\Api\List\DocumentPackageListController;
 use App\Http\Controllers\Api\List\DocumentTypeListController;
+use App\Http\Controllers\Api\List\NotificationController;
 use App\Http\Controllers\Api\List\OpfListController;
 use App\Http\Controllers\Api\List\TimeSheetTypeController;
 use Illuminate\Support\Facades\Route;
@@ -19,4 +20,5 @@ Route::prefix('list')->name('list.')->group(function () {
     Route::get('opf', [OpfListController::class, 'index'])->name('opf.index');
     Route::get('deal-product-purpose', [DealProductPurposeListController::class, 'index'])->name('deal-product-purpose.index');
     Route::get('timesheet-type', [TimeSheetTypeController::class, 'index'])->name('timesheet-type.index');
+    Route::get('notification', [NotificationController::class, 'index'])->name('notification.index');
 });

@@ -18,7 +18,6 @@ class DepartmentService
 
     public function create(CreateDepartmentDto $dto): Department
     {
-        # TODO: логирование
         return $this->departmentRepository->create($dto);
     }
 
@@ -33,7 +32,6 @@ class DepartmentService
 
     public function delete(Department $department): void
     {
-        # TODO: логирование
         $this->departmentRepository->delete($department);
     }
 }

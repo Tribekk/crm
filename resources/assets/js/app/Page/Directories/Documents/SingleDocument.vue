@@ -82,6 +82,18 @@
                 />
               </div>
             </div>
+            <div class="col-12 col-md-4 mb-2">
+              <div class="form-group">
+                <label>Рамочный договор</label>
+                <yo-select
+                  v-model="document.rule_framework_agreement"
+                  :list="ruleFrameworkAgreementList"
+                  :disabled="!isEditable"
+                  option-key="title"
+                  value-key="value"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -115,6 +127,16 @@ export default {
       documentObjects: [],
       documentGeneratorMethods: [],
       documents: [],
+      ruleFrameworkAgreementList: [
+        {
+          title: 'Не задано',
+          value: false,
+        },
+        {
+          title: 'Если нет рамочного договора',
+          value: true,
+        },
+      ]
     }
   },
   computed: {

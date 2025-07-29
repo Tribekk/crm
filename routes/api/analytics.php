@@ -32,6 +32,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/issued-bg/report', [AnalyticsController::class, 'getIssuedBgReport'])->name('issued-bg.report');
         Route::get('/advertising-traffic', [AnalyticsController::class, 'getAdvertisingTraffic'])->name('advertising-traffic');
         Route::get('/advertising-traffic/report', [AnalyticsController::class, 'getAdvertisingTrafficReport'])->name('advertising-traffic.report');
+        Route::get('/conversion-of-source', [AnalyticsController::class, 'getConversionOfSource'])->name('conversion-of-source');
+        Route::get('/conversion-of-source/report', [AnalyticsController::class, 'getConversionOfSourceReport'])->name('conversion-of-source.report');
     });
     Route::prefix('analytics')->middleware(['permissions:analytic.financial.read'])->name('analytics.')->group(function () {
         Route::get('/pl', [AnalyticsController::class, 'getPL'])->name('pl');
@@ -46,6 +48,8 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         Route::get('/internship-effectiveness/report', [AnalyticsController::class, 'getInternshipEffectivenessReport'])->name('internship-effectiveness.report');
         Route::get('/salary', [AnalyticsController::class, 'getSalary'])->name('salary')->middleware(['permissions:analytic.financial.read.salary']);
         Route::get('/salary/report', [AnalyticsController::class, 'getSalaryReport'])->name('salary.report')->middleware(['permissions:analytic.financial.read.salary']);
+        Route::get('/department-income', [AnalyticsController::class, 'getDepartmentIncome'])->name('department-income');
+        Route::get('/department-income/report', [AnalyticsController::class, 'getDepartmentIncomeReport'])->name('department-income.report');
     });
     Route::prefix('widget')->name('desktop.')->group(function () {
         Route::get('/boards-statistics', [WidgetController::class, 'getBoardsStatistics'])->name('boards-statistics');

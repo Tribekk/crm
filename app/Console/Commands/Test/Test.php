@@ -2,9 +2,6 @@
 
 namespace App\Console\Commands\Test;
 
-use App\Modules\Tasks\Models\Task;
-use App\Modules\Tasks\Service\TasksService;
-use App\Source\EgrulItsoftRu\EgrulItsoftRuSource;
 use Illuminate\Console\Command;
 
 class Test extends Command
@@ -21,7 +18,6 @@ class Test extends Command
      */
     public function handle(): void
     {
-        $task = Task::first();
 
     }
 }

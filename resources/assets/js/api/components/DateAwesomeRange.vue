@@ -8,6 +8,7 @@
       :disabled="disabled"
       @click="selectPeriod(period)"
       :class="[
+        'btn',
         'btn-nude',
         period.id === type ? 'btn-nude-active' : ''
       ]"
@@ -36,8 +37,8 @@
 </template>
 
 <script>
-import { props as propsMixin, slot as slotMixin } from '@app/components/_ui/mixins/common';
-import { PeriodsEnum } from "@/js/api/Enums/EnumList";
+import {props as propsMixin, slot as slotMixin} from '@app/components/_ui/mixins/common';
+import {PeriodsEnum} from "@/js/api/Enums/EnumList";
 import moment from "moment";
 
 export default {
@@ -117,7 +118,6 @@ export default {
 /* Кастомная кнопка нюдового стиля */
 .btn-nude {
   padding: 0.25rem 0.75rem;
-  height: 36px;
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 600;

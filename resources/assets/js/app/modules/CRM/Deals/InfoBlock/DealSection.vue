@@ -13,6 +13,16 @@
       <div class="col-span-2">
         <span class="text-sm text-gray-400">{{ deal.createdAt | dateTimeFilter }}</span>
       </div>
+      <div class="col-span-1 text-gray-400 flex items-center">
+        Вернувшийся?
+      </div>
+      <div class="col-span-2">
+        <yo-checkbox
+          v-model="deal.isReturned"
+          class="col-span-2"
+          :disabled="!isEditable"
+        />
+      </div>
       <div class="col-span-1 text-gray-400 flex items-center">Дата оплаты *</div>
       <div class="col-span-2">
         <yo-date-picker

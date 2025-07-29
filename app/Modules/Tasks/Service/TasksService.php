@@ -17,6 +17,7 @@ use App\Modules\Tasks\Events\TaskCreated;
 use App\Modules\Tasks\Events\TaskHasErrorChanged;
 use App\Modules\Tasks\Events\TaskIsUrgencyChanged;
 use App\Modules\Tasks\Events\TaskMessageChanged;
+use App\Modules\Tasks\Events\TaskResponsibleChanged;
 use App\Modules\Tasks\Events\TaskTypeChanged;
 use App\Modules\Tasks\Models\Task;
 use App\Modules\Tasks\Repository\TaskListRepository;
@@ -106,7 +107,7 @@ readonly class TasksService
     {
         DB::beginTransaction();
         $previousResponsibleId = $task->responsible_id;
-        $task->stackEvent(new TaskChanged($task, new TaskChangedDto($initiatorId, EventType::RESPONSIBLE_CHANGE)));
+        $task->stackEvent(new TaskResponsibleChanged($task, new TaskChangedDto($initiatorId, EventType::RESPONSIBLE_CHANGE)));
         $this->taskRepository->changeResponsible($task, $responsibleUserId);
         if (!$task->useEstimate() || $task->hasEstimate()) {
             if ($task->status !== TaskStatus::READY) {

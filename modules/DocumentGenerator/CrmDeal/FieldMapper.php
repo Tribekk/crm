@@ -45,13 +45,13 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::ORGANIZATION_DIRECTOR_POWER_DOCUMENT_ROD->value => $this->getOrganizationDirectorPowerDocumentRodText(),
             FieldEnum::ORGANIZATION_DIRECTOR_POSITION->value => $this->deal->organization->entity->director->position ?? '',
             FieldEnum::ORGANIZATION_DIRECTOR_POSITION_ROD->value => $this->getOrganizationDirectorPositionRod(),
-            FieldEnum::ORGANIZATION_DIRECTOR_FIO->value => $this->deal->organization->entity->director->getFullName(),
+            FieldEnum::ORGANIZATION_DIRECTOR_FIO->value => $this->deal->organization->entity->director
+                ? $this->deal->organization->entity->director->getFullName()
+                : '',
             FieldEnum::ORGANIZATION_DIRECTOR_FIO_ROD->value => $this->getOrganizationDirectorFioRod(),
-            FieldEnum::ORGANIZATION_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
-                ($this->deal->organization->entity->director ?? null) ?
-                    $this->deal->organization->entity->director->getFullName()
-                    : ''
-            ),
+            FieldEnum::ORGANIZATION_DIRECTOR_SHORT_FIO->value => $this->deal->organization->entity->director
+                ? FormatterHelper::shortenFullName($this->deal->organization->entity->director->getFullName())
+                : '',
             FieldEnum::ORGANIZATION_ACCOUNTANT_FIO->value => $this->deal->organization->entity->accountant->person->getFullNameAttribute() ?? '',
             FieldEnum::ORGANIZATION_DIRECTOR_ROD_TEXT->value => $this->getOrganizationDirectorRodText(),
             FieldEnum::ORGANIZATION_SIGNER->value => $this->getOrganizationSigner(),
@@ -78,13 +78,15 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::CLIENT_DIRECTOR_POWER_DOCUMENT_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->power_document ?? ''),
             FieldEnum::CLIENT_DIRECTOR_POSITION->value => $this->deal->company->entity->director->position ?? '',
             FieldEnum::CLIENT_DIRECTOR_POSITION_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->position ?? ''),
-            FieldEnum::CLIENT_DIRECTOR_FIO->value => $this->deal->company->entity->director->getFullName(),
-            FieldEnum::CLIENT_DIRECTOR_FIO_ROD->value => FormatterHelper::inflect($this->deal->company->entity->director->getFullName()),
-            FieldEnum::CLIENT_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
-                ($this->deal->company->entity->director ?? null) ?
-                    $this->deal->company->entity->director->getFullName()
-                    : ''
-            ),
+            FieldEnum::CLIENT_DIRECTOR_FIO->value => $this->deal->company->entity->director
+                ? $this->deal->company->entity->director->getFullName()
+                : '',
+            FieldEnum::CLIENT_DIRECTOR_FIO_ROD->value => $this->deal->company->entity->director
+                ? FormatterHelper::inflect($this->deal->company->entity->director->getFullName())
+                : '',
+            FieldEnum::CLIENT_DIRECTOR_SHORT_FIO->value => $this->deal->company->entity->director
+                ? FormatterHelper::shortenFullName($this->deal->company->entity->director->getFullName())
+                : '',
             FieldEnum::CLIENT_EMAIL->value => $this->deal->company->entity->contact_email ?? '',
             FieldEnum::CLIENT_PHONE->value => $this->deal->company->entity->contact_phone ?? '',
             FieldEnum::CLIENT_BANK_BIK->value => $this->deal->company->entity->bank_bik ?? '',
@@ -103,13 +105,15 @@ class FieldMapper extends BaseFieldMapper
             FieldEnum::CUSTOMER_DIRECTOR_POWER_DOCUMENT_ROD->value => FormatterHelper::inflect($this->deal->customer->director->power_document ?? ''),
             FieldEnum::CUSTOMER_DIRECTOR_POSITION->value => $this->deal->customer->director->position ?? '',
             FieldEnum::CUSTOMER_DIRECTOR_POSITION_ROD->value => FormatterHelper::inflect($this->deal->customer->director->position ?? ''),
-            FieldEnum::CUSTOMER_DIRECTOR_FIO->value => $this->deal->customer->director->getFullName(),
-            FieldEnum::CUSTOMER_DIRECTOR_FIO_ROD->value => FormatterHelper::inflect($this->deal->customer->director->getFullName()),
-            FieldEnum::CUSTOMER_DIRECTOR_SHORT_FIO->value => FormatterHelper::shortenFullName(
-                ($this->deal->customer->director ?? null) ?
-                    $this->deal->customer->director->getFullName()
-                    : ''
-            ),
+            FieldEnum::CUSTOMER_DIRECTOR_FIO->value => $this->deal->customer->director
+                ? $this->deal->customer->director->getFullName()
+                : '',
+            FieldEnum::CUSTOMER_DIRECTOR_FIO_ROD->value => $this->deal->customer->director
+                ? FormatterHelper::inflect($this->deal->customer->director->getFullName())
+                : '',
+            FieldEnum::CUSTOMER_DIRECTOR_SHORT_FIO->value => $this->deal->customer->director
+                ? FormatterHelper::shortenFullName($this->deal->customer->director->getFullName())
+                : '',
             FieldEnum::CUSTOMER_EMAIL->value => $this->deal->customer->contact_email ?? '',
             FieldEnum::CUSTOMER_PHONE->value => $this->deal->customer->contact_phone ?? '',
             FieldEnum::CUSTOMER_BANK_BIK->value => $this->deal->customer->bank_bik ?? '',
@@ -166,8 +170,11 @@ class FieldMapper extends BaseFieldMapper
      *
      * @return int|null
      */
-    private function getDocumentNumber(DocumentTypeEnum $type): int|null
+    private function getDocumentNumber(DocumentTypeEnum $type): int|string|null
     {
+        if ($this->deal->is_framework_agreement) {
+            return $this->deal->framework_agreement_number;
+        }
         return $this->getDocument($type)->number ?? null;
     }
 
@@ -189,6 +196,10 @@ class FieldMapper extends BaseFieldMapper
      */
     private function getDocumentDate(DocumentTypeEnum $type): string|null
     {
+        if ($this->deal->is_framework_agreement) {
+            $date = $this->deal->framework_agreement_date;
+            return empty($date) ? null : Carbon::parse($date)->format('d.m.Y');
+        }
         $date = $this->getDocument($type)->date ?? null;
         return empty($date) ? null : Carbon::parse($date)->format('d.m.Y');
     }
@@ -200,6 +211,10 @@ class FieldMapper extends BaseFieldMapper
      */
     private function getDocumentDateFullText(DocumentTypeEnum $type): string|null
     {
+        if ($this->deal->is_framework_agreement) {
+            $date = $this->deal->framework_agreement_date;
+            return empty($date) ? null : FormatterHelper::fullTextDate($date);
+        }
         $date = $this->getDocument($type)->date ?? null;
         return empty($date) ? null : FormatterHelper::fullTextDate($date);
     }
@@ -211,7 +226,9 @@ class FieldMapper extends BaseFieldMapper
 
     private function getOrganizationDirectorFioRod(): string
     {
-        return FormatterHelper::inflect($this->deal->organization->entity->director->getFullName());
+        return $this->deal->organization->entity->director
+            ? FormatterHelper::inflect($this->deal->organization->entity->director->getFullName())
+            : '';
     }
 
     /**
@@ -292,7 +309,10 @@ class FieldMapper extends BaseFieldMapper
     {
         if ($this->deal->organization->entity->isIp()) {
             return $this->deal->organization->entity->director->position
-                . "<w:br />" . $this->deal->organization->entity->director->getFullName();
+                . "<w:br />"
+                . ($this->deal->organization->entity->director
+                    ? $this->deal->organization->entity->director->getFullName()
+                    : '');
         }
         return $this->deal->organization->entity->director->position
             . "<w:br />" . $this->deal->organization->entity->short_name;

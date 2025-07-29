@@ -28,6 +28,8 @@ const getDefaultState = () => {
       board: {id: null},
       contacts: [],
       company: {
+        inn: '',
+        ogrn: null,
         entity: {
           fullName: null,
           inn: '',
@@ -98,6 +100,7 @@ export default {
   state,
   getters: {
     deal: state => state.deal,
+    dealBlueprint: state => state.dealBlueprint,
     originalDeal: state => state.originalDeal,
     dealHistory: state => state.dealHistory,
     dealRelated: state => state.dealRelated,
@@ -196,6 +199,16 @@ export default {
     },
   },
   actions: {
+    newDeal({commit},) {
+      commit('fillDeal', _.cloneDeep(state.dealBlueprint))
+      commit('fillOriginalDeal', _.cloneDeep(state.dealBlueprint))
+      commit('fillDealMails', [])
+      commit('fillDealMailsMessage', null)
+      commit('fillDealCalls', [])
+      commit('fillDealCallsMessage', null)
+      commit('fillDealHistory', [])
+      commit('fillDealRelated', [])
+    },
     loadDeal({commit}, dealId) {
       return CrmService.getDeal(dealId).then(deal => {
         commit('fillDeal', deal)
@@ -208,7 +221,6 @@ export default {
     loadDealHistory({getters, commit}) {
       if (!getters.deal.id) {
         commit('fillDealHistory', [])
-        debugger
         return
       }
       return ApiHistoryService.getDealHistory(getters.deal.id).then(history => commit('fillDealHistory', history));

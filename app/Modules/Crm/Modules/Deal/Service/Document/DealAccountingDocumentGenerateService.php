@@ -2,7 +2,6 @@
 
 namespace App\Modules\Crm\Modules\Deal\Service\Document;
 
-use App\Enums\Document\DocumentGeneratorMethodEnum;
 use App\Models\Document;
 use App\Models\DocumentGenerator;
 use App\Modules\Crm\Models\CrmDeal;
@@ -10,13 +9,12 @@ use App\Modules\Crm\Models\CrmDealAccountingDocument;
 use App\Modules\Crm\Modules\Deal\Repository\DealAccountingDocumentRepository;
 use App\Modules\Crm\Modules\Deal\Repository\Dto\AccountingDocumentDto;
 use App\Repository\Document\DocumentRepository;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Modules\DocumentGenerator\AbstractGenerator;
 use Throwable;
 
-readonly class DealAccountingDocumentGenerateService
+class DealAccountingDocumentGenerateService
 {
     public function __construct(
         private DocumentRepository $documentRepository,

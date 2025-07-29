@@ -38,119 +38,130 @@
     </div>
       <template v-if="deal.customerType === crmDealCustomerTypeEnum.ENTITY.id">
         <company-search v-model="deal.customer.inn" @update="companyOnChange" />
-        <div v-if="!!deal.customer.inn" class="p-4 mt-2 grid grid-cols-3 gap-2">
-          <div class="col-span-1 text-gray-400 flex items-center">Наименование</div>
-          <div class="col-span-2 relative">
-            <yo-input
-              v-model="deal.customer.fullName"
-              :disabled="!isEditable"
-            />
+        <template v-if="!!deal.customer.inn">
+          <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+            <div class="col-span-1 text-gray-400 flex items-center">Наименование</div>
+            <div class="col-span-2 relative">
+              <yo-input
+                v-model="deal.customer.fullName"
+                :disabled="!isEditable"
+              />
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">КПП</div>
+            <div class="col-span-2">
+              <kpp-input v-model="deal.customer.kpp" :disabled="!isEditable"/>
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">ОГРН</div>
+            <div class="col-span-2">
+              <ogrn-input v-model="deal.customer.ogrn" :disabled="!isEditable"/>
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">Адрес регистрации *</div>
+            <div class="col-span-2 relative">
+              <yo-input
+                v-model="deal.customer.address"
+                :disabled="!isEditable"
+              />
+            </div>
           </div>
-          <div class="col-span-1 text-gray-400 flex items-center">КПП</div>
-          <div class="col-span-2">
-            <kpp-input v-model="deal.customer.kpp" :disabled="!isEditable"/>
+          <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+            <div class="col-span-1 text-gray-400 flex items-center">Раб. тел</div>
+            <div class="col-span-2">
+              <phone-input
+                v-model="deal.customer.contactPhone"
+                placeholder="Введите номер телефона"
+                :disabled="!isEditable"
+              />
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">Email</div>
+            <div class="col-span-2">
+              <yo-input
+                v-model="deal.customer.contactEmail"
+                placeholder="Введите email"
+                type="email"
+                :disabled="!isEditable"
+              />
+            </div>
+            <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
+              Расчетный счет
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">БИК</div>
+            <div class="col-span-2">
+              <yo-input
+                v-model="deal.customer.bankBik"
+                placeholder="БИК банка"
+                @change="loadBankByBik"
+                :disabled="!isEditable"
+              />
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">Расчетный счет</div>
+            <div class="col-span-2">
+              <yo-input
+                v-model="deal.customer.bankAccountNumber"
+                placeholder="Расчетный счет"
+                :disabled="!isEditable"
+              />
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">Банк</div>
+            <div class="col-span-2">
+              <yo-input
+                v-model="deal.customer.bankName"
+                :disabled="true"
+                placeholder="Банк"
+              />
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">Корреспондентский счет</div>
+            <div class="col-span-2">
+              <yo-input
+                v-model="deal.customer.bankCorrespondentAccount"
+                :disabled="true"
+                placeholder="Корреспондентский счет"
+              />
+            </div>
+            <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
+              Данные подписанта
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">Фамилия</div>
+            <div class="col-span-2">
+              <yo-input
+                v-model="deal.customer.director.person.lastName"
+                placeholder="Фамилия"
+                :disabled="!isEditable"
+              />
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">Имя</div>
+            <div class="col-span-2">
+              <yo-input
+                v-model="deal.customer.director.person.firstName"
+                placeholder="Имя"
+                :disabled="!isEditable"
+              />
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">Отчество</div>
+            <div class="col-span-2">
+              <yo-input
+                v-model="deal.customer.director.person.middleName"
+                placeholder="Отчество"
+                :disabled="!isEditable"
+              />
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">Должность</div>
+            <div class="col-span-2">
+              <yo-input
+                v-model="deal.customer.director.position"
+                placeholder="Должность"
+                :disabled="!isEditable"
+              />
+            </div>
+            <div class="col-span-1 text-gray-400 flex items-center">Документ, подтверждающий полномочия</div>
+            <div class="col-span-2">
+              <yo-input
+                v-model="deal.customer.director.powerDocument"
+                placeholder="Документ, подтверждающий полномочия"
+                :disabled="!isEditable"
+              />
+            </div>
           </div>
-          <div class="col-span-1 text-gray-400 flex items-center">ОГРН</div>
-          <div class="col-span-2">
-            <ogrn-input v-model="deal.customer.ogrn" :disabled="!isEditable"/>
-          </div>
-          <div class="col-span-1 text-gray-400 flex items-center">Раб. тел</div>
-          <div class="col-span-2">
-            <phone-input
-              v-model="deal.customer.contactPhone"
-              placeholder="Введите номер телефона"
-              :disabled="!isEditable"
-            />
-          </div>
-          <div class="col-span-1 text-gray-400 flex items-center">Email</div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="deal.customer.contactEmail"
-              placeholder="Введите email"
-              type="email"
-              :disabled="!isEditable"
-            />
-          </div>
-          <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
-            Расчетный счет
-          </div>
-          <div class="col-span-1 text-gray-400 flex items-center">БИК</div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="deal.customer.bankBik"
-              placeholder="БИК банка"
-              @change="loadBankByBik"
-              :disabled="!isEditable"
-            />
-          </div>
-          <div class="col-span-1 text-gray-400 flex items-center">Расчетный счет</div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="deal.customer.bankAccountNumber"
-              placeholder="Расчетный счет"
-              :disabled="!isEditable"
-            />
-          </div>
-          <div class="col-span-1 text-gray-400 flex items-center">Банк</div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="deal.customer.bankName"
-              :disabled="true"
-              placeholder="Банк"
-            />
-          </div>
-          <div class="col-span-1 text-gray-400 flex items-center">Корреспондентский счет</div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="deal.customer.bankCorrespondentAccount"
-              :disabled="true"
-              placeholder="Корреспондентский счет"
-            />
-          </div>
-          <div class="text-xl text-gray-400 col-span-3 flex items-center gap-2 justify-space-between">
-            Данные подписанта
-          </div>
-          <div class="col-span-1 text-gray-400 flex items-center">Фамилия</div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="deal.customer.director.person.lastName"
-              placeholder="Фамилия"
-              :disabled="!isEditable"
-            />
-          </div>
-          <div class="col-span-1 text-gray-400 flex items-center">Имя</div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="deal.customer.director.person.firstName"
-              placeholder="Имя"
-              :disabled="!isEditable"
-            />
-          </div>
-          <div class="col-span-1 text-gray-400 flex items-center">Отчество</div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="deal.customer.director.person.middleName"
-              placeholder="Отчество"
-              :disabled="!isEditable"
-            />
-          </div>
-          <div class="col-span-1 text-gray-400 flex items-center">Должность</div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="deal.customer.director.position"
-              placeholder="Должность"
-              :disabled="!isEditable"
-            />
-          </div>
-          <div class="col-span-1 text-gray-400 flex items-center">Документ, подтверждающий полномочия</div>
-          <div class="col-span-2">
-            <yo-input
-              v-model="deal.customer.director.powerDocument"
-              placeholder="Документ, подтверждающий полномочия"
-              :disabled="!isEditable"
-            />
-          </div>
-        </div>
+        </template>
       </template>
       <div v-if="!!(deal.customer?.id ?? null)" class="col-span-3 text-gray-400 mt-2">
         <div class="alert alert-secondary">
@@ -163,15 +174,6 @@
         </div>
       </div>
     <div class="p-4 mt-2 grid grid-cols-3 gap-2">
-      <div class="col-span-3">
-        <textarea
-          v-model="deal.accountingComment"
-          class="form-control w-full"
-          rows="2"
-          placeholder="Комментарий"
-        >
-        </textarea>
-      </div>
       <div class="col-span-1 text-gray-400 mt-2">Пакет документов</div>
       <div class="col-span-2 mt-2">
         <yo-select
@@ -183,20 +185,50 @@
           :disabled="!isEditable"
         />
       </div>
-      <div class="col-span-1 text-gray-400">
-        Банки выдачи
-      </div>
-      <div class="col-span-2">
+      <div class="col-span-3">
         <textarea
           v-model="deal.issuedBank"
           :disabled="!isEditable"
           class="form-control mt-2 w-full"
           row="2"
+          placeholder="Банки выдачи"
         />
       </div>
     </div>
     <template v-if="!!originalDeal.organizationId">
       <hr/>
+      <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+        <div class="col-span-1 text-gray-400 flex items-center">
+          Рамочный договор
+        </div>
+        <div class="col-span-2">
+          <yo-checkbox
+            v-model="deal.isFrameworkAgreement"
+            class="col-span-2"
+            :disabled="!isEditable"
+          />
+        </div>
+        <template v-if="deal.isFrameworkAgreement">
+          <div class="col-span-1 text-gray-400 flex items-center">Номер договора *</div>
+          <div class="col-span-2">
+            <yo-input
+              v-model="deal.frameworkAgreementNumber"
+              placeholder="Введите номер"
+              :disabled="!isEditable"
+            />
+          </div>
+          <div class="col-span-1 text-gray-400 flex items-center">Дата договора *</div>
+          <div class="col-span-2">
+            <yo-date-picker
+              v-model="deal.frameworkAgreementDate"
+              format="DD.MM.YYYY"
+              placeholder="дд.мм.гггг"
+              position="right"
+              :disabled="!isEditable"
+            />
+          </div>
+        </template>
+      </div>
       <div
         v-for="document in documents"
         class="p-4 mt-2 grid grid-cols-3 gap-2 items-center"
@@ -211,8 +243,12 @@
           <!--            label="загрузить"-->
           <!--            @input="(file) => upload(document.document_id, file)"-->
           <!--          />-->
-          <button v-if="isEditable" v-tooltip="'Генерировать все'" class="btn btn-sm mr-1"
-                  @click="generateByDocument(document)">
+          <button
+            v-if="isEditable"
+            v-tooltip="'Генерировать все'"
+            class="btn btn-sm mr-1"
+            @click="generateByDocument(document)"
+          >
             <i class="pi pi-refresh"/>
           </button>
         </div>
@@ -252,6 +288,17 @@
         </div>
       </div>
     </template>
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
+      <div class="col-span-3">
+        <textarea
+          v-model="deal.accountingComment"
+          class="form-control w-full"
+          rows="2"
+          placeholder="Комментарий"
+        >
+        </textarea>
+      </div>
+    </div>
   </div>
 </template>
 <script>
@@ -269,10 +316,12 @@ import KppInput from "@app/components/KppInput.vue";
 import ApiAgentService from "@/js/api/AgentService";
 import ApiListService from "@/js/api/List/ListService";
 import CompanySearch from "@app/components/InnSearch/CompanySearch.vue";
+import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
   name: "AccountingDocumentsSection",
   components: {
+    YoDatePicker,
     CompanySearch,
     KppInput,
     YoFile,
@@ -353,7 +402,10 @@ export default {
     },
     selectAgentEntity() {
       const entity = this.agentEntities.find(a => a.id === this.entityId);
-      this.deal.customer = {...entity};
+      this.fillDeal({
+        ...this.deal,
+        customer: {...entity}
+      })
     },
     selectDocumentPackage() {
 

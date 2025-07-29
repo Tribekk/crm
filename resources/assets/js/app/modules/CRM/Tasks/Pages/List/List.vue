@@ -29,7 +29,7 @@
       </template>
       <template v-else>
         <div class="text-right mb-2 text-gray-400">
-          Найдено задач: {{ pagination.total }}
+          Всего {{ pagination.total }} на {{ timeDeviation(stat.estimateInMinutes * 60) }}
         </div>
         <div class="overflow-x-auto px-2">
           <table class="table table-report table-agents max-md:table-adaptive sm:mt-2">
@@ -83,7 +83,6 @@ import {integerStorage, remember} from "@/js/api/utils/storage";
 import TaskFilter from "@app/modules/CRM/Tasks/Pages/_components/TaskFilter.vue";
 import _ from "lodash";
 import TableManagement from "@app/components/_ui/TableManagement/TableManagement.vue";
-import ApiUserService from "@/js/api/UserService";
 
 export default {
   name: "List",
@@ -204,6 +203,7 @@ export default {
   computed: {
     ...mapGetters({
       tasks: 'tasks/tasks',
+      stat: 'tasks/stat',
       pagination: 'tasks/pagination',
       isTaskNonViewed: 'common/isTaskNonViewed',
       isTaskListLoading: 'tasks/isTaskListLoading',

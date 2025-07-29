@@ -41,6 +41,10 @@ export default {
           title: "Зарплата МОП",
           isShow: this.$store.getters['user/hasPermission']('analytic.financial.read.salary')
         },
+        {
+          name: "department-income",
+          title: "Доход по отделам: план/факт",
+        },
       ],
     };
   },

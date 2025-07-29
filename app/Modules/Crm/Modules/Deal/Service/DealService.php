@@ -164,7 +164,7 @@ readonly class DealService
 
         $deal->title = $dto->title;
         $deal->preliminary_budget = $dto->preliminaryBudget;
-        $deal->planned_date = $dto->plannedDate;
+        $deal->planned_date = empty($dto->plannedDate) ? null : $dto->plannedDate;
         $deal->paid_for = empty($dto->paidFor) ? null : $dto->paidFor;
         $deal->exec_sum = $dto->execSum;
         $deal->credit_sum = $dto->creditSum;
@@ -174,6 +174,7 @@ readonly class DealService
         $deal->source_type = $dto->sourceType;
         $deal->source_channel = $dto->sourceChannel;
         $deal->not_targeted = $dto->notTargeted;
+        $deal->is_returned = $dto->isReturned;
         $deal->issued_channel = $dto->issuedChannel;
         $deal->issued_bank = $dto->issuedBank;
         $deal->profile_type = $dto->profileType;
@@ -191,6 +192,9 @@ readonly class DealService
         $deal->purchase_contract_number = $dto->purchaseContractNumber;
         $deal->accounting_comment = $dto->accountingComment;
         $deal->accounting_package = $dto->accountingPackage;
+        $deal->is_framework_agreement = $dto->isFrameworkAgreement;
+        $deal->framework_agreement_number = $dto->frameworkAgreementNumber;
+        $deal->framework_agreement_date = $dto->frameworkAgreementDate;
         $deal = $this->customerUpdate($deal, $dto);
         $deal = $this->beneficiaryUpdate($deal, $dto);
         $deal = DealStateService::stateUpdate($deal, $dto);
@@ -209,6 +213,9 @@ readonly class DealService
     private function customerUpdate(CrmDeal $deal, SaveDealDto $dto): CrmDeal
     {
         $deal->customer_type = $dto->customerType ?? DealCustomerType::CLIENT->value;
+        if (!($dto->customer->id ?? null)) {
+            $deal->customer_type = DealCustomerType::CLIENT->value;
+        }
         if ($deal->customer_type === DealCustomerType::CLIENT->value) {
             $deal->customer_id = $deal->company->entity_id ?? null;
             return $deal;

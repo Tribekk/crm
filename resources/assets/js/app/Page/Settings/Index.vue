@@ -26,8 +26,17 @@
           exact
           exact-active-class="active"
         >
-          <i class="pi pi-pencil"/>
           Анкета
+        </router-link>
+      </li>
+      <li class="nav-item">
+        <router-link
+          :to="{name:'profile-notifications'}"
+          class="nav-link py-4 cursor-pointer"
+          exact
+          exact-active-class="active"
+        >
+          Уведомления
         </router-link>
       </li>
       <li class="nav-item">
@@ -37,7 +46,6 @@
           exact
           exact-active-class="active"
         >
-          <i class="pi pi-lock"/>
           Безопасность
         </router-link>
       </li>

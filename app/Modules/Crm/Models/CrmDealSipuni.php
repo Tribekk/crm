@@ -6,6 +6,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property string $id
@@ -18,6 +19,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $from                           Откуда
  * @property string $to                             Куда
  * @property string $to_answer                      Кто ответил
+ * @property string $from_id                        Кто звонил
+ * @property string $to_id                          Кому звонили
  * @property int    $call_duration                  Длительность звонка, сек.
  * @property int    $conversation_duration          Длительность разговора
  * @property int    $response_time                  Время ответа, сек.
@@ -25,6 +28,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $initiator                      Инициатор
  * @property string $path                           Запись звонка
  * @property bool   $is_new_client                  Признак: новый клиент
+ *
+ * @property-read User $fromUser
+ * @property-read User $toUser
  */
 class CrmDealSipuni extends Model
 {
@@ -33,4 +39,14 @@ class CrmDealSipuni extends Model
     protected $table = 'crm_deal_sipuni';
 
     protected $guarded = ['id'];
+
+    public function fromUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'from_id');
+    }
+
+    public function toUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'to_id');
+    }
 }

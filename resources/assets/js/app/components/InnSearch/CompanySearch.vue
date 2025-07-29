@@ -77,7 +77,7 @@ export default {
       companies: [],
       company: null,
       selectedOgrn: null,
-      debounce: _.debounce(this.search, 500, {trailing: true}),
+      debounce: _.debounce(this.refresh, 500, {trailing: true}),
     }
   },
   methods: {

@@ -4,6 +4,7 @@ namespace App\Modules\Crm\Modules\Deal\Http\Requests\Deal;
 
 use App\Enums\FounderTypeEnum;
 use App\Helper\Helper;
+use App\Http\Dto\Address\AddressDto;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDirectorDto;
 use App\Http\Dto\Entity\EntityDto;
@@ -24,6 +25,7 @@ use App\Modules\Crm\Modules\Company\Repository\Dto\CompanyDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CommissionDto;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\CurrentUser;
 use App\Modules\Crm\Modules\Deal\Dto\SaveDeal\SaveDealDto;
+use App\Source\Dadata\DadataSource;
 use Carbon\Carbon;
 use ClassTransformer\Hydrator;
 use Illuminate\Foundation\Http\FormRequest;
@@ -79,6 +81,9 @@ class CreateDealRequest extends FormRequest
             'beneficiary.kpp' => ['nullable', 'string'],
             'beneficiary.ogrn' => ['nullable', 'string'],
             'procurementObject' => ['nullable', 'string'],
+            'isFrameworkAgreement' => ['nullable', 'boolean'],
+            'frameworkAgreementNumber' => ['nullable', 'string'],
+            'frameworkAgreementDate' => ['nullable', 'string'],
             'commission' => ['required', 'array'],
             'commission.rate' => ['nullable', 'numeric'],
             'commission.commission' => ['nullable', 'numeric'],
@@ -163,7 +168,6 @@ class CreateDealRequest extends FormRequest
         unset($data['contacts']);
         unset($data['customer']);
         unset($data['beneficiary']);
-
         $dto = (new Hydrator())->create(SaveDealDto::class, $data);
         $dto->commission = $this->toCommissionDto();
         $dto->company = $this->toCompanyDto();
@@ -294,6 +298,7 @@ class CreateDealRequest extends FormRequest
         $dto->inn = $this->customer['inn'] ?? null;
         $dto->kpp = $this->customer['kpp'] ?? null;
         $dto->ogrn = $this->customer['ogrn'] ?? null;
+        $dto->address = $this->customer['address'] ?? null;
         $dto->contactEmail = $this->customer['contactEmail'] ?? null;
         $dto->contactPhone = $this->customer['contactPhone'] ?? null;
         $dto->bankBik = $this->customer['bankBik'] ?? null;

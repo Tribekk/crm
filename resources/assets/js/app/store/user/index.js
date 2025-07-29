@@ -24,6 +24,7 @@ export let user = {
     departmentName: null,
     position: {},
     widgets: [],
+    notificationsSettingList: [],
   },
   getters,
   actions,

@@ -1,35 +1,22 @@
 <?php
 
-namespace App\Modules\Tasks\Notifications;
+namespace App\Modules\Tasks\Notifications\Task;
 
-use App\Modules\Tasks\Models\Task;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
 use Illuminate\Support\HtmlString;
 
-class NewTaskNotification extends Notification implements ShouldQueue
+class NewTaskNotification extends TaskNotification implements ShouldQueue
 {
     use Queueable;
-
-    public function __construct(
-        private readonly Task $task,
-    )
-    {
-    }
-
-    public function via(): array
-    {
-        return ['database', 'mail'];
-    }
 
     public function toArray(): array
     {
         return [
             'title' => 'Новая задача',
-            'message' => "Вы были назначены ответственным по задаче: <br/><b>{$this->task->message}</b>",
-            'action' => '/tasks/' . $this->task->id,
+            'message' => new HtmlString("Вы были назначены ответственным по задаче: <br/><br/><b>{$this->task->message}</b>"),
+            'action' => config('app.url') . "/app/tasks/{$this->task->id}",
             'object' => 'task',
             'type' => 'message',
         ];
@@ -48,7 +35,7 @@ class NewTaskNotification extends Notification implements ShouldQueue
             ->subject('Новая задача')
             ->view('emails.notification', [
                 'subject' => 'Новая задача',
-                'actionUrl' => config('app.url') . "app/tasks/{$this->task->id}",
+                'actionUrl' => config('app.url') . "/app/tasks/{$this->task->id}",
                 'actionText' => 'Перейти в задачу',
                 'text' => new HtmlString("Вы были назначены ответственным по задаче: <br/><br/><b>{$this->task->message}</b>")
             ]);

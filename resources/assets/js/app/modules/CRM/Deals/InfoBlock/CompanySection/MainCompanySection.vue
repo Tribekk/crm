@@ -30,6 +30,8 @@
             :disabled="!isEditable"
         />
       </div>
+    </div>
+    <div class="p-4 mt-2 grid grid-cols-3 gap-2">
       <div class="col-span-1 text-gray-400 flex items-center">Дата регистрации *</div>
       <div class="col-span-2">
         <yo-date-picker
@@ -61,7 +63,7 @@
   </div>
 </template>
 <script>
-import {mapGetters} from "vuex";
+import {mapGetters, mapMutations} from "vuex";
 import YoDatePicker from "@app/components/_ui/YoDatePicker/YoDatePicker.vue";
 
 export default {
@@ -76,6 +78,11 @@ export default {
     isEditable() {
       return this.$store.getters['user/hasPermission']('deal.write');
     },
+  },
+  methods: {
+    ...mapMutations({
+      fillDeal: 'deal/fillDeal',
+    }),
   },
 }
 </script>

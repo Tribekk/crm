@@ -19,6 +19,7 @@ return [
     'source_type' => 'Источник',
     'source_channel' => 'Канал источника',
     'not_targeted' => 'Признак: не целевой',
+    'is_returned' => 'Признак: вернувшийся',
     'refusal_reason' => 'Причина отказа',
     'has_been_in_analytics' => 'Признак: была в отделе аналитики',
     'planned_date' => 'Планируемая дата',
@@ -54,4 +55,7 @@ return [
     'income_leader_by_commission' => 'Доход руководителя от комиссии',
     'net_income_by_commission' => 'Чистый доход от комиссии',
     'is_budget_empty' => 'Признак: ананас не задан',
+    'is_framework_agreement' => 'Признак: рамочный договор',
+    'framework_agreement_number' => 'Номер рамочного договора',
+    'framework_agreement_date' => 'Дата рамочного договора',
 ];

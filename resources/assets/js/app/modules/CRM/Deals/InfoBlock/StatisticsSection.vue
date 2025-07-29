@@ -208,13 +208,6 @@
           :disabled="!isEditable || !$store.getters['user/hasPermission']('deal.write.commission.budget')"
         />
       </div>
-      <div class="col-span-2 text-gray-400">Бюджет на компанию</div>
-      <div class="col-span-2">
-        <yo-currency-input
-          v-model="deal.commission.budgetCompany"
-          :disabled="true"
-        />
-      </div>
       <div class="col-span-2 text-gray-400 flex items-center">Дата оплаты ананаса</div>
       <div class="col-span-2">
         <yo-date-picker
@@ -223,6 +216,13 @@
           placeholder="дд.мм.гггг"
           position="right"
           :disabled="!isEditable || !$store.getters['user/hasPermission']('deal.write.commission.budgetPaidFor')"
+        />
+      </div>
+      <div class="col-span-2 text-gray-400">Бюджет на компанию</div>
+      <div class="col-span-2">
+        <yo-currency-input
+          v-model="deal.commission.budgetCompany"
+          :disabled="true"
         />
       </div>
     </div>

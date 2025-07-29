@@ -2,46 +2,46 @@
   <div id="tableAnalytics" class="table-analytics mt-4">
     <table class="table">
       <thead class="break-spaces">
-      <tr class="bg-second-0">
+      <tr>
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="date"
           label="Период"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="short_name"
           label="Компания"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="inn"
           label="ИНН"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="exec_sum"
           label="Сумма БГ"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="income"
           label="Доход"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="agent_name"
           label="Агент"
         />

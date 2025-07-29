@@ -5,7 +5,9 @@ namespace App\Repository\Entity;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Dto\Entity\EntityFounderDto;
 use App\Models\Entity\Entity;
+use App\Repository\Address\AddressRepository;
 use App\Repository\BaseAbstract;
+use App\Source\Dadata\DadataSource;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
@@ -46,7 +48,17 @@ class EntityRepository extends BaseAbstract
         $entity->bank_bik = $dto->bankBik ?? $entity->bank_bik;
         $entity->bank_account_number = $dto->bankAccountNumber ?? $entity->bank_account_number;
         $entity->bank_correspondent_account = $dto->bankCorrespondentAccount ?? $entity->bank_correspondent_account;
-        $entity->address = $dto->address ?? $entity->address;
+
+        if (trim($dto->address) !== trim($entity->address)) {
+            $entity->address = $dto->address;
+            $addressDto = (new DadataSource())->address($entity->address);
+            $addressDto->id = $entity->address_id;
+            $address = (new AddressRepository())->updateOrCreate($addressDto);
+            if (empty($entity->address_id)) {
+                $entity->address_id = $address->id;
+            }
+        }
+
         $entity->contact_email = $dto->contactEmail ?? $entity->contact_email;
         $entity->contact_phone = $dto->contactPhone ?? $entity->contact_phone;
         $entity->save();

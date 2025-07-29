@@ -5,11 +5,12 @@ namespace App\Modules\Analytics\Http\Controllers;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Analytics\Http\Requests\AnalyticsRequest;
-use App\Modules\Analytics\Http\Resources\ConsolidatedBanksAnalyticsResource;
 use App\Modules\Analytics\Http\Resources\PLAnalyticsResource;
 use App\Modules\Analytics\Repository\Analytics\Deals\AgentsIncomeRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\ConsolidatedBanksRepository;
+use App\Modules\Analytics\Repository\Analytics\Deals\ConversionOfSourceRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\CreatedDealsRepository;
+use App\Modules\Analytics\Repository\Analytics\Deals\DepartmentIncomeRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\EntrySourceTypeDealsRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\InternshipEffectivenessRepository;
 use App\Modules\Analytics\Repository\Analytics\Deals\PaidDealAnalyticsRepository as PLRepository;
@@ -30,7 +31,9 @@ use App\Modules\Analytics\Service\Report\AgentsIncomeReportService;
 use App\Modules\Analytics\Service\Report\BoSummaryReportService;
 use App\Modules\Analytics\Service\Report\CompaniesAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\ConsolidatedBanksReportService;
+use App\Modules\Analytics\Service\Report\ConversionOfSourceReportService;
 use App\Modules\Analytics\Service\Report\CreatedBidsAnalyticsReportService;
+use App\Modules\Analytics\Service\Report\DepartmentIncomeReportService;
 use App\Modules\Analytics\Service\Report\ErrorReportService;
 use App\Modules\Analytics\Service\Report\InternshipEffectivenessReportService;
 use App\Modules\Analytics\Service\Report\IssuedBgAnalyticsReportService;
@@ -43,6 +46,7 @@ use App\Modules\Analytics\Service\Report\RevenueAnalyticsReportService;
 use App\Modules\Analytics\Service\Report\SalaryReportService;
 use App\Modules\Analytics\Service\Report\TaskEfficiencyReportService;
 use App\Modules\Analytics\Service\Report\TaskSummaryReportService;
+use App\Modules\Personnel\Services\DepartmentIncomeCalculateService;
 use App\Modules\Personnel\Services\SalaryCalculateService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -160,6 +164,42 @@ class AnalyticsController extends Controller
     }
 
     /**
+     * Отчет: Конверсия площадок
+     *
+     * @param AnalyticsRequest             $request
+     * @param ConversionOfSourceRepository $repository
+     *
+     * @return JsonResponse
+     */
+    public function getConversionOfSource(AnalyticsRequest $request, ConversionOfSourceRepository $repository): JsonResponse
+    {
+        return ApiResponse::success($repository->analytics($request->filter()));
+    }
+
+    /**
+     * Excel: Конверсия площадок
+     *
+     * @param AnalyticsRequest                $request
+     * @param ConversionOfSourceRepository    $repository
+     * @param ConversionOfSourceReportService $reportService
+     *
+     * @return void
+     * @throws IOException
+     * @throws WriterNotOpenedException
+     */
+    public function getConversionOfSourceReport(
+        AnalyticsRequest                $request,
+        ConversionOfSourceRepository    $repository,
+        ConversionOfSourceReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            collect($repository->analytics($request->filter()))->toArray(),
+            'Конверсия площадок'
+        );
+    }
+
+    /**
      * Отчет: P&L
      *
      * @param AnalyticsRequest $request
@@ -247,7 +287,7 @@ class AnalyticsController extends Controller
         return ApiResponse::success([
             'rate' => $analytics['rate'],
             'commission' => $analytics['commission'],
-            'items' => ConsolidatedBanksAnalyticsResource::collection($analytics['items'])
+            'items' => $analytics['items'],
         ]);
     }
 
@@ -382,6 +422,47 @@ class AnalyticsController extends Controller
         $reportService->download(
             $repository->analytics($request->filter(), $request->sort()),
             'Зарплата МОП'
+        );
+    }
+
+    /**
+     * Отчет "Доход по отделам: план/факт"
+     *
+     * @param AnalyticsRequest                 $request
+     * @param DepartmentIncomeCalculateService $service
+     * @param DepartmentIncomeRepository       $repository
+     *
+     * @return JsonResponse
+     */
+    public function getDepartmentIncome(
+        AnalyticsRequest                 $request,
+        DepartmentIncomeCalculateService $service,
+        DepartmentIncomeRepository       $repository
+    ): JsonResponse
+    {
+        $filter = $request->filter();
+        $service->calculateByPeriod(Carbon::parse($filter->getFrom()));
+        return ApiResponse::success($repository->analytics($request->filter(), $request->sort()));
+    }
+
+    /**
+     * Excel "Доход по отделам: план/факт"
+     *
+     * @param AnalyticsRequest              $request
+     * @param DepartmentIncomeRepository    $repository
+     * @param DepartmentIncomeReportService $reportService
+     *
+     * @return void
+     */
+    public function getDepartmentIncomeReport(
+        AnalyticsRequest              $request,
+        DepartmentIncomeRepository    $repository,
+        DepartmentIncomeReportService $reportService
+    ): void
+    {
+        $reportService->download(
+            $repository->analytics($request->filter(), $request->sort()),
+            'Доход по отделам'
         );
     }
 

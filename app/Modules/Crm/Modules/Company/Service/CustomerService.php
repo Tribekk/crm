@@ -4,8 +4,10 @@ namespace App\Modules\Crm\Modules\Company\Service;
 
 use App\Http\Dto\Entity\EntityDto;
 use App\Models\Entity\Entity;
-use App\Modules\Crm\Modules\Company\Dto\SaveCustomerDto;
+use App\Repository\Address\AddressRepository;
 use App\Repository\Entity\EntityDirectorRepository;
+use App\Source\Dadata\DadataSource;
+use GuzzleHttp\Exception\GuzzleException;
 
 readonly class CustomerService
 {
@@ -13,6 +15,7 @@ readonly class CustomerService
      * @param EntityDto $dto
      *
      * @return Entity
+     * @throws GuzzleException
      */
     public function updateOrCreate(EntityDto $dto): Entity
     {
@@ -22,6 +25,17 @@ readonly class CustomerService
         $entity->inn = $dto->inn;
         $entity->kpp = $dto->kpp;
         $entity->ogrn = $dto->ogrn;
+
+        if (trim($dto->address) !== trim($entity->address)) {
+            $entity->address = $dto->address;
+            $addressDto = (new DadataSource())->address($entity->address);
+            $addressDto->id = $entity->address_id;
+            $address = (new AddressRepository())->updateOrCreate($addressDto);
+            if (empty($entity->address_id)) {
+                $entity->address_id = $address->id;
+            }
+        }
+
         $entity->contact_email = $dto->contactEmail;
         $entity->contact_phone = $dto->contactPhone;
         $entity->bank_bik = $dto->bankBik;

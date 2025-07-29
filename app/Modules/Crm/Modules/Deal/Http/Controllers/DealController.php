@@ -9,7 +9,6 @@ use App\Models\User;
 use App\Modules\Crm\Models\CrmDeal;
 use App\Modules\Crm\Models\CrmDealMailAttachment;
 use App\Modules\Crm\Models\CrmDealSipuni;
-use App\Modules\Crm\Modules\Base\Http\Resources\History\HistoryRecordResource;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsFromCloudRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\AddAttachmentsRequest;
 use App\Modules\Crm\Modules\Deal\Http\Requests\Deal\ChangeStateRequest;

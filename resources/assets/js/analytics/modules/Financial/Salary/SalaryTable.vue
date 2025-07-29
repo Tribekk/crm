@@ -2,60 +2,60 @@
   <div id="tableAnalytics" class="table-analytics mt-4">
     <table class="table">
       <thead class="break-spaces">
-      <tr class="bg-second-0">
+      <tr>
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="fio"
           label="МОП"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="salary"
           label="З/п"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="advance"
           label="Аванс"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="advance"
           label="Дата выплаты"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="official_salary"
           label="Оф. з/п"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="balance"
           label="Остаток"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="paid"
           label="Выплачено"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="paid"
           label="Дата выплаты"
         />
@@ -67,11 +67,12 @@
           <td>{{ item.fio }}</td>
           <td>{{ item.salary | priceFilter }}</td>
           <td>
-            <yo-currency-input
+            <input
               v-if="$store.getters['user/hasPermission'](['personnel.salary.write'])"
+              type="number"
               v-model="item.advance"
-              customClass="form-control-sm"
-              @change="salaryOnChange(id, i)"
+              class="form-control-sm"
+              @input="debounce(id, i)"
             />
             <template v-else>
               {{ item.advance | priceFilter }}
@@ -92,11 +93,12 @@
             </template>
           </td>
           <td>
-            <yo-currency-input
+            <input
               v-if="$store.getters['user/hasPermission'](['personnel.salary.write'])"
+              type="number"
               v-model="item.official_salary"
-              customClass="form-control-sm"
-              @change="salaryOnChange(id, i)"
+              class="form-control-sm"
+              @input="debounce(id, i)"
             />
             <template v-else>
               {{ item.official_salary | priceFilter }}
@@ -106,11 +108,12 @@
             {{ item.balance | priceFilter }}
           </td>
           <td>
-            <yo-currency-input
+            <input
               v-if="$store.getters['user/hasPermission'](['personnel.salary.write'])"
+              type="number"
               v-model="item.paid"
-              customClass="form-control-sm"
-              @change="salaryOnChange(id, i)"
+              class="form-control-sm"
+              @input="debounce(id, i)"
             />
             <template v-else>
               {{ item.paid | priceFilter }}
@@ -184,7 +187,8 @@ export default {
   },
   data() {
     return {
-      loading: false
+      loading: false,
+      debounce: _.debounce(this.salaryOnChange, 300, {trailing: true}),
     }
   },
   methods: {

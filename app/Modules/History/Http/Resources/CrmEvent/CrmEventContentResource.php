@@ -45,6 +45,9 @@ class CrmEventContentResource extends JsonResource
             if ($field === 'not_targeted') {
                 $item = $this->notTargetedChange($item);
             }
+            if ($field === 'is_returned') {
+                $item = $this->isReturnedChange($item);
+            }
             if ($field === 'client_type') {
                 $item = $this->clientTypeChange($item);
             }
@@ -93,6 +96,13 @@ class CrmEventContentResource extends JsonResource
     }
 
     private function notTargetedChange(array $item): array
+    {
+        $item['before'] = $item['before'] === true ? 'Да' : 'Нет';
+        $item['after'] = $item['after'] === true ? 'Да' : 'Нет';
+        return $item;
+    }
+
+    private function isReturnedChange(array $item): array
     {
         $item['before'] = $item['before'] === true ? 'Да' : 'Нет';
         $item['after'] = $item['after'] === true ? 'Да' : 'Нет';

@@ -2,46 +2,46 @@
   <div id="tableAnalytics" class="table-analytics mt-4">
     <table class="table">
       <thead class="break-spaces">
-      <tr class="bg-second-0">
+      <tr>
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="inn"
           label="ИНН"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="short_name"
           label="Компания"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="leader_fio"
           label="РОП"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="manager_fio"
           label="МОП"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="counted"
           label="Время фактическое"
         />
         <th-sort
           :sort="sort"
           @sort="onSort"
-          class="bg-second-0"
+
           name="is_paid"
           label="Выдана?"
         />
@@ -88,8 +88,7 @@
 </template>
 
 <script>
-import {numberFilter, priceFilter, timeDeviation, stopwatchInMinutes} from "@/js/api/filters/filters";
-import qs from "qs";
+import {numberFilter, priceFilter, stopwatchInMinutes, timeDeviation} from "@/js/api/filters/filters";
 import TrInteractive from "@/js/analytics/components/Table/TrInteractive.vue";
 import ThSort from "@/js/analytics/components/Table/ThSort.vue";
 

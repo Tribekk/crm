@@ -5,12 +5,14 @@ namespace App\Http\Requests\Agent;
 use App\Enums\AgentCategoryEnum;
 use App\Enums\PartnerTypeEnum;
 use App\Enums\PlatformEnum;
+use App\Http\Dto\Address\AddressDto;
 use App\Http\Dto\Contact\ContactDto;
 use App\Http\Dto\Entity\EntityDto;
 use App\Http\Rules\InnRule;
 use App\Http\Rules\OgrnRule;
 use App\Models\User;
 use App\Repository\Agent\Dto\AgentDto;
+use App\Source\Dadata\DadataSource;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -52,7 +54,7 @@ class CreateAgentRequest extends FormRequest
             'contact_phone' => ['nullable', 'string'],
             'type' => ['required', 'string', Rule::in(PartnerTypeEnum::plain())],
             'platform' => ['nullable', 'string', Rule::in(PlatformEnum::plain())],
-            'category' => ['nullable', 'string', Rule::in(AgentCategoryEnum::plain())],
+            'category' => ['nullable', 'string'],
             'entities' => ['nullable', 'array'],
             'entities.*.id' => ['nullable', 'string'],
             'entities.*.shortName' => ['nullable', 'string'],

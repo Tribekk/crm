@@ -16,6 +16,7 @@ Route::prefix('auth')->group(function () {
 
     Route::prefix('profile')->group(function () {
         Route::post('update', [AuthUserController::class, 'update']);
+        Route::post('notifications', [AuthUserController::class, 'notifications']);
     });
 });
 

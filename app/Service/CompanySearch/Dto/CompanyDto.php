@@ -3,6 +3,7 @@
 namespace App\Service\CompanySearch\Dto;
 
 use App\Enums\CompanySourceEnum;
+use App\Http\Dto\Address\AddressDto;
 use App\Models\Base\Traits\ArrayableDTO;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;

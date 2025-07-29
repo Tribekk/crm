@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ChangePasswordRequest;
+use App\Http\Requests\Auth\UpdateNotificationsRequest;
 use App\Http\Requests\Auth\UpdateRequest;
 use App\Http\Requests\User\ToggleWidgetRequest;
 use App\Models\User;
@@ -96,6 +97,22 @@ class AuthUserController extends Controller
         $user->fio = $request->lastName . ' ' . $request->firstName . ' ' . $request->middleName;
         $user->email = $request->email;
         $user->timezone = $request->input('timezone');
+        $user->save();
+        return ApiResponse::success();
+    }
+
+    /**
+     * Настройка уведомлений
+     *
+     * @param UpdateNotificationsRequest $request
+     *
+     * @return JsonResponse
+     */
+    public function notifications(UpdateNotificationsRequest $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $user->notifications = $request->notifications;
         $user->save();
         return ApiResponse::success();
     }

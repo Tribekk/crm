@@ -10,7 +10,6 @@ export default {
   isBlocked: state => state.isBlocked,
   role: state => state.role,
   permissions: state => state.permissions,
-  notifications: state => state.notifications,
   departmentId: state => state.departmentId,
   departmentName: state => state.departmentName,
   position: state => state.position,
@@ -22,4 +21,6 @@ export default {
     return state.permissions.filter(x => permission.includes(x)).length > 0;
   },
   widgets: state => state.widgets,
+  notifications: state => state.notifications,
+  notificationsSettingList: state => state.notificationsSettingList,
 }

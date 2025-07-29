@@ -3,7 +3,7 @@
     <table class="table">
       <thead>
 <tr>
-  <th rowspan="3"></th>
+  <th rowspan="3" class="color-orange-20"></th>
   <th class="color-orange-50" colspan="4">Все заявки</th>
   <th class="color-green-50" colspan="4">Была оплата</th>
   <th class="color-orange-50" colspan="4">Вернувшийся</th>
@@ -13,69 +13,69 @@
   <th class="color-orange-50" colspan="10">Диапазон продукта</th>
 </tr>
 <tr>
-  <th class="color-orange-20" rowspan="2">Кол-во</th>
-  <th class="color-orange-20" rowspan="2">Сумма БГ</th>
-  <th class="color-orange-20" rowspan="2">Сумма кредита</th>
-  <th class="color-orange-20" rowspan="2">Бюджет</th>
-  <th class="color-green-20" rowspan="2">Кол-во</th>
-  <th class="color-green-20" rowspan="2">Сумма БГ</th>
-  <th class="color-green-20" rowspan="2">Сумма кредита</th>
-  <th class="color-green-20" rowspan="2">Бюджет</th>
-  <th class="color-orange-20" rowspan="2">Кол-во</th>
-  <th class="color-orange-20" rowspan="2">Сумма БГ</th>
-  <th class="color-orange-20" rowspan="2">Сумма кредита</th>
-  <th class="color-orange-20" rowspan="2">Бюджет</th>
-  <th class="color-green-20" rowspan="2">Кол-во</th>
-  <th class="color-green-20" rowspan="2">Сумма БГ</th>
-  <th class="color-green-20" rowspan="2">Сумма кредита</th>
-  <th class="color-green-20" rowspan="2">Бюджет</th>
-  <th class="color-orange-20" colspan="2">44 ФЗ / 615 ФЗ</th>
-  <th class="color-orange-20" colspan="2">223 ФЗ</th>
-  <th class="color-orange-20" colspan="2">КБГ</th>
-  <th class="color-orange-20" colspan="2">Кредит</th>
-  <th class="color-orange-20" colspan="2">ТЗ</th>
-  <th class="color-green-20" colspan="2">Агенты</th>
-  <th class="color-green-20" colspan="2">Рекомендация</th>
-  <th class="color-green-20" colspan="2">Холодный обзвон</th>
-  <th class="color-green-20" colspan="2">Прямой</th>
-  <th class="color-green-20" colspan="2">Вход</th>
-  <th class="color-orange-20" colspan="2">до 1 млн. руб</th>
-  <th class="color-orange-20" colspan="2">от 1 до 10 млн. руб</th>
-  <th class="color-orange-20" colspan="2">от 10 до 30 млн. руб</th>
-  <th class="color-orange-20" colspan="2">от 30 до 50 млн. руб</th>
-  <th class="color-orange-20" colspan="2">более 50 млн. руб</th>
+  <th class="color-orange-20 row-2" rowspan="2">Кол-во</th>
+  <th class="color-orange-20 row-2" rowspan="2">Сумма БГ</th>
+  <th class="color-orange-20 row-2" rowspan="2">Сумма кредита</th>
+  <th class="color-orange-20 row-2" rowspan="2">Бюджет</th>
+  <th class="color-green-20 row-2" rowspan="2">Кол-во</th>
+  <th class="color-green-20 row-2" rowspan="2">Сумма БГ</th>
+  <th class="color-green-20 row-2" rowspan="2">Сумма кредита</th>
+  <th class="color-green-20 row-2" rowspan="2">Бюджет</th>
+  <th class="color-orange-20 row-2" rowspan="2">Кол-во</th>
+  <th class="color-orange-20 row-2" rowspan="2">Сумма БГ</th>
+  <th class="color-orange-20 row-2" rowspan="2">Сумма кредита</th>
+  <th class="color-orange-20 row-2" rowspan="2">Бюджет</th>
+  <th class="color-green-20 row-2" rowspan="2">Кол-во</th>
+  <th class="color-green-20 row-2" rowspan="2">Сумма БГ</th>
+  <th class="color-green-20 row-2" rowspan="2">Сумма кредита</th>
+  <th class="color-green-20 row-2" rowspan="2">Бюджет</th>
+  <th class="color-orange-20 row-2" colspan="2">44 ФЗ / 615 ФЗ</th>
+  <th class="color-orange-20 row-2" colspan="2">223 ФЗ</th>
+  <th class="color-orange-20 row-2" colspan="2">КБГ</th>
+  <th class="color-orange-20 row-2" colspan="2">Кредит</th>
+  <th class="color-orange-20 row-2" colspan="2">ТЗ</th>
+  <th class="color-green-20 row-2" colspan="2">Агенты</th>
+  <th class="color-green-20 row-2" colspan="2">Рекомендация</th>
+  <th class="color-green-20 row-2" colspan="2">Холодный обзвон</th>
+  <th class="color-green-20 row-2" colspan="2">Прямой</th>
+  <th class="color-green-20 row-2" colspan="2">Вход</th>
+  <th class="color-orange-20 row-2" colspan="2">до 1 млн. руб</th>
+  <th class="color-orange-20 row-2" colspan="2">от 1 до 10 млн. руб</th>
+  <th class="color-orange-20 row-2" colspan="2">от 10 до 30 млн. руб</th>
+  <th class="color-orange-20 row-2" colspan="2">от 30 до 50 млн. руб</th>
+  <th class="color-orange-20 row-2" colspan="2">более 50 млн. руб</th>
 </tr>
 <tr>
-  <th class="color-orange-20">Кол-во</th>
-  <th class="color-orange-20">Бюджет</th>
-  <th class="color-orange-20">Кол-во</th>
-  <th class="color-orange-20">Бюджет</th>
-  <th class="color-orange-20">Кол-во</th>
-  <th class="color-orange-20">Бюджет</th>
-  <th class="color-orange-20">Кол-во</th>
-  <th class="color-orange-20">Бюджет</th>
-  <th class="color-orange-20">Кол-во</th>
-  <th class="color-orange-20">Бюджет</th>
-  <th class="color-green-20">Кол-во</th>
-  <th class="color-green-20">Бюджет</th>
-  <th class="color-green-20">Кол-во</th>
-  <th class="color-green-20">Бюджет</th>
-  <th class="color-green-20">Кол-во</th>
-  <th class="color-green-20">Бюджет</th>
-  <th class="color-green-20">Кол-во</th>
-  <th class="color-green-20">Бюджет</th>
-  <th class="color-green-20">Кол-во</th>
-  <th class="color-green-20">Бюджет</th>
-  <th class="color-orange-20">Кол-во</th>
-  <th class="color-orange-20">Бюджет</th>
-  <th class="color-orange-20">Кол-во</th>
-  <th class="color-orange-20">Бюджет</th>
-  <th class="color-orange-20">Кол-во</th>
-  <th class="color-orange-20">Бюджет</th>
-  <th class="color-orange-20">Кол-во</th>
-  <th class="color-orange-20">Бюджет</th>
-  <th class="color-orange-20">Кол-во</th>
-  <th class="color-orange-20">Бюджет</th>
+  <th class="color-orange-20 row-3">Кол-во</th>
+  <th class="color-orange-20 row-3">Бюджет</th>
+  <th class="color-orange-20 row-3">Кол-во</th>
+  <th class="color-orange-20 row-3">Бюджет</th>
+  <th class="color-orange-20 row-3">Кол-во</th>
+  <th class="color-orange-20 row-3">Бюджет</th>
+  <th class="color-orange-20 row-3">Кол-во</th>
+  <th class="color-orange-20 row-3">Бюджет</th>
+  <th class="color-orange-20 row-3">Кол-во</th>
+  <th class="color-orange-20 row-3">Бюджет</th>
+  <th class="color-green-20 row-3">Кол-во</th>
+  <th class="color-green-20 row-3">Бюджет</th>
+  <th class="color-green-20 row-3">Кол-во</th>
+  <th class="color-green-20 row-3">Бюджет</th>
+  <th class="color-green-20 row-3">Кол-во</th>
+  <th class="color-green-20 row-3">Бюджет</th>
+  <th class="color-green-20 row-3">Кол-во</th>
+  <th class="color-green-20 row-3">Бюджет</th>
+  <th class="color-green-20 row-3">Кол-во</th>
+  <th class="color-green-20 row-3">Бюджет</th>
+  <th class="color-orange-20 row-3">Кол-во</th>
+  <th class="color-orange-20 row-3">Бюджет</th>
+  <th class="color-orange-20 row-3">Кол-во</th>
+  <th class="color-orange-20 row-3">Бюджет</th>
+  <th class="color-orange-20 row-3">Кол-во</th>
+  <th class="color-orange-20 row-3">Бюджет</th>
+  <th class="color-orange-20 row-3">Кол-во</th>
+  <th class="color-orange-20 row-3">Бюджет</th>
+  <th class="color-orange-20 row-3">Кол-во</th>
+  <th class="color-orange-20 row-3">Бюджет</th>
 </tr>
       </thead>
       <tbody>
@@ -746,45 +746,3 @@ export default {
   },
 }
 </script>
-
-<style lang="scss" scoped>
-@media print {
-  @page {
-    size: landscape
-  }
-}
-.table-analytics td {
-  font-weight: 600;
-  text-align: center;     
-  padding: 8px; 
-}
-
-.table-analytics th {
-  font-weight: normal;    
-  text-align: center;     
-  padding: 8px; 
-  text-transform: none;
-}
-.table-analytics {
-  .table {
-    tr {
-      &.interactive {
-        cursor: pointer;
-        background-color: rgb(var(--color-blue-row) / 0.5);
-
-        &:hover {
-          background-color: rgb(var(--color-primary) / .5);
-        }
-
-        &.even {
-          background-color: rgb(var(--color-orange-row) / 0.5);
-
-          &:hover {
-            background-color: rgb(var(--color-primary) / .5);
-          }
-        }
-      }
-    }
-  }
-}
-</style>

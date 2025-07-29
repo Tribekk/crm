@@ -13,7 +13,7 @@
         </div>
       </div>
 
-      <month-and-year-filter @change="filterChange" />
+      <period-filter @change="filterChange" />
 
       <div class="flex flex-wrap gap-2 mt-4">
         <manager-filter @change="filterChange" />
@@ -51,10 +51,12 @@ import _ from "lodash";
 import ProfileTypeFilter from "@/js/analytics/components/ProfileTypeFilter.vue";
 import IssuedChannelFilter from "@/js/analytics/components/IssuedChannelFilter.vue";
 import {objectStorage, remember} from "@/js/api/utils/storage";
+import PeriodFilter from "@/js/analytics/components/PeriodFilter.vue";
 
 export default {
   name: "PL",
   components: {
+    PeriodFilter,
     IssuedChannelFilter,
     ProfileTypeFilter, LeaderFilter, ManagerFilter, EmptyResult, MonthAndYearFilter, PLTable
   },

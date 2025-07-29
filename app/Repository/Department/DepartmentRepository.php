@@ -18,7 +18,6 @@ class DepartmentRepository extends BaseAbstract
     public function all(): Collection
     {
         return $this->model
-            ->whereIn('id', User::where('is_blocked', false)->select('department_id'))
             ->with(['leader'])
             ->orderBy('created_at')
             ->get();
@@ -30,7 +29,6 @@ class DepartmentRepository extends BaseAbstract
 
         $department->title = $dto->title;
         $department->save();
-
         return $department;
     }
 

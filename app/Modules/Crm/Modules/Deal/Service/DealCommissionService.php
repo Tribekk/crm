@@ -103,14 +103,17 @@ class DealCommissionService
      */
     private function getIncomeManager(float $income): float
     {
-        if (!($this->deal->manager->is_seniority ?? false)) {
-            return $this->isIncreasedPercent()
-                ? $income * (self::MANAGER_INCREASED_PERCENT / 100)
-                : $income * (self::MANAGER_PERCENT / 100);
+        $isIncreasedPercent = $this->isIncreasedPercent();
+        $percent = $isIncreasedPercent ? self::MANAGER_INCREASED_PERCENT : self::MANAGER_PERCENT;
+        if (($this->deal->manager->is_seniority ?? false)) {
+            $percent = $isIncreasedPercent ? self::SENIORITY_MANAGER_INCREASED_PERCENT : self::SENIORITY_MANAGER_PERCENT;
+            return $income * ($percent / 100);
         }
-        return $this->isIncreasedPercent()
-            ? $income * (self::SENIORITY_MANAGER_INCREASED_PERCENT / 100)
-            : $income * (self::SENIORITY_MANAGER_PERCENT / 100);
+        Log::debug("[ЗП менеджера]:" . PHP_EOL
+            . "    - выслуга: нет" . PHP_EOL
+            . "    - повышение: " . ($isIncreasedPercent ? 'да' : 'нет')) . PHP_EOL
+        . " => {$income} * {$percent}% = " . ($income * ($percent / 100));
+        return $income * ($percent / 100);
     }
 
     /**
@@ -155,7 +158,7 @@ class DealCommissionService
             return true;
         }
         $debug .= "- [Любая вторая сделка, со статусом прямой/рекомендация/холодный обзвон] - НЕТ" . PHP_EOL;
-        // Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный/вход до 22 обзвон при условии,
+        // Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный обзвон/вход до 22 при условии,
         // что не было выплат агенту
         if (in_array($this->deal->source_type, [
                 DealSourceType::DIRECT,
@@ -163,10 +166,10 @@ class DealCommissionService
                 DealSourceType::COLD_DIAL,
                 DealSourceType::ENTRY_22,
             ]) && empty($this->commission->agents_commission)) {
-            Log::debug($debug . "- [Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный/вход до 22 обзвон при условии, что не было выплат агенту] - ДА => 30%");
+            Log::debug($debug . "- [Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный обзвон/вход до 22 при условии, что не было выплат агенту] - ДА => 30%");
             return true;
         }
-        $debug .= "- [Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный/вход до 22 обзвон при условии, что не было выплат агенту] - НЕТ" . PHP_EOL;
+        $debug .= "- [Все выдачи по новым клиентам со статусом прямой/рекомендация/холодный обзвон/вход до 22 при условии, что не было выплат агенту] - НЕТ" . PHP_EOL;
         // Если для данного агента первая сделка по клиенту уже была и агент ничего себе не взял
         if ($this->isEmptyAgentCommissionForFirstDeal()) {
             Log::debug($debug . "- [Если для данного агента первая сделка по клиенту уже была и агент ничего себе не взял] - ДА => 30%");

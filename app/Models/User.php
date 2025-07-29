@@ -55,6 +55,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string|null                         $sipuni_name       Имя сотрудника в SIPUNI
  * @property string|null                         $sipuni_short_number   Короткий номер сотрудника в SIPUNI
  * @property boolean                             $has_salary        Имеет ли сотрудник оклад
+ * @property array                               $notifications      Уведомления
  *
  * @property-read Department                     $department        Отдел
  * @property-read Position                       $position          Должность
@@ -122,6 +123,7 @@ class User extends Authenticatable
         'date_dismissal' => 'datetime:Y-m-d',
         'sipuni_channels' => 'array',
         'has_salary' => 'boolean',
+        'notifications' => 'array',
     ];
 
     /**
@@ -241,5 +243,10 @@ class User extends Authenticatable
     {
         return User::where('email', self::DEFAULT_USER_EMAIL)->first()
             ?? User::first();
+    }
+
+    public function hasNotification(string $notification): bool
+    {
+        return in_array($notification, $this->notifications);
     }
 }

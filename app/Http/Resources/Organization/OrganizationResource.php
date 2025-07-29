@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Organization;
 
 use App\Http\Resources\Entity\Director\DirectorResource;
+use App\Models\Address;
 use App\Models\Entity\EntityDirector;
 use App\Models\Organization;
 use Illuminate\Http\Request;

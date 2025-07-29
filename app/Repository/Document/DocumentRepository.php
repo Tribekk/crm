@@ -53,6 +53,9 @@ class DocumentRepository extends BaseAbstract
         if (array_key_exists('after_document_id', $data)) {
             $document->after_document_id = $data['after_document_id'];
         }
+        if (array_key_exists('rule_framework_agreement', $data)) {
+            $document->rule_framework_agreement = $data['rule_framework_agreement'];
+        }
         $document->save();
         return $document;
     }

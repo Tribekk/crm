@@ -19,10 +19,12 @@ const ConsolidatedBanks = () => import('@analytics/modules/Financial/Consolidate
 const AgentsIncome = () => import('@analytics/modules/Financial/AgentsIncome')
 const InternshipEffectiveness = () => import('@analytics/modules/Financial/InternshipEffectiveness')
 const Salary = () => import('@analytics/modules/Financial/Salary')
+const DepartmentIncome = () => import('@analytics/modules/Financial/DepartmentIncome')
 const Sales = () => import('@analytics/modules/Sales')
 const CreatedBids = () => import('@analytics/modules/Sales/CreatedBids')
 const IssuedBg = () => import('@analytics/modules/Sales/IssuedBg')
 const AdvertisingTraffic = () => import('@analytics/modules/Sales/AdvertisingTraffic')
+const ConversionOfSource = () => import('@analytics/modules/Sales/ConversionOfSource')
 const Error403 = () => import("@/js/api/Pages/Errors/Error403.vue");
 
 const router = new Router({
@@ -192,6 +194,15 @@ const router = new Router({
             permissions: ["analytic.read", "analytic.financial.read"]
           },
         },
+        {
+          name: "department-income",
+          path: "/analytics/financial/department-income",
+          component: DepartmentIncome,
+          meta: {
+            title: "Доход по отделам: план/факт",
+            permissions: ["analytic.read", "analytic.financial.read"]
+          },
+        },
       ]
     },
 
@@ -232,6 +243,15 @@ const router = new Router({
           component: AdvertisingTraffic,
           meta: {
             title: "Рекламный трафик",
+            permissions: ["analytic.read", "analytic.sales.read"]
+          },
+        },
+        {
+          name: "conversion-of-source",
+          path: "/analytics/sales/conversion-of-source",
+          component: ConversionOfSource,
+          meta: {
+            title: "Конверсия площадок",
             permissions: ["analytic.read", "analytic.sales.read"]
           },
         },

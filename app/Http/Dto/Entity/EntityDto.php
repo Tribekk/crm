@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Dto\Entity;
 
+use App\Http\Dto\Address\AddressDto;
 use App\Http\Dto\Contact\ContactDto;
 use Illuminate\Support\Collection;
 

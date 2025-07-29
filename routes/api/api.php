@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Api\AddressController;
 use App\Http\Controllers\Api\Agent\AgentController;
 use App\Http\Controllers\Api\BankSearchController;
 use App\Http\Controllers\Api\Broker\CompaniesController;
@@ -48,20 +47,6 @@ Route::group(['middleware' => ['auth:sanctum', 'auth.check']], static function (
         ->group(static function () {
             Route::get('/activity/users', [LogActivityUserController::class, 'index']);
         });
-
-    Route::prefix('dadata')->group(function () {
-        Route::post('format-dadata-to-address', [AddressController::class, 'formatDaDataAddress']);
-
-        Route::prefix('clean')->group(function () {
-            Route::get('address', [AddressController::class, 'getCleanAddress']);
-        });
-
-        Route::prefix('suggest')
-            ->group(function () {
-                Route::get('address', [AddressController::class, 'getAddressSuggestions']);
-                Route::get('fms-unit', [AddressController::class, 'getFmsUnitSuggestions']);
-            });
-    });
 
     Route::prefix('contacts')
         ->group(static function () {

@@ -20,6 +20,7 @@ use Illuminate\Support\Collection;
  * @property int                                $priority           Приоритет (для сортировки в списке)
  * @property DocumentGeneratorMethodEnum        $method             Способ генерации
  * @property string|null                        $after_document_id  Для способа генерации "AFTER" - ИД связанного документа
+ * @property boolean                            $rule_framework_agreement  Правило: если нет рамочного договора
  * @property Carbon                             $created_at
  * @property Carbon                             $updated_at
  *
@@ -47,6 +48,7 @@ class Document extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'method' => DocumentGeneratorMethodEnum::class,
+        'rule_framework_agreement' => 'boolean',
     ];
 
     /**

@@ -64,6 +64,26 @@ export default class ApiAnalytics {
   }
 
   /**
+   * Аналитика "Конверсия площадок"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static async getConversionOfSource(filter) {
+    return await Server.getSerializer('v1/analytics/conversion-of-source', { filter }).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Конверсия площадок"
+   * @returns {Promise<*>}
+   * @param filter
+   */
+  static getConversionOfSourceReport(filter) {
+    return Server.downloadUrl('api/v1/analytics/conversion-of-source/report', { filter })
+  }
+
+  /**
    * Аналитика "P&L"
    * @returns {Promise<*>}
    * @param filter
@@ -193,6 +213,28 @@ export default class ApiAnalytics {
    */
   static getSalaryReport(filter, sort) {
     return Server.downloadUrl('api/v1/analytics/salary/report', { filter, sort })
+  }
+
+  /**
+   * Отчет "Доход по отделам: план/факт"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static async getDepartmentIncome(filter, sort) {
+    return await Server.getSerializer('v1/analytics/department-income', { filter, sort }).then(response => {
+      return Promise.resolve(response.data.data);
+    })
+  }
+
+  /**
+   * Excel "Доход по отделам: план/факт"
+   * @returns {Promise<*>}
+   * @param filter
+   * @param sort
+   */
+  static getDepartmentIncomeReport(filter, sort) {
+    return Server.downloadUrl('api/v1/analytics/department-income/report', { filter, sort })
   }
 
   /**

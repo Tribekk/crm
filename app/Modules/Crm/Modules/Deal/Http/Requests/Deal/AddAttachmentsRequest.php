@@ -16,7 +16,7 @@ class AddAttachmentsRequest extends FormRequest
     {
         return [
             'attachments' => ['required', 'array'],
-            'attachments.*' => ['required', 'file', 'max:20000'],
+            'attachments.*' => ['required', 'file', 'max:50000'],
         ];
     }
 

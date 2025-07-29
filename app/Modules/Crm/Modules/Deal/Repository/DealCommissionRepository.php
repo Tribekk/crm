@@ -70,6 +70,58 @@ class DealCommissionRepository
     }
 
     /**
+     * Получить доход отдела и руководителя отдела за период
+     *
+     * @param Carbon $from
+     * @param Carbon $to
+     *
+     * @return array
+     */
+    public function getIncomeByPeriodGroupByLeader(Carbon $from, Carbon $to): array
+    {
+        return DB::select("SELECT incomes.leader_user_id,
+                   SUM(incomes.income) as income
+            FROM
+
+            (SELECT departments.leader_user_id,
+                   crm_deal_commissions.income_by_commission as income -- ЗП РОП
+            FROM crm_deals
+             JOIN users as managers ON managers.id = crm_deals.manager_user_id
+             JOIN positions ON positions.id = managers.position_id
+             JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+             JOIN departments ON departments.id = managers.department_id
+             JOIN crm_states ON crm_states.id = crm_deals.state_id
+            WHERE crm_states.name = 'PAID'
+              AND crm_deal_commissions.budget_paid_for IS NOT NULL
+              AND crm_deals.paid_for >= :from
+              AND crm_deals.paid_for <= :to
+              AND managers.is_blocked = FALSE
+              AND positions.is_manager = TRUE
+
+            UNION
+
+            SELECT departments.leader_user_id,
+                crm_deal_commissions.income_by_budget as income -- Доход
+            FROM crm_deals
+                JOIN users as managers ON managers.id = crm_deals.manager_user_id
+                JOIN positions ON positions.id = managers.position_id
+                JOIN crm_deal_commissions ON crm_deal_commissions.deal_id = crm_deals.id
+                JOIN crm_states ON crm_states.id = crm_deals.state_id
+                LEFT JOIN departments ON departments.id = managers.department_id
+            WHERE crm_states.name = 'PAID'
+              AND crm_deal_commissions.budget_paid_for IS NOT NULL
+              AND crm_deal_commissions.budget_paid_for >= :from
+              AND crm_deal_commissions.budget_paid_for <= :to
+              AND managers.is_blocked = FALSE
+              AND positions.is_manager = TRUE) as incomes
+
+            GROUP BY incomes.leader_user_id", [
+                'from' => $from->format('Y-m-d'),
+                'to' => $to->format('Y-m-d'),
+        ]);
+    }
+
+    /**
      * Получить доход, который принесли менеджеры, сгруппированный по периодам:
      * МЕНЕДЖЕР - ПЕРИОД - ДОХОД
      *

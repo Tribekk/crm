@@ -10,6 +10,13 @@ export default class AuthUserService {
       return error.response ?? null;
     });
   }
+  static async updateNotifications(data) {
+    return await Server.post('/auth/profile/notifications', data).then(response => {
+      return response.status === 200;
+    }).catch((error) => {
+      return error.response ?? null;
+    });
+  }
 
   static async changePassword(data) {
     return await Server.post('/auth/password/change', data).then(response => {

@@ -73,10 +73,6 @@ class BroadcastCentrifugoService
                 $this->getPrivateChannelName($userId),
                 $data
             );
-            Log::warning(
-                'Сообщение успешно отправлено через WS: ' . $this->getPrivateChannelName($userId),
-                $data
-            );
         } catch (CentrifugoConnectionException|CentrifugoException $exception) {
 //            Log::error(
 //                'Ошибка отправки сообщения через WS: ' . $exception->getMessage(),

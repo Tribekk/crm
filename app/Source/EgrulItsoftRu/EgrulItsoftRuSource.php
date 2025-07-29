@@ -44,7 +44,15 @@ class EgrulItsoftRuSource
             return $this->parse($content);
         }
         try {
-            $response = $this->client->get(self::URL . "/{$search}.json");
+            $options = [
+                'headers' => [
+                    'Host' => 'egrul.itsoft.ru',
+                    'Accept' => '*/*',
+                    'Accept-Encoding' => 'gzip, deflate, br',
+                    'Connection' => 'keep-alive',
+                ],
+            ];
+            $response = $this->client->get(self::URL . "/{$search}.json", $options);
         } catch (GuzzleException $e) {
             Log::error('[EgrulItsoftRuSource]: ' . $e->getMessage(), [
                 'stack' => $e

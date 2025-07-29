@@ -285,6 +285,14 @@ class DealListRepository extends BaseAbstract
                 }
             });
         }
+        // Фильтр агентам
+        if ($filter->hasAgentsCriteria()) {
+            $builder->whereHas('dealAgents.agent', function (Builder $query) use ($filter) {
+                if (!empty($filter->agentsPlatformTypes)) {
+                    $query->whereIn('platform', $filter->agentsPlatformTypes);
+                }
+            });
+        }
     }
 
     private function sort(Builder $builder): void

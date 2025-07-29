@@ -170,8 +170,11 @@ class FieldMapper extends BaseFieldMapper
      *
      * @return int|null
      */
-    private function getDocumentNumber(DocumentTypeEnum $type): int|null
+    private function getDocumentNumber(DocumentTypeEnum $type): int|string|null
     {
+        if ($this->deal->is_framework_agreement) {
+            return $this->deal->framework_agreement_number;
+        }
         return $this->getDocument($type)->number ?? null;
     }
 
@@ -193,6 +196,10 @@ class FieldMapper extends BaseFieldMapper
      */
     private function getDocumentDate(DocumentTypeEnum $type): string|null
     {
+        if ($this->deal->is_framework_agreement) {
+            $date = $this->deal->framework_agreement_date;
+            return empty($date) ? null : Carbon::parse($date)->format('d.m.Y');
+        }
         $date = $this->getDocument($type)->date ?? null;
         return empty($date) ? null : Carbon::parse($date)->format('d.m.Y');
     }
@@ -204,6 +211,10 @@ class FieldMapper extends BaseFieldMapper
      */
     private function getDocumentDateFullText(DocumentTypeEnum $type): string|null
     {
+        if ($this->deal->is_framework_agreement) {
+            $date = $this->deal->framework_agreement_date;
+            return empty($date) ? null : FormatterHelper::fullTextDate($date);
+        }
         $date = $this->getDocument($type)->date ?? null;
         return empty($date) ? null : FormatterHelper::fullTextDate($date);
     }

@@ -38,11 +38,12 @@
             <th>Роль</th>
             <th>Email</th>
             <th>Зарегистрирован</th>
+            <th>Уволен</th>
             <th></th>
           </tr>
           </thead>
           <tbody>
-          <tr v-for="user in items" :key="user.email">
+          <tr v-for="user in items" :key="user.email" :class="{'opacity-25':!!user.dateDismissal}">
             <td data-col-name="fio">
               <div>{{ user.fio }}</div>
             </td>
@@ -94,6 +95,9 @@
             </td>
             <td data-col-name="createdAt">
               {{ user.createdAt | dateFormat }}
+            </td>
+            <td data-col-name="dateDismissal">
+              {{ user.dateDismissal | dateFormat }}
             </td>
             <td>
               <div class="flex items-center justify-end">

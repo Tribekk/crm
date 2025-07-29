@@ -26,6 +26,10 @@
       td[data-col-name="createdAt"]:before {
         content: 'Зарегистрирован';
       }
+
+      td[data-col-name="dateDismissal"]:before {
+        content: 'Дата увольнения';
+      }
     }
   }
 }

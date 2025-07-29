@@ -23,6 +23,7 @@ class UpdateDocumentRequest extends CreateDocumentRequest
             'title' => ['nullable', 'string'],
             'method' => ['nullable', 'string'],
             'after_document_id' => ['nullable', 'string'],
+            'rule_framework_agreement' => ['boolean'],
         ];
     }
 }

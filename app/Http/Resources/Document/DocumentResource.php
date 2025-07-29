@@ -23,6 +23,7 @@ class DocumentResource extends JsonResource
             'id' => $this->document->id,
             'method' => $this->document->method,
             'after_document_id' => $this->document->after_document_id,
+            'rule_framework_agreement' => $this->document->rule_framework_agreement,
             'object' => $this->document->object,
             'object_title' => DocumentObjectEnum::from($this->document->object)->getTitle(),
             'type' => $this->document->type,

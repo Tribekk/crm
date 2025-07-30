@@ -13,7 +13,21 @@ return new class extends Migration
     public function up(): void
     {
         $activeClientBoard = CrmBoard::where('type', 'ACTIVE_CLIENTS')->first();
+        if (!$activeClientBoard) {
+            $activeClientBoard = CrmBoard::create([
+                'title' => 'Клиенты в активной работе',
+                'type' => 'ACTIVE_CLIENTS',
+                'priority' => 0
+            ]);
+        }
         $inactiveClientBoard = CrmBoard::where('type', 'INACTIVE_CLIENTS')->first();
+        if (!$inactiveClientBoard) {
+            $inactiveClientBoard = CrmBoard::create([
+                'title' => 'Клиенты без активной работы',
+                'type' => 'INACTIVE_CLIENTS',
+                'priority' => 1
+            ]);
+        }
         $data = [
             [
                 'id' => Uuid::uuid7()->toString(),

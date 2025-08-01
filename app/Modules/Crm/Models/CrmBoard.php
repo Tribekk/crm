@@ -25,6 +25,12 @@ class CrmBoard extends Model
 {
     use HasFactory, HasUuids;
 
+    protected $fillable = [
+        'title',
+        'type',
+        'priority',
+    ];
+
     protected $casts = [
         'type' => BoardType::class,
     ];

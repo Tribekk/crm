@@ -43,7 +43,7 @@ services:
         ports:
             - ${DOCKER_DB_PORT}:5432
         volumes:
-            - './database/pg:/var/lib/postgresql/data'
+            - 'pgdata:/var/lib/postgresql/data'
             - './temp:/temp'
         networks:
             - yobox-box
@@ -72,18 +72,6 @@ services:
         networks:
             - yobox-box
 
-    # centrifugo:
-    #     container_name: yobox-centrifugo
-    #     restart: unless-stopped
-    #     image: centrifugo/centrifugo:latest
-    #     volumes:
-    #         - ./_docker/centrifugo/config.json:/centrifugo/config.json
-    #     command: centrifugo --config=config.json --http_server.port=8000
-    #     ports:
-    #         - ${DOCKER_CENTRIFUGO_PORT:-8000}:8000
-    #     ulimits:
-    #         nofile:
-    #             soft: 65535
-    #             hard: 65535
-    #     networks:
-    #         - yobox-box
+volumes:
+    pgdata:
+        external: true

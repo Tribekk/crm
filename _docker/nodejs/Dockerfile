@@ -1,11 +1,5 @@
-FROM node:16
-
-# Install dependencies
-RUN apt-get update && apt-get install -y \
-    vim \
-    zip \
-    unzip \
-    curl
+FROM node:16-bullseye as node
+RUN apt-get update && apt-get install -y vim zip unzip curl
 
 # Change current user
 USER node
